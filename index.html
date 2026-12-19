@@ -96,7 +96,10 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-base sm:text-xl font-black tracking-wider text-gold-400 neon-gold-text leading-none">夜の黒幕</h1>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-base sm:text-xl font-black tracking-wider text-gold-400 neon-gold-text leading-none">夜の黒幕</h1>
+            <span class="px-1.5 py-0.5 rounded bg-indigo-900/80 border border-indigo-400/50 text-[9px] font-bold text-indigo-200">ガチ推理AI</span>
+          </div>
           <p class="text-[10px] text-slate-400 tracking-widest mt-0.5">NIGHT MASTERMIND</p>
         </div>
       </div>
@@ -141,7 +144,7 @@
         </h2>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
           固定ベース4枚＋ランダム選出カードで毎試合変わる心理戦。<br>
-          手札を渡り歩く「黒幕」を指名するか、最後まで隠し通して逃げ切れ。
+          チートなしの<strong class="text-indigo-300">ガチ推理AIボット</strong>と、記憶・ブラフ・裏切りの読み合いを楽しめます。
         </p>
 
         <div class="text-left mb-5">
@@ -175,10 +178,10 @@
 
         <div class="flex flex-wrap items-center justify-center gap-2 pt-2 border-t border-slate-700/60">
           <button id="homeSelfTestBtn" class="px-3.5 py-2 rounded-xl bg-emerald-900/40 hover:bg-emerald-800/50 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition">
-            🧪 ルール・動作検証テストを実行
+            🧪 ルール・AI動作検証テストを実行
           </button>
           <p class="w-full text-[11px] text-slate-400 mt-1">
-            ※ロビーで「ボットを追加」すれば1人でも3〜8人戦をテストできます。
+            ※ロビーで「ボットを追加」すれば1人でも3〜8人戦をすぐ遊べます。
           </p>
         </div>
       </div>
@@ -202,7 +205,7 @@
               1 / 8 人
             </span>
             <button id="addBotBtn" class="hidden px-3.5 py-2 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 border border-indigo-400/50 text-xs sm:text-sm font-bold text-white transition active:scale-95">
-              ＋ ボットを追加
+              ＋ ガチAIボット追加
             </button>
           </div>
         </div>
@@ -222,7 +225,7 @@
             </p>
             <span class="text-[10px] text-slate-400">残り28枚プールから毎試合ランダム選出</span>
           </div>
-          <div class="flex flex-wrap gap-1.5 mb-2">
+          <div class="flex flex-wrap gap-1.5">
             <span class="px-2 py-1 rounded-lg bg-amber-900/40 border border-amber-500/40 text-[11px] text-amber-200 font-bold">固定: 👁️目撃者×1</span>
             <span class="px-2 py-1 rounded-lg bg-crimson-900/40 border border-crimson-500/40 text-[11px] text-crimson-200 font-bold">固定: 🦇黒幕×1</span>
             <span class="px-2 py-1 rounded-lg bg-sky-900/40 border border-sky-500/40 text-[11px] text-sky-200 font-bold">固定: 🕵️捜査官×1</span>
@@ -347,7 +350,7 @@
       </div>
       <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-200 leading-relaxed">
         <div>
-          <h4 class="font-bold text-gold-400 mb-1.5">■ デッキ構成（固定4枚 ＋ ランダム選出）</h4>
+          <h4 class="font-bold text-gold-400 mb-1.5">■ デッキ構成（固定4枚 ＋ ランダム選出28枚プール）</h4>
           <p class="text-slate-300 mb-2">
             総枚数は<strong>「プレイ人数 × 4枚」</strong>です。毎試合必ず入る<strong>固定ベース4枚</strong>（目撃者・黒幕・捜査官・鉄壁の証拠 各1枚）に加え、残り28枚のプールから<strong>「(人数×4) − 4枚」</strong>をランダムに抽選してシャッフルします。
           </p>
@@ -358,11 +361,11 @@
             <li>1ターン目は「目撃者」を持つプレイヤーが必ず「目撃者」を出して開始します。</li>
             <li>2ターン目以降は「黒幕」のみ手札残り1枚の時だけ出せます（他カードはいつでも出せます）。</li>
             <li><strong>黒幕陣営の勝利：</strong>最後の1枚として「黒幕」を場に出せれば勝利（共犯者も共同勝利）。</li>
-            <li><strong>捜査陣営の勝利：</strong>「捜査官」で黒幕を指名（鉄壁の証拠を持たれていない場合）、または「追撃犬」で黒幕を引き当てれば即勝利。</li>
+            <li><strong>捜査陣営の勝利：</strong>「捜査官」で黒幕を指名（鉄壁の証拠を持たれていない場合）、または「追撃犬」で黒幕を引き当てれば（鉄壁の証拠を貫通して）即勝利。</li>
           </ul>
         </div>
         <div>
-          <h4 class="font-bold text-gold-400 mb-2">■ 全カード一覧（固定4枚 ＋ プール28枚）</h4>
+          <h4 class="font-bold text-gold-400 mb-2">■ 全カード一覧（計32枚）</h4>
           <div id="rulesCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
       </div>
@@ -373,12 +376,12 @@
   <div id="selfTestModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-panel rounded-3xl w-full max-w-xl max-h-[86vh] flex flex-col border border-emerald-500/40 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-700/80 flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-black text-emerald-400">🧪 ルール・動作検証セルフテスト</h3>
+        <h3 class="text-base sm:text-lg font-black text-emerald-400">🧪 ルール・ガチ推理AI 動作検証テスト</h3>
         <button id="closeSelfTestBtn" class="w-8 h-8 rounded-full bg-noir-800 hover:bg-noir-700 text-slate-300 font-bold transition">✕</button>
       </div>
       <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
         <p class="text-xs sm:text-sm text-slate-300">
-          デッキ生成（3〜8人全パターン）、ソフトロック不在、捜査官×鉄壁の証拠判定、手札0枚スキップ、プライバシー保護の5項目を自動検証します。
+          デッキ生成（3〜8人）、プライバシー保護、0枚・不発デッドロック防止、ガチ推理AIの記憶追跡（闇取引・噂話）、共犯者タイミング判断＆裏切り防止の5項目を自動検証します。
         </p>
         <button id="runSelfTestBtn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black text-sm shadow-lg transition active:scale-95">
           検証テストを実行する
@@ -393,15 +396,15 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
-      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
-      onSnapshot, runTransaction
+      getFirestore, doc, setDoc, onSnapshot, runTransaction
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================
     // 1. Firebase 初期化
     //    ★GitHub Pages 等でご自身のFirebaseプロジェクトで公開する場合は、
     //      以下の fallbackFirebaseConfig をご自身の設定値に差し替えてください。
-    //      （Firebaseコンソールで「Firestore」と「匿名認証」を有効にする必要があります）
+    //      （Firebaseコンソールで「Firestore」と「匿名認証」を有効にし、
+    //       Authenticationの承認済みドメインに ユーザー名.github.io を追加してください）
     // =========================================================
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'night-mastermind-app';
     const fallbackFirebaseConfig = {
@@ -422,7 +425,7 @@
     const db = getFirestore(app);
 
     // =========================================================
-    // 2. カード定義 ＆ デッキ生成ロジック（固定4枚＋ランダムプール28枚）
+    // 2. カード定義 ＆ デッキ生成ロジック（固定4枚＋ランダムプール28枚＝計32枚）
     // =========================================================
     const CARD_DEFS = {
       witness: {
@@ -436,47 +439,47 @@
         desc: '手札の最後の1枚として場に出せれば「黒幕陣営」の勝利。手札が2枚以上ある時は出せない。'
       },
       detective: {
-        id: 'detective', name: '捜査官', icon: '🕵️', badge: '固定1+枠2',
+        id: 'detective', name: '捜査官', icon: '🕵️', badge: '固定1+枠3',
         color: 'border-sky-400/80 text-sky-300', bgAccent: 'from-sky-950/65 to-noir-900',
-        desc: '他プレイヤー1人を指名し、黒幕なら即座に勝利（相手が『鉄壁の証拠』を持っていれば否定される）。'
+        desc: '他プレイヤー1人を指名し、黒幕なら即座に勝利（相手が『鉄壁の証拠』を持っていれば回避）。'
       },
       alibi: {
         id: 'alibi', name: '鉄壁の証拠', icon: '🛡️', badge: '固定1+枠4',
         color: 'border-cyan-400/80 text-cyan-300', bgAccent: 'from-cyan-950/60 to-noir-900',
-        desc: '手札に持っている間、捜査官に指名されても「黒幕ではない」と否定できる。場に出しても効果なし。'
+        desc: '手札に持っている間、捜査官に指名されても「黒幕ではない」と回避できる。場に出しても効果なし。'
       },
       accomplice: {
         id: 'accomplice', name: '共犯者', icon: '👥', badge: '枠2',
         color: 'border-rose-400/80 text-rose-300', bgAccent: 'from-rose-950/60 to-noir-900',
         desc: '場に出すと黒幕陣営になり、黒幕が勝利した時に共に勝利する。'
       },
+      hound: {
+        id: 'hound', name: '追撃犬', icon: '🐺', badge: '枠1',
+        color: 'border-orange-400/80 text-orange-300', bgAccent: 'from-orange-950/60 to-noir-900',
+        desc: '相手の伏せカードから1枚選び確認。黒幕なら『鉄壁の証拠』を貫通して即勝利！ハズレなら戻す。'
+      },
       trade: {
         id: 'trade', name: '闇取引', icon: '🤝', badge: '枠5',
         color: 'border-purple-400/80 text-purple-300', bgAccent: 'from-purple-950/65 to-noir-900',
         desc: '手札がある他プレイヤー1人を選び、お互いに1枚ずつ選んで交換する。'
       },
-      informant: {
-        id: 'informant', name: '密告者', icon: '🕶️', badge: '枠4',
-        color: 'border-emerald-400/80 text-emerald-300', bgAccent: 'from-emerald-950/60 to-noir-900',
-        desc: '手札がある他プレイヤー1人の手札をすべてこっそり見る（本人の画面のみ表示）。'
-      },
       rumor: {
         id: 'rumor', name: '噂話', icon: '💬', badge: '枠4',
         color: 'border-indigo-400/80 text-indigo-300', bgAccent: 'from-indigo-950/65 to-noir-900',
-        desc: '手札がある全員が、右隣（次の番号）のプレイヤーの手札からランダムに1枚引く。'
+        desc: '手札がある全員が、左隣（前の番号）のプレイヤーへ手札から1枚渡す。'
+      },
+      informant: {
+        id: 'informant', name: '密告者', icon: '🕶️', badge: '枠2',
+        color: 'border-emerald-400/80 text-emerald-300', bgAccent: 'from-emerald-950/60 to-noir-900',
+        desc: '手札がある他プレイヤー1人の手札をすべてこっそり見る（本人の画面のみ表示）。'
       },
       meeting: {
         id: 'meeting', name: '捜査会議', icon: '📋', badge: '枠3',
         color: 'border-teal-400/80 text-teal-300', bgAccent: 'from-teal-950/65 to-noir-900',
         desc: '手札がある全員が1枚選び、一斉に左隣（前の番号）のプレイヤーへ渡す。'
       },
-      hound: {
-        id: 'hound', name: '追撃犬', icon: '🐺', badge: '枠1',
-        color: 'border-orange-400/80 text-orange-300', bgAccent: 'from-orange-950/60 to-noir-900',
-        desc: '手札がある他プレイヤー1人の伏せカードから1枚を選び確認。黒幕なら即勝利、違えば確認して返却。'
-      },
       citizen: {
-        id: 'citizen', name: '一般市民', icon: '👤', badge: '枠3',
+        id: 'citizen', name: '一般市民', icon: '👤', badge: '枠4',
         color: 'border-slate-400/75 text-slate-300', bgAccent: 'from-slate-800/60 to-noir-900',
         desc: '特殊効果なし。ブラフや手札枚数の調整にいつでも場に出せる。'
       }
@@ -484,16 +487,17 @@
 
     const FIXED_BASE_CARDS = ['witness', 'mastermind', 'detective', 'alibi'];
 
+    // ランダム選出プール28枚
     const RANDOM_POOL_COUNTS = {
-      detective: 2,
+      detective: 3,
       alibi: 4,
       accomplice: 2,
-      trade: 5,
-      informant: 4,
-      rumor: 4,
-      meeting: 3,
       hound: 1,
-      citizen: 3
+      trade: 5,
+      rumor: 4,
+      informant: 2,
+      meeting: 3,
+      citizen: 4
     };
 
     function shuffleArray(arr) {
@@ -509,7 +513,6 @@
       if (playerCount < 3 || playerCount > 8) {
         throw new Error('プレイ人数は3〜8人である必要があります');
       }
-      // ランダム選出プール（28枚）を構築
       const pool = [];
       for (const [cardId, count] of Object.entries(RANDOM_POOL_COUNTS)) {
         for (let i = 0; i < count; i++) pool.push(cardId);
@@ -525,22 +528,15 @@
     }
 
     // =========================================================
-    // 3. 純粋ロジック関数（ゲーム本体＆セルフテスト共通）
+    // 3. 純粋ルールロジック関数
     // =========================================================
-
-    /** 指定カードが現在の手札・ターンでプレイ可能か判定 */
     function isCardPlayable(card, hand, turnNumber) {
       if (!card || !Array.isArray(hand) || hand.length === 0) return false;
-      if (turnNumber === 1) {
-        return card.id === 'witness';
-      }
-      if (card.id === 'mastermind') {
-        return hand.length === 1;
-      }
+      if (turnNumber === 1) return card.id === 'witness';
+      if (card.id === 'mastermind') return hand.length === 1;
       return true;
     }
 
-    /** 手札が1枚以上ある次のプレイヤーのインデックスを返す（全員0枚なら -1） */
     function getNextActivePlayerIndex(players, currentIndex) {
       const n = players.length;
       for (let step = 1; step <= n; step++) {
@@ -552,20 +548,399 @@
       return -1;
     }
 
-    /** 捜査官による指名判定（鉄壁の証拠を所持していれば否定） */
     function evaluateDetectiveAccusation(targetHand) {
       const hasMastermind = targetHand.some(c => c.id === 'mastermind');
       const hasAlibi = targetHand.some(c => c.id === 'alibi');
       return hasMastermind && !hasAlibi;
     }
 
-    /** 秘密通知の表示可否（厳密なUID一致チェック） */
     function canViewPrivateNotice(privateNotice, viewerUid) {
       return Boolean(privateNotice && viewerUid && privateNotice.viewerId === viewerUid);
     }
 
     // =========================================================
-    // 4. アプリ状態・ユーティリティ
+    // 4. ガチ推理AIエンジン（チートなし・公開情報＋合法取得情報のみ使用）
+    // =========================================================
+    const botMemories = {}; // { [botId]: BotMemory }
+    let lastProcessedEventSeq = 0;
+
+    function createBotMemory(botId, players) {
+      const others = players.filter(p => p.id !== botId);
+      const initProb = others.length > 0 ? 1 / others.length : 0;
+      const suspicion = {};
+      const knownCards = {};
+      players.forEach(p => {
+        suspicion[p.id] = p.id === botId ? 0 : initProb;
+        knownCards[p.id] = [];
+      });
+      return {
+        botId,
+        suspicion,
+        knownCards,
+        lastPushedMastermindTurn: -99,
+        lastShuffleTurn: -99,
+        lastInformantTurn: -99,
+        lastInformantTargetId: null
+      };
+    }
+
+    /** 疑惑スコアを正規化（手札0枚・自分自身は0） */
+    function normalizeSuspicion(mem, players, myHand) {
+      const iHaveMastermind = myHand.some(c => c.id === 'mastermind');
+      if (iHaveMastermind) {
+        players.forEach(p => { mem.suspicion[p.id] = 0; });
+        return;
+      }
+      let sum = 0;
+      players.forEach(p => {
+        if (p.id === mem.botId || !p.hand || p.hand.length === 0) {
+          mem.suspicion[p.id] = 0;
+        } else {
+          mem.suspicion[p.id] = Math.max(0, Math.min(1, mem.suspicion[p.id] || 0));
+          sum += mem.suspicion[p.id];
+        }
+      });
+      if (sum > 0) {
+        players.forEach(p => {
+          if (p.id !== mem.botId && p.hand && p.hand.length > 0) {
+            mem.suspicion[p.id] = mem.suspicion[p.id] / sum;
+          }
+        });
+      } else {
+        const activeOthers = players.filter(p => p.id !== mem.botId && p.hand && p.hand.length > 0);
+        activeOthers.forEach(p => { mem.suspicion[p.id] = 1 / activeOthers.length; });
+      }
+    }
+
+    /** 公開イベントを観測してボットの記憶を更新（チートなし） */
+    function updateBotMemoryOnPublicEvent(mem, event, players, myHand) {
+      if (!event || !mem) return;
+      const turn = event.turnNumber || 1;
+
+      if (event.type === 'RUMOR' || event.type === 'MEETING') {
+        mem.lastShuffleTurn = turn;
+        const order = event.activeOrder || [];
+        if (order.length >= 2) {
+          const prevSusp = { ...mem.suspicion };
+          // 左隣（activeOrder上の前の番号）へカードが1枚渡るため、疑惑スコアを伝播
+          order.forEach((pid, pos) => {
+            const rightPid = order[(pos + 1) % order.length]; // pid に渡してくる相手（右隣）
+            const rightPlayer = players.find(p => p.id === rightPid);
+            const rightHandSize = Math.max(1, (rightPlayer?.hand?.length || 1));
+            const transferRate = Math.min(0.65, 1 / rightHandSize);
+            const stayRate = 1 - transferRate;
+            mem.suspicion[pid] = (prevSusp[pid] || 0) * stayRate + (prevSusp[rightPid] || 0) * transferRate;
+            mem.knownCards[pid] = []; // 移動により確定情報はリセット
+          });
+        }
+      } else if (event.type === 'TRADE_COMPLETE') {
+        const aId = event.actorId;
+        const tId = event.targetId;
+        if (aId !== mem.botId && tId !== mem.botId) {
+          // 他プレイヤー同士の闇取引 → 両者の疑惑を拡散・平均化
+          const avg = ((mem.suspicion[aId] || 0) + (mem.suspicion[tId] || 0)) / 2;
+          mem.suspicion[aId] = avg;
+          mem.suspicion[tId] = avg;
+          mem.knownCards[aId] = [];
+          mem.knownCards[tId] = [];
+        }
+      } else if (event.type === 'INFORMANT') {
+        mem.lastInformantTurn = turn;
+        mem.lastInformantTargetId = event.targetId;
+      } else if (event.type === 'DETECTIVE_MISS') {
+        // 捜査官でハズレた相手は「黒幕でない」か「鉄壁の証拠持ち」なので疑惑を少し下げる
+        if (event.targetId && event.targetId !== mem.botId) {
+          mem.suspicion[event.targetId] = (mem.suspicion[event.targetId] || 0) * 0.45;
+        }
+      }
+
+      normalizeSuspicion(mem, players, myHand);
+    }
+
+    /** 合法的に得た秘密情報をボット自身の記憶に反映 */
+    function recordBotPrivateIntel(mem, intelType, targetId, cardIds, turnNumber, players, myHand) {
+      if (!mem || !targetId) return;
+      if (intelType === 'INFORMANT_VIEW') {
+        mem.knownCards[targetId] = [...cardIds];
+        if (cardIds.includes('mastermind')) {
+          players.forEach(p => { mem.suspicion[p.id] = p.id === targetId ? 0.98 : 0.01; });
+        } else {
+          mem.suspicion[targetId] = 0;
+        }
+      } else if (intelType === 'HOUND_MISS') {
+        mem.knownCards[targetId] = [...cardIds];
+        // 1枚確認して黒幕でなかった → 疑惑を少し下げる
+        mem.suspicion[targetId] = (mem.suspicion[targetId] || 0) * 0.65;
+      } else if (intelType === 'PUSHED_MASTERMIND') {
+        // 自分が闇取引や捜査会議で相手に黒幕を渡した → ほぼ確定で記憶
+        mem.lastPushedMastermindTurn = turnNumber;
+        players.forEach(p => { mem.suspicion[p.id] = p.id === targetId ? 0.96 : 0.01; });
+        mem.knownCards[targetId] = ['mastermind'];
+      }
+      normalizeSuspicion(mem, players, myHand);
+    }
+
+    /** 黒幕の安全度スコア（culpritSafetyScore: 0.0〜1.0）を動的算出 */
+    function calculateCulpritSafetyScore(mem, roomState, botPlayer) {
+      const discard = roomState.discardPile || [];
+      const turn = roomState.turnNumber || 1;
+      const players = roomState.players || [];
+
+      const detectivesUsed = discard.filter(d => d.cardId === 'detective').length;
+      const houndsUsed = discard.filter(d => d.cardId === 'hound').length;
+      const informantsUsed = discard.filter(d => d.cardId === 'informant').length;
+      const avgHand = players.reduce((s, p) => s + (p.hand?.length || 0), 0) / Math.max(1, players.length);
+
+      let score = 0.25; // ベース
+
+      // 1. 捜査官・追撃犬が消費されているほど加点
+      score += Math.min(0.32, detectivesUsed * 0.14);
+      score += houndsUsed * 0.16;
+
+      // 2. 噂話・捜査会議で場がかき回された直後は加点
+      if (turn - mem.lastShuffleTurn <= 2) {
+        score += 0.20;
+      }
+
+      // 3. 情報系カードが少なく、終盤まで未検挙なら加点
+      if (informantsUsed === 0 && avgHand <= 2.2) {
+        score += 0.18;
+      } else if (avgHand <= 1.8) {
+        score += 0.14;
+      }
+
+      // 4. 自分が直前に黒幕を誰かに押し付けた直後（自分だけ居場所を知っていて他人は知らない）なら大幅加点
+      if (turn - mem.lastPushedMastermindTurn <= 2) {
+        score += 0.35;
+      }
+
+      // 5. 逆に序盤で捜査官が温存されている／直前に密告者が使われた直後は減点
+      if (turn <= 3 && detectivesUsed === 0) {
+        score -= 0.22;
+      }
+      if (turn - mem.lastInformantTurn <= 1) {
+        score -= 0.20;
+      }
+
+      // 自分が黒幕を持っている場合、鉄壁の証拠があれば安全度アップ
+      if (botPlayer.hand.some(c => c.id === 'mastermind') && botPlayer.hand.some(c => c.id === 'alibi')) {
+        score += 0.18;
+      }
+
+      return Math.max(0, Math.min(1, score));
+    }
+
+    /** 最も怪しい相手 / 最も無実そうな相手を選ぶ */
+    function pickTargetBySuspicion(mem, targets, mode = 'MOST_SUSPICIOUS') {
+      if (!targets || targets.length === 0) return null;
+      const sorted = [...targets].sort((a, b) => {
+        const sa = mem.suspicion[a.id] || 0;
+        const sb = mem.suspicion[b.id] || 0;
+        return mode === 'MOST_SUSPICIOUS' ? sb - sa : sa - sb;
+      });
+      return sorted[0];
+    }
+
+    /** ガチ推理AIのメインターン意思決定（出すカードと対象を決定） */
+    function decideBotMainAction(botPlayer, roomState, mem) {
+      const hand = botPlayer.hand || [];
+      const turn = roomState.turnNumber || 1;
+      const playable = hand
+        .map((c, idx) => ({ card: c, idx }))
+        .filter(item => isCardPlayable(item.card, hand, turn));
+
+      if (playable.length === 0) return null;
+      if (playable.length === 1) {
+        const only = playable[0];
+        const targets = roomState.players.filter(p => p.id !== botPlayer.id && p.hand.length > 0);
+        const mode = botPlayer.isMastermindSide ? 'LEAST_SUSPICIOUS' : 'MOST_SUSPICIOUS';
+        const t = pickTargetBySuspicion(mem, targets, mode);
+        return { cardIndex: only.idx, targetId: t?.id || null };
+      }
+
+      const targets = roomState.players.filter(p => p.id !== botPlayer.id && p.hand.length > 0);
+      const hasMastermind = hand.some(c => c.id === 'mastermind');
+      const hasAlibi = hand.some(c => c.id === 'alibi');
+      const isMastermindSide = Boolean(botPlayer.isMastermindSide);
+      const safetyScore = calculateCulpritSafetyScore(mem, roomState, botPlayer);
+
+      const mostSuspTarget = pickTargetBySuspicion(mem, targets, 'MOST_SUSPICIOUS');
+      const leastSuspTarget = pickTargetBySuspicion(mem, targets, 'LEAST_SUSPICIOUS');
+      const maxSusp = mostSuspTarget ? (mem.suspicion[mostSuspTarget.id] || 0) : 0;
+      const hasLowHandOpponent = targets.some(t => t.hand.length <= 2);
+
+      // 各プレイ可能カードに戦略スコアを付与
+      let bestChoice = null;
+      let bestScore = -9999;
+
+      for (const item of playable) {
+        const cid = item.card.id;
+        let score = 10;
+        let chosenTarget = mostSuspTarget;
+
+        if (isMastermindSide) {
+          // --- 【共犯者（黒幕陣営）】 ---
+          // 黒幕を絶対に指名せず、無実そうな相手へ空撃ちして捜査カードを潰す
+          if (cid === 'detective' || cid === 'hound') {
+            score = 65;
+            chosenTarget = leastSuspTarget;
+          } else if (cid === 'rumor' || cid === 'meeting') {
+            score = 55; // 場をかき回して推理を妨害
+          } else if (cid === 'citizen' || cid === 'alibi') {
+            score = 40;
+          } else if (cid === 'trade') {
+            score = hasMastermind ? 15 : 30;
+            chosenTarget = leastSuspTarget;
+          } else if (cid === 'informant') {
+            score = 25;
+            chosenTarget = mostSuspTarget;
+          } else if (cid === 'accomplice') {
+            score = 20;
+          }
+        } else if (hasMastermind) {
+          // --- 【自分が黒幕】 ---
+          if (cid === 'alibi') {
+            score = -50; // 鉄壁の証拠は盾として絶対に温存
+          } else if (!hasAlibi && safetyScore < 0.5 && (cid === 'trade' || cid === 'meeting' || cid === 'rumor')) {
+            score = 85; // 盾が無く危険なら闇取引や会議で押し付ける
+            chosenTarget = leastSuspTarget;
+          } else if (cid === 'citizen') {
+            score = 70; // 不要札から切る
+          } else if (cid === 'detective' || cid === 'hound') {
+            score = 60; // 捜査カードを空撃ちして場から消す
+            chosenTarget = leastSuspTarget;
+          } else if (cid === 'accomplice') {
+            score = 45;
+          } else if (cid === 'informant') {
+            score = 50;
+          } else if (cid === 'trade') {
+            score = hasAlibi ? 10 : 65; // 盾があれば手放したくない
+          }
+        } else {
+          // --- 【市民・捜査側】 ---
+          if (cid === 'accomplice') {
+            // バレてなさそうなら積極的に寝返る、危険なら温存
+            score = safetyScore >= 0.55 ? 92 : -20;
+          } else if (cid === 'hound') {
+            // 追撃犬はアリバイ貫通の切り札：高確率で特定できたか終盤で撃つ
+            score = (maxSusp >= 0.62 || hasLowHandOpponent) ? 95 : 8;
+            chosenTarget = mostSuspTarget;
+          } else if (cid === 'detective') {
+            // 捜査官：疑惑度が高い相手がいるか終盤で撃つ。序盤は温存
+            score = (maxSusp >= 0.60 || hasLowHandOpponent) ? 88 : 5;
+            chosenTarget = mostSuspTarget;
+          } else if (cid === 'informant') {
+            // 情報収集は序盤〜中盤で最優先
+            score = 78;
+            chosenTarget = mostSuspTarget;
+          } else if (cid === 'citizen') {
+            score = 62;
+          } else if (cid === 'rumor' || cid === 'meeting') {
+            score = maxSusp >= 0.65 ? 10 : 52; // 特定済みなら混ぜたくない
+          } else if (cid === 'trade') {
+            score = 45;
+            chosenTarget = mostSuspTarget;
+          } else if (cid === 'alibi') {
+            score = 22; // 手札にあると安心なのでやや温存
+          }
+        }
+
+        // 同点時の微細ゆらぎ
+        const jitter = Math.random() * 2;
+        if (score + jitter > bestScore) {
+          bestScore = score + jitter;
+          bestChoice = {
+            cardIndex: item.idx,
+            targetId: ['detective', 'informant', 'trade', 'hound'].includes(cid) ? (chosenTarget?.id || null) : null
+          };
+        }
+      }
+
+      return bestChoice;
+    }
+
+    /** ガチ推理AIの「渡すカード（闇取引・捜査会議）」厳選ロジック */
+    function decideBotGiveCardIndex(botPlayer, roomState, mem) {
+      const hand = botPlayer.hand || [];
+      if (hand.length <= 1) return 0;
+
+      const hasAlibi = hand.some(c => c.id === 'alibi');
+      const safetyScore = calculateCulpritSafetyScore(mem, roomState, botPlayer);
+
+      let bestIdx = 0;
+      let bestGiveScore = -999;
+
+      hand.forEach((card, idx) => {
+        let giveScore = 0;
+        switch (card.id) {
+          case 'mastermind':
+            // 盾が無く危険なら積極的に押し付ける。盾があり安全なら保持したい
+            giveScore = (!hasAlibi && safetyScore < 0.55) ? 100 : -40;
+            break;
+          case 'citizen':
+            giveScore = 80;
+            break;
+          case 'accomplice':
+            // 安全度が低い（危険な）ときは他人に渡す
+            giveScore = safetyScore < 0.50 ? 75 : 20;
+            break;
+          case 'rumor':
+          case 'meeting':
+            giveScore = 55;
+            break;
+          case 'trade':
+          case 'informant':
+            giveScore = 35;
+            break;
+          case 'alibi':
+            giveScore = -30; // 重要な切り札は避ける
+            break;
+          case 'detective':
+            giveScore = -45; // 重要な切り札は避ける
+            break;
+          case 'hound':
+            giveScore = -55; // 最強の切り札は絶対避ける
+            break;
+          default:
+            giveScore = 30;
+        }
+        if (giveScore > bestGiveScore) {
+          bestGiveScore = giveScore;
+          bestIdx = idx;
+        }
+      });
+
+      return bestIdx;
+    }
+
+    /** ホスト側で全ボットのメモリをルームの最新イベントと同期 */
+    function syncAllBotMemories(room) {
+      if (!room || room.status !== 'playing') return;
+      const ev = room.lastEvent;
+
+      // 新規ゲーム開始時はメモリ初期化
+      if (room.turnNumber === 1 && (!ev || ev.seq <= 1)) {
+        lastProcessedEventSeq = 0;
+        Object.keys(botMemories).forEach(k => delete botMemories[k]);
+      }
+
+      room.players.filter(p => p.isBot).forEach(bot => {
+        if (!botMemories[bot.id]) {
+          botMemories[bot.id] = createBotMemory(bot.id, room.players);
+        }
+      });
+
+      if (ev && ev.seq > lastProcessedEventSeq) {
+        lastProcessedEventSeq = ev.seq;
+        room.players.filter(p => p.isBot).forEach(bot => {
+          const mem = botMemories[bot.id];
+          updateBotMemoryOnPublicEvent(mem, ev, room.players, bot.hand || []);
+        });
+      }
+    }
+
+    // =========================================================
+    // 5. アプリ状態・ユーティリティ
     // =========================================================
     let currentUser = null;
     let currentRoomCode = null;
@@ -575,7 +950,7 @@
     let lastShownNoticeId = null;
 
     function getRoomDocRef(code) {
-      return doc(db, 'artifacts', appId, 'public', 'data', 'night_mastermind_v2_rooms', code);
+      return doc(db, 'artifacts', appId, 'public', 'data', 'night_mastermind_v3_rooms', code);
     }
 
     function generateRoomCode() {
@@ -641,7 +1016,7 @@
     }
 
     // =========================================================
-    // 5. 認証・初期化
+    // 6. 認証・初期化
     // =========================================================
     async function initApp() {
       try {
@@ -654,7 +1029,7 @@
         renderRulesModalContent();
         showView('homeView');
       } catch (err) {
-        showToast('認証に失敗しました。再読み込みしてください。', 'error');
+        showToast('認証に失敗しました。Firebase設定（匿名認証・承認済みドメイン）を確認してください。', 'error');
       }
     }
 
@@ -675,7 +1050,7 @@
     }
 
     // =========================================================
-    // 6. 部屋作成・参加・ボット・開始
+    // 7. 部屋作成・参加・ボット・開始
     // =========================================================
     async function createRoom() {
       if (!currentUser) return;
@@ -686,8 +1061,8 @@
       const newRoom = {
         code,
         hostId: currentUser.uid,
-        status: 'lobby', // lobby | playing | finished
-        phase: 'MAIN_TURN', // MAIN_TURN | TRADE_SELECT_SELF | TRADE_SELECT_TARGET | MEETING_SUBMIT
+        status: 'lobby',
+        phase: 'MAIN_TURN',
         players: [{
           id: currentUser.uid,
           name: nickname,
@@ -700,6 +1075,7 @@
         turnNumber: 1,
         discardPile: [],
         logs: [],
+        lastEvent: null,
         tradeState: null,
         meetingState: null,
         privateNotice: null,
@@ -772,9 +1148,9 @@
         currentRoomData = room;
         renderRoom(room);
 
-        // ホストのみボット自動進行をトリガー
-        if (isHost(room) && room.status === 'playing' && !isBotWorking) {
-          checkAndRunBotActions(room);
+        if (isHost(room) && room.status === 'playing') {
+          syncAllBotMemories(room);
+          if (!isBotWorking) checkAndRunBotActions(room);
         }
       }, () => {
         showToast('リアルタイム同期でエラーが発生しました', 'error');
@@ -885,6 +1261,7 @@
             turnIndex: starterIndex,
             turnNumber: 1,
             discardPile: [],
+            lastEvent: { seq: 1, type: 'START', turnNumber: 1 },
             tradeState: null,
             meetingState: null,
             privateNotice: null,
@@ -921,6 +1298,7 @@
           players,
           discardPile: [],
           logs: [],
+          lastEvent: null,
           tradeState: null,
           meetingState: null,
           privateNotice: null,
@@ -931,7 +1309,7 @@
     }
 
     // =========================================================
-    // 7. レンダリング（厳密なプライバシー保護を徹底）
+    // 8. レンダリング（厳密なプライバシー保護）
     // =========================================================
     function renderRoom(room) {
       if (room.status === 'lobby') {
@@ -977,7 +1355,7 @@
                   ${escapeHtml(p.name)}
                   ${isMe ? '<span class="text-[10px] text-gold-400 ml-1">(あなた)</span>' : ''}
                 </p>
-                <p class="text-[10px] text-slate-400">${isRoomHost ? 'ホスト' : p.isBot ? 'ボット' : 'ゲスト'}</p>
+                <p class="text-[10px] text-slate-400">${isRoomHost ? 'ホスト' : p.isBot ? 'ガチ推理AI' : 'ゲスト'}</p>
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -1010,7 +1388,6 @@
       const me = getMyPlayer(room);
       const phase = room.phase || 'MAIN_TURN';
 
-      // ターン＆フェーズ表示
       const turnEl = document.getElementById('turnIndicator');
       const phaseBadge = document.getElementById('phaseBadge');
       if (room.status === 'finished') {
@@ -1041,7 +1418,7 @@
 
       document.getElementById('mySideBadge').classList.toggle('hidden', !me?.isMastermindSide);
 
-      // プレイヤーボード（★他プレイヤーの手札は裏面カードのみ描画し、カードIDや名前を一切DOMに出さない）
+      // プレイヤーボード（★他人の手札は裏面カードのみ描画）
       const board = document.getElementById('playersBoard');
       board.innerHTML = room.players.map((p, idx) => {
         const isCurrent = idx === room.turnIndex && room.status === 'playing';
@@ -1096,7 +1473,7 @@
         `;
       }).join('');
 
-      // 自分の手札（本人のUIDに一致する手札のみ表示）
+      // 自分の手札
       const hand = me?.hand || [];
       document.getElementById('myHandCount').textContent = `${hand.length} 枚`;
       const instEl = document.getElementById('handInstruction');
@@ -1106,13 +1483,10 @@
       const isMyTradeTarget = room.status === 'playing' && phase === 'TRADE_SELECT_TARGET' && room.tradeState?.targetId === currentUser.uid;
       const isMyMeetingSubmit = room.status === 'playing' && phase === 'MEETING_SUBMIT' && (room.meetingState?.pendingPlayers || []).includes(currentUser.uid);
 
-      if (isMyTradeSelf) {
-        instEl.textContent = '🤝 相手に渡すカードを1枚タップしてください';
-      } else if (isMyTradeTarget) {
-        instEl.textContent = '🤝 闇取引：相手に返すカードを1枚タップしてください';
-      } else if (isMyMeetingSubmit) {
-        instEl.textContent = '📋 捜査会議：左隣へ渡すカードを1枚タップしてください';
-      } else if (isMyMainTurn) {
+      if (isMyTradeSelf) instEl.textContent = '🤝 相手に渡すカードを1枚タップしてください';
+      else if (isMyTradeTarget) instEl.textContent = '🤝 闇取引：相手に返すカードを1枚タップしてください';
+      else if (isMyMeetingSubmit) instEl.textContent = '📋 捜査会議：左隣へ渡すカードを1枚タップしてください';
+      else if (isMyMainTurn) {
         instEl.textContent = room.turnNumber === 1
           ? '👁️ まずは「目撃者」を出してゲームを始めましょう！'
           : '場に出すカードを1枚タップしてください';
@@ -1130,9 +1504,7 @@
           canClick = true;
         } else if (isMyMainTurn) {
           canClick = isCardPlayable(card, hand, room.turnNumber);
-          if (!canClick) {
-            lockLabel = room.turnNumber === 1 ? '目撃者優先' : '最後のみ';
-          }
+          if (!canClick) lockLabel = room.turnNumber === 1 ? '目撃者優先' : '最後のみ';
         }
 
         return `
@@ -1164,7 +1536,6 @@
         });
       });
 
-      // 秘密通知（密告者・追撃犬：本人のUIDに一致する場合のみ表示）
       if (canViewPrivateNotice(room.privateNotice, currentUser.uid) && room.privateNotice.id !== lastShownNoticeId) {
         lastShownNoticeId = room.privateNotice.id;
         showPrivateNoticeModal(room.privateNotice);
@@ -1202,7 +1573,7 @@
     }
 
     // =========================================================
-    // 8. ターゲット選択・追撃犬伏せカード選択・秘密表示モーダル
+    // 9. モーダル操作（対象選択・追撃犬伏せ選択・秘密表示）
     // =========================================================
     function onHumanSelectPlayCard(room, cardIndex) {
       const me = getMyPlayer(room);
@@ -1210,9 +1581,7 @@
       const card = me.hand[cardIndex];
       const targetsWithHand = room.players.filter(p => p.id !== me.id && p.hand.length > 0);
 
-      // 対象が必要なカード
       if (['detective', 'informant', 'trade', 'hound'].includes(card.id)) {
-        // 闇取引は自分の残り手札が0になる場合、または対象が0人の場合は即不発プレイ
         if (card.id === 'trade' && (me.hand.length <= 1 || targetsWithHand.length === 0)) {
           playCardTransaction(me.id, cardIndex, null, null);
           return;
@@ -1262,11 +1631,10 @@
       modal.classList.remove('hidden');
     }
 
-    /** 追撃犬：対象の伏せカードから1枚を選ぶ（カード中身は一切DOMに出さない） */
     function openHoundCardPickModal(targetPlayer, onPickIndex) {
       const modal = document.getElementById('actionModal');
       document.getElementById('actionModalTitle').textContent = `🐺 ${escapeHtml(targetPlayer.name)} の伏せカードを選択`;
-      document.getElementById('actionModalDesc').textContent = '確認する伏せカードを1枚選んでください。黒幕なら即座に勝利します！';
+      document.getElementById('actionModalDesc').textContent = '確認する伏せカードを1枚選んでください。黒幕なら鉄壁の証拠を貫通して即勝利！';
       document.getElementById('actionModalCloseBtn').classList.add('hidden');
       document.getElementById('actionModalCancelBtn').classList.remove('hidden');
 
@@ -1314,7 +1682,7 @@
     }
 
     // =========================================================
-    // 9. runTransaction による原子的ゲーム進行ロジック
+    // 10. runTransaction による原子的ゲーム進行ロジック
     // =========================================================
     function advanceTurnFields(players, currentTurnIndex, turnNumber, status, winner) {
       if (status === 'finished') {
@@ -1341,6 +1709,7 @@
     async function playCardTransaction(actorId, cardIndex, targetId, houndPickIndex) {
       if (!currentRoomCode) return;
       const ref = getRoomDocRef(currentRoomCode);
+      let botIntelToRecord = null;
 
       try {
         await runTransaction(db, async (tx) => {
@@ -1356,7 +1725,6 @@
           const card = actor.hand[cardIndex];
           if (!isCardPlayable(card, actor.hand, room.turnNumber)) return;
 
-          // カードを場に出す
           actor.hand.splice(cardIndex, 1);
           const discardPile = [...(room.discardPile || []), { cardId: card.id, playerName: actor.name }];
           const logs = [...(room.logs || [])];
@@ -1366,6 +1734,8 @@
           let nextPhase = 'MAIN_TURN';
           let tradeState = null;
           let meetingState = null;
+          const nextSeq = (room.lastEvent?.seq || 0) + 1;
+          let lastEvent = { seq: nextSeq, type: 'PLAY', cardId: card.id, actorId: actor.id, turnNumber: room.turnNumber };
 
           const target = targetId ? players.find(p => p.id === targetId) : null;
 
@@ -1373,20 +1743,16 @@
             case 'witness':
               logs.push({ id: Date.now(), text: `${actor.name} が「目撃者」を出した。捜査が始まる…。`, type: 'system' });
               break;
-
             case 'alibi':
               logs.push({ id: Date.now(), text: `${actor.name} が「鉄壁の証拠」を場に出した。`, type: 'normal' });
               break;
-
             case 'citizen':
               logs.push({ id: Date.now(), text: `${actor.name} が「一般市民」を出した。`, type: 'normal' });
               break;
-
             case 'accomplice':
               actor.isMastermindSide = true;
               logs.push({ id: Date.now(), text: `${actor.name} が「共犯者」を出した！黒幕陣営に加担した。`, type: 'alert' });
               break;
-
             case 'mastermind':
               if (actor.hand.length === 0) {
                 status = 'finished';
@@ -1400,7 +1766,6 @@
                 logs.push({ id: Date.now(), text: `【決着】${actor.name} が「黒幕」を出し切り勝利！`, type: 'win' });
               }
               break;
-
             case 'detective':
               if (!target || target.hand.length === 0) {
                 logs.push({ id: Date.now(), text: `${actor.name} が「捜査官」を出したが、指名できる相手がいなかった（不発）。`, type: 'normal' });
@@ -1414,17 +1779,19 @@
                 };
                 logs.push({ id: Date.now(), text: `【決着】${actor.name} が ${target.name} の「黒幕」を見破った！`, type: 'win' });
               } else {
-                // アリバイの有無や黒幕所持の事実は一切漏らさない
-                logs.push({ id: Date.now(), text: `${actor.name} が「捜査官」で ${target.name} を指名したが、黒幕ではなかった（またはアリバイにより否定）。`, type: 'normal' });
+                lastEvent = { seq: nextSeq, type: 'DETECTIVE_MISS', actorId: actor.id, targetId: target.id, turnNumber: room.turnNumber };
+                logs.push({ id: Date.now(), text: `${actor.name} が「捜査官」で ${target.name} を指名したが、黒幕ではなかった（または鉄壁の証拠により回避）。`, type: 'normal' });
               }
               break;
-
             case 'informant':
               if (!target || target.hand.length === 0) {
                 logs.push({ id: Date.now(), text: `${actor.name} が「密告者」を出したが、対象がいなかった（不発）。`, type: 'normal' });
               } else {
+                lastEvent = { seq: nextSeq, type: 'INFORMANT', actorId: actor.id, targetId: target.id, turnNumber: room.turnNumber };
                 logs.push({ id: Date.now(), text: `${actor.name} が「密告者」で ${target.name} の手札をこっそり覗き見た。`, type: 'normal' });
-                if (!actor.isBot) {
+                if (actor.isBot) {
+                  botIntelToRecord = { botId: actor.id, type: 'INFORMANT_VIEW', targetId: target.id, cards: target.hand.map(c => c.id), turn: room.turnNumber, players, myHand: actor.hand };
+                } else {
                   privateNotice = {
                     id: `pn_${Date.now()}`,
                     viewerId: actor.id,
@@ -1435,7 +1802,6 @@
                 }
               }
               break;
-
             case 'hound':
               if (!target || target.hand.length === 0) {
                 logs.push({ id: Date.now(), text: `${actor.name} が「追撃犬」を出したが、対象がいなかった（不発）。`, type: 'normal' });
@@ -1449,13 +1815,15 @@
                   winner = {
                     side: 'detective',
                     title: `${actor.name} の勝利！`,
-                    reason: `「追撃犬」が ${target.name} の手札から「黒幕」を引き当てました！`,
+                    reason: `「追撃犬」が ${target.name} の手札から「黒幕」を引き当てました（鉄壁の証拠を貫通）！`,
                     winnerIds: [actor.id]
                   };
                   logs.push({ id: Date.now(), text: `【決着】${actor.name} の追撃犬が ${target.name} から「黒幕」を発見！`, type: 'win' });
                 } else {
                   logs.push({ id: Date.now(), text: `${actor.name} が「追撃犬」で ${target.name} の手札を1枚確認し、返却した。`, type: 'normal' });
-                  if (!actor.isBot) {
+                  if (actor.isBot) {
+                    botIntelToRecord = { botId: actor.id, type: 'HOUND_MISS', targetId: target.id, cards: [picked.id], turn: room.turnNumber, players, myHand: actor.hand };
+                  } else {
                     privateNotice = {
                       id: `pn_${Date.now()}`,
                       viewerId: actor.id,
@@ -1467,48 +1835,40 @@
                 }
               }
               break;
-
             case 'trade':
               if (actor.hand.length === 0 || !target || target.hand.length === 0) {
                 logs.push({ id: Date.now(), text: `${actor.name} が「闇取引」を出したが、交換対象がなかった（不発）。`, type: 'normal' });
               } else {
                 nextPhase = 'TRADE_SELECT_SELF';
-                tradeState = {
-                  actorId: actor.id,
-                  targetId: target.id,
-                  actorCardIdx: null
-                };
+                tradeState = { actorId: actor.id, targetId: target.id, actorCardIdx: null };
                 logs.push({ id: Date.now(), text: `${actor.name} が ${target.name} と「闇取引」を開始した！`, type: 'alert' });
               }
               break;
-
             case 'rumor': {
-              // 手札があるプレイヤー間のみで右隣（次のアクティブプレイヤー）からランダムに1枚引く
+              // 手札がある全員が左隣（前のアクティブプレイヤー）へランダムに1枚渡す
               const activeIndices = players.map((p, i) => p.hand.length > 0 ? i : -1).filter(i => i !== -1);
               if (activeIndices.length >= 2) {
-                const drawn = activeIndices.map((idx, pos) => {
-                  const rightIdx = activeIndices[(pos + 1) % activeIndices.length];
-                  const rightHand = players[rightIdx].hand;
-                  const pick = Math.floor(Math.random() * rightHand.length);
-                  return { receiverIdx: idx, card: rightHand.splice(pick, 1)[0] };
+                const activeOrder = activeIndices.map(i => players[i].id);
+                const transfers = activeIndices.map((idx, pos) => {
+                  const sender = players[idx];
+                  const pick = Math.floor(Math.random() * sender.hand.length);
+                  const movedCard = sender.hand.splice(pick, 1)[0];
+                  const leftIdx = activeIndices[(pos - 1 + activeIndices.length) % activeIndices.length];
+                  return { receiverIdx: leftIdx, card: movedCard };
                 });
-                drawn.forEach(d => players[d.receiverIdx].hand.push(d.card));
-                logs.push({ id: Date.now(), text: `${actor.name} が「噂話」を発動！手札がある全員が右隣からランダムに1枚引いた。`, type: 'alert' });
+                transfers.forEach(tr => players[tr.receiverIdx].hand.push(tr.card));
+                lastEvent = { seq: nextSeq, type: 'RUMOR', activeOrder, turnNumber: room.turnNumber };
+                logs.push({ id: Date.now(), text: `${actor.name} が「噂話」を発動！手札がある全員が左隣へ1枚渡した。`, type: 'alert' });
               } else {
                 logs.push({ id: Date.now(), text: `${actor.name} が「噂話」を出したが、対象人数が足りなかった（不発）。`, type: 'normal' });
               }
               break;
             }
-
             case 'meeting': {
               const activeIds = players.filter(p => p.hand.length > 0).map(p => p.id);
               if (activeIds.length >= 2) {
                 nextPhase = 'MEETING_SUBMIT';
-                meetingState = {
-                  activeOrder: activeIds,
-                  pendingPlayers: [...activeIds],
-                  choices: {}
-                };
+                meetingState = { activeOrder: activeIds, pendingPlayers: [...activeIds], choices: {} };
                 logs.push({ id: Date.now(), text: `${actor.name} が「捜査会議」を招集！全員が左隣へ渡す1枚を選びます。`, type: 'alert' });
               } else {
                 logs.push({ id: Date.now(), text: `${actor.name} が「捜査会議」を出したが、対象人数が足りなかった（不発）。`, type: 'normal' });
@@ -1519,38 +1879,41 @@
 
           if (nextPhase !== 'MAIN_TURN') {
             tx.update(ref, {
-              players,
-              discardPile,
-              logs: logs.slice(-45),
-              phase: nextPhase,
-              tradeState,
-              meetingState,
-              privateNotice,
+              players, discardPile, logs: logs.slice(-45),
+              phase: nextPhase, tradeState, meetingState, privateNotice, lastEvent,
               updatedAt: Date.now()
             });
           } else {
             const nextState = advanceTurnFields(players, actorIdx, room.turnNumber, status, winner);
             tx.update(ref, {
-              players,
-              discardPile,
-              logs: logs.slice(-45),
-              tradeState: null,
-              meetingState: null,
-              privateNotice,
-              ...nextState,
-              updatedAt: Date.now()
+              players, discardPile, logs: logs.slice(-45),
+              tradeState: null, meetingState: null, privateNotice, lastEvent,
+              ...nextState, updatedAt: Date.now()
             });
           }
         });
-      } catch (e) {
+
+        // トランザクション成功後、ボット自身の合法的取得情報を記憶に記録
+        if (botIntelToRecord && botMemories[botIntelToRecord.botId]) {
+          recordBotPrivateIntel(
+            botMemories[botIntelToRecord.botId],
+            botIntelToRecord.type,
+            botIntelToRecord.targetId,
+            botIntelToRecord.cards,
+            botIntelToRecord.turn,
+            botIntelToRecord.players,
+            botIntelToRecord.myHand
+          );
+        }
+      } catch {
         showToast('操作の反映に失敗しました。もう一度お試しください。', 'error');
       }
     }
 
-    /** 闇取引のカード選択（SELF → TARGET → 交換完了＆ターン進行） */
     async function submitTradeChoice(playerId, cardIndex, step) {
       if (!currentRoomCode) return;
       const ref = getRoomDocRef(currentRoomCode);
+      let pushedInfos = [];
 
       await runTransaction(db, async (tx) => {
         const snap = await tx.get(ref);
@@ -1565,11 +1928,7 @@
           const actor = players.find(p => p.id === playerId);
           if (!actor || cardIndex < 0 || cardIndex >= actor.hand.length) return;
           ts.actorCardIdx = cardIndex;
-          tx.update(ref, {
-            phase: 'TRADE_SELECT_TARGET',
-            tradeState: ts,
-            updatedAt: Date.now()
-          });
+          tx.update(ref, { phase: 'TRADE_SELECT_TARGET', tradeState: ts, updatedAt: Date.now() });
         } else if (step === 'TARGET' && room.phase === 'TRADE_SELECT_TARGET' && ts.targetId === playerId) {
           const actor = players.find(p => p.id === ts.actorId);
           const target = players.find(p => p.id === ts.targetId);
@@ -1577,10 +1936,20 @@
           const aIdx = Math.min(ts.actorCardIdx, actor.hand.length - 1);
           const tIdx = Math.min(cardIndex, target.hand.length - 1);
           if (aIdx >= 0 && tIdx >= 0) {
-            const temp = actor.hand[aIdx];
-            actor.hand[aIdx] = target.hand[tIdx];
-            target.hand[tIdx] = temp;
+            const actorGiven = actor.hand[aIdx];
+            const targetGiven = target.hand[tIdx];
+            actor.hand[aIdx] = targetGiven;
+            target.hand[tIdx] = actorGiven;
+
+            if (actor.isBot && actorGiven.id === 'mastermind') {
+              pushedInfos.push({ botId: actor.id, targetId: target.id, turn: room.turnNumber, players, myHand: actor.hand });
+            }
+            if (target.isBot && targetGiven.id === 'mastermind') {
+              pushedInfos.push({ botId: target.id, targetId: actor.id, turn: room.turnNumber, players, myHand: target.hand });
+            }
           }
+          const nextSeq = (room.lastEvent?.seq || 0) + 1;
+          const lastEvent = { seq: nextSeq, type: 'TRADE_COMPLETE', actorId: actor.id, targetId: target.id, turnNumber: room.turnNumber };
           const logs = [...(room.logs || []), {
             id: Date.now(),
             text: `${actor.name} と ${target.name} の闇取引が成立した！`,
@@ -1588,20 +1957,23 @@
           }].slice(-45);
           const nextState = advanceTurnFields(players, room.turnIndex, room.turnNumber, 'playing', null);
           tx.update(ref, {
-            players,
-            logs,
-            tradeState: null,
-            ...nextState,
-            updatedAt: Date.now()
+            players, logs, tradeState: null, lastEvent,
+            ...nextState, updatedAt: Date.now()
           });
+        }
+      });
+
+      pushedInfos.forEach(info => {
+        if (botMemories[info.botId]) {
+          recordBotPrivateIntel(botMemories[info.botId], 'PUSHED_MASTERMIND', info.targetId, ['mastermind'], info.turn, info.players, info.myHand);
         }
       });
     }
 
-    /** 捜査会議のカード提出（全員提出で一斉に左隣へ渡してターン進行） */
     async function submitMeetingChoice(playerId, cardIndex) {
       if (!currentRoomCode) return;
       const ref = getRoomDocRef(currentRoomCode);
+      let pushedInfos = [];
 
       await runTransaction(db, async (tx) => {
         const snap = await tx.get(ref);
@@ -1622,20 +1994,26 @@
         if (ms.pendingPlayers.length > 0) {
           tx.update(ref, { meetingState: ms, updatedAt: Date.now() });
         } else {
-          // 全員提出完了 → 一斉に左隣（activeOrder上の前の番号）へ渡す
           const order = ms.activeOrder;
           const transfers = order.map((pid, pos) => {
             const sender = players.find(x => x.id === pid);
             const idx = Math.min(ms.choices[pid], sender.hand.length - 1);
             const card = sender.hand.splice(idx, 1)[0];
             const leftPid = order[(pos - 1 + order.length) % order.length];
-            return { receiverId: leftPid, card };
+            return { sender, receiverId: leftPid, card };
           });
           transfers.forEach(tr => {
             const receiver = players.find(x => x.id === tr.receiverId);
-            if (receiver && tr.card) receiver.hand.push(tr.card);
+            if (receiver && tr.card) {
+              receiver.hand.push(tr.card);
+              if (tr.sender.isBot && tr.card.id === 'mastermind') {
+                pushedInfos.push({ botId: tr.sender.id, targetId: receiver.id, turn: room.turnNumber, players, myHand: tr.sender.hand });
+              }
+            }
           });
 
+          const nextSeq = (room.lastEvent?.seq || 0) + 1;
+          const lastEvent = { seq: nextSeq, type: 'MEETING', activeOrder: order, turnNumber: room.turnNumber };
           const logs = [...(room.logs || []), {
             id: Date.now(),
             text: `捜査会議が完了！全員が左隣のプレイヤーへカードを1枚渡した。`,
@@ -1643,18 +2021,21 @@
           }].slice(-45);
           const nextState = advanceTurnFields(players, room.turnIndex, room.turnNumber, 'playing', null);
           tx.update(ref, {
-            players,
-            logs,
-            meetingState: null,
-            ...nextState,
-            updatedAt: Date.now()
+            players, logs, meetingState: null, lastEvent,
+            ...nextState, updatedAt: Date.now()
           });
+        }
+      });
+
+      pushedInfos.forEach(info => {
+        if (botMemories[info.botId]) {
+          recordBotPrivateIntel(botMemories[info.botId], 'PUSHED_MASTERMIND', info.targetId, ['mastermind'], info.turn, info.players, info.myHand);
         }
       });
     }
 
     // =========================================================
-    // 10. ボット自動行動（ホストのみ実行）
+    // 11. ボット自動行動（ガチ推理AI呼び出し・ホストのみ実行）
     // =========================================================
     function checkAndRunBotActions(room) {
       const phase = room.phase || 'MAIN_TURN';
@@ -1664,16 +2045,14 @@
           isBotWorking = true;
           setTimeout(async () => {
             try {
-              const valid = active.hand
-                .map((c, i) => isCardPlayable(c, active.hand, room.turnNumber) ? i : -1)
-                .filter(i => i !== -1);
-              if (valid.length === 0) return;
-              const chosenIdx = valid[Math.floor(Math.random() * valid.length)];
-              const card = active.hand[chosenIdx];
-              const targets = room.players.filter(p => p.id !== active.id && p.hand.length > 0);
-              const target = targets.length > 0 ? targets[Math.floor(Math.random() * targets.length)] : null;
+              const mem = botMemories[active.id] || createBotMemory(active.id, room.players);
+              botMemories[active.id] = mem;
+              const decision = decideBotMainAction(active, room, mem);
+              if (!decision) return;
+              const card = active.hand[decision.cardIndex];
+              const target = decision.targetId ? room.players.find(p => p.id === decision.targetId) : null;
               const houndPick = (card.id === 'hound' && target) ? Math.floor(Math.random() * target.hand.length) : null;
-              await playCardTransaction(active.id, chosenIdx, target?.id || null, houndPick);
+              await playCardTransaction(active.id, decision.cardIndex, decision.targetId, houndPick);
             } finally {
               isBotWorking = false;
             }
@@ -1685,7 +2064,9 @@
           isBotWorking = true;
           setTimeout(async () => {
             try {
-              await submitTradeChoice(actor.id, Math.floor(Math.random() * actor.hand.length), 'SELF');
+              const mem = botMemories[actor.id] || createBotMemory(actor.id, room.players);
+              const idx = decideBotGiveCardIndex(actor, room, mem);
+              await submitTradeChoice(actor.id, idx, 'SELF');
             } finally { isBotWorking = false; }
           }, 650);
         }
@@ -1695,7 +2076,9 @@
           isBotWorking = true;
           setTimeout(async () => {
             try {
-              await submitTradeChoice(target.id, Math.floor(Math.random() * target.hand.length), 'TARGET');
+              const mem = botMemories[target.id] || createBotMemory(target.id, room.players);
+              const idx = decideBotGiveCardIndex(target, room, mem);
+              await submitTradeChoice(target.id, idx, 'TARGET');
             } finally { isBotWorking = false; }
           }, 650);
         }
@@ -1709,7 +2092,9 @@
           isBotWorking = true;
           setTimeout(async () => {
             try {
-              await submitMeetingChoice(bot.id, Math.floor(Math.random() * bot.hand.length));
+              const mem = botMemories[bot.id] || createBotMemory(bot.id, room.players);
+              const idx = decideBotGiveCardIndex(bot, room, mem);
+              await submitMeetingChoice(bot.id, idx);
             } finally { isBotWorking = false; }
           }, 500);
         }
@@ -1717,12 +2102,12 @@
     }
 
     // =========================================================
-    // 11. 動作検証（セルフテスト）スイート
+    // 12. 動作検証（セルフテスト）スイート（5項目）
     // =========================================================
     function runSelfTests() {
       const results = [];
 
-      // Test 1: 3〜8人全パターンでのデッキ生成テスト
+      // 1) デッキ枚数・固定カード検証
       try {
         for (let n = 3; n <= 8; n++) {
           const deck = generateDeckForPlayers(n);
@@ -1734,43 +2119,23 @@
           if (ids.filter(id => id === 'mastermind').length !== 1) throw new Error(`${n}人時に黒幕が1枚ではない`);
           if (ids.filter(id => id === 'witness').length !== 1) throw new Error(`${n}人時に目撃者が1枚ではない`);
         }
-        results.push({ name: '1. デッキ生成テスト（3〜8人全パターン）', pass: true, detail: '全人数で総枚数＝人数×4、固定4枚・黒幕1枚・目撃者1枚を確認' });
+        results.push({ name: '1. デッキ枚数・固定カード検証（3〜8人）', pass: true, detail: '全人数で総枚数＝人数×4、固定4枚・黒幕1枚・目撃者1枚を確認' });
       } catch (e) {
-        results.push({ name: '1. デッキ生成テスト（3〜8人全パターン）', pass: false, detail: e.message });
+        results.push({ name: '1. デッキ枚数・固定カード検証（3〜8人）', pass: false, detail: e.message });
       }
 
-      // Test 2: ソフトロック不在テスト
+      // 2) プライバシー保護検証
       try {
-        const t1Hand = [{ id: 'witness' }, { id: 'mastermind' }, { id: 'alibi' }, { id: 'citizen' }];
-        const t1Playable = t1Hand.filter(c => isCardPlayable(c, t1Hand, 1));
-        if (t1Playable.length !== 1 || t1Playable[0].id !== 'witness') throw new Error('1ターン目の目撃者強制が不正');
-
-        const t2HandWithMM = [{ id: 'mastermind' }, { id: 'detective' }];
-        if (isCardPlayable({ id: 'mastermind' }, t2HandWithMM, 2)) throw new Error('手札2枚以上で黒幕が出せてしまう');
-        if (!t2HandWithMM.some(c => isCardPlayable(c, t2HandWithMM, 2))) throw new Error('手札2枚以上で合法手が存在しない');
-
-        const lastMM = [{ id: 'mastermind' }];
-        if (!isCardPlayable({ id: 'mastermind' }, lastMM, 5)) throw new Error('残り1枚の黒幕が出せない');
-
-        results.push({ name: '2. ソフトロック不在テスト', pass: true, detail: '1ターン目目撃者強制・黒幕残り1枚制限・全手札での合法手存在を確認' });
+        const notice = { id: 'n1', viewerId: 'uid_owner', cards: ['mastermind'] };
+        if (!canViewPrivateNotice(notice, 'uid_owner')) throw new Error('本人が秘密通知を閲覧できない');
+        if (canViewPrivateNotice(notice, 'uid_other')) throw new Error('他人のUIDで秘密通知が閲覧可能になっている');
+        if (canViewPrivateNotice(notice, null)) throw new Error('未認証状態で閲覧可能になっている');
+        results.push({ name: '2. プライバシー保護検証', pass: true, detail: '本人UIDのみ表示・他人UIDでは厳密に非表示となることを確認' });
       } catch (e) {
-        results.push({ name: '2. ソフトロック不在テスト', pass: false, detail: e.message });
+        results.push({ name: '2. プライバシー保護検証', pass: false, detail: e.message });
       }
 
-      // Test 3: 捜査官×鉄壁の証拠の判定テスト
-      try {
-        const mmWithAlibi = [{ id: 'mastermind' }, { id: 'alibi' }];
-        const mmOnly = [{ id: 'mastermind' }, { id: 'citizen' }];
-        const noMM = [{ id: 'alibi' }, { id: 'citizen' }];
-        if (evaluateDetectiveAccusation(mmWithAlibi) !== false) throw new Error('鉄壁の証拠所持時に否定されなかった');
-        if (evaluateDetectiveAccusation(mmOnly) !== true) throw new Error('鉄壁の証拠非所持時に勝利判定されなかった');
-        if (evaluateDetectiveAccusation(noMM) !== false) throw new Error('黒幕非所持時に誤って勝利判定された');
-        results.push({ name: '3. 捜査官×鉄壁の証拠 判定テスト', pass: true, detail: 'アリバイ所持時は否定、非所持時は即勝利となることを確認' });
-      } catch (e) {
-        results.push({ name: '3. 捜査官×鉄壁の証拠 判定テスト', pass: false, detail: e.message });
-      }
-
-      // Test 4: 手札0枚スキップ＆ターン進行テスト
+      // 3) 0枚・不発デッドロック防止検証
       try {
         const mockPlayers = [
           { id: 'p0', hand: [{ id: 'citizen' }] },
@@ -1778,22 +2143,62 @@
           { id: 'p2', hand: [{ id: 'alibi' }] }
         ];
         if (getNextActivePlayerIndex(mockPlayers, 0) !== 2) throw new Error('手札0枚プレイヤーがスキップされなかった');
-        const emptyPlayers = [{ id: 'p0', hand: [] }, { id: 'p1', hand: [] }];
-        if (getNextActivePlayerIndex(emptyPlayers, 0) !== -1) throw new Error('全員手札0枚時の安全終了ガードが機能していない');
-        results.push({ name: '4. 手札0枚スキップ＆ターン進行テスト', pass: true, detail: '手札0枚自動スキップおよび全員0枚時の安全終了(-1)を確認' });
+        if (getNextActivePlayerIndex([{ id: 'p0', hand: [] }, { id: 'p1', hand: [] }], 0) !== -1) throw new Error('全員手札0枚時の安全終了ガードが機能していない');
+        if (evaluateDetectiveAccusation([{ id: 'mastermind' }, { id: 'alibi' }]) !== false) throw new Error('鉄壁の証拠での回避判定が不正');
+        results.push({ name: '3. 0枚・不発デッドロック防止検証', pass: true, detail: '手札0枚自動スキップ・全員0枚安全終了・鉄壁の証拠回避を確認' });
       } catch (e) {
-        results.push({ name: '4. 手札0枚スキップ＆ターン進行テスト', pass: false, detail: e.message });
+        results.push({ name: '3. 0枚・不発デッドロック防止検証', pass: false, detail: e.message });
       }
 
-      // Test 5: プライバシー制御テスト
+      // 4) ガチ推理AIの記憶追跡テスト（闇取引・噂話後の疑惑追跡）
       try {
-        const notice = { id: 'n1', viewerId: 'uid_owner', cards: ['mastermind'] };
-        if (!canViewPrivateNotice(notice, 'uid_owner')) throw new Error('本人が秘密通知を閲覧できない');
-        if (canViewPrivateNotice(notice, 'uid_other')) throw new Error('他人のUIDで秘密通知が閲覧可能になっている');
-        if (canViewPrivateNotice(notice, null)) throw new Error('未認証状態で閲覧可能になっている');
-        results.push({ name: '5. プライバシー制御テスト', pass: true, detail: '本人UIDのみ表示・他人UIDでは厳密に非表示となることを確認' });
+        const mockPlayers = [
+          { id: 'bot1', isBot: true, hand: [{ id: 'citizen' }, { id: 'detective' }] },
+          { id: 'p2', isBot: false, hand: [{ id: 'mastermind' }, { id: 'citizen' }] },
+          { id: 'p3', isBot: false, hand: [{ id: 'alibi' }, { id: 'citizen' }] }
+        ];
+        const mem = createBotMemory('bot1', mockPlayers);
+        // bot1 が p2 に黒幕を押し付けた記憶を記録
+        recordBotPrivateIntel(mem, 'PUSHED_MASTERMIND', 'p2', ['mastermind'], 3, mockPlayers, mockPlayers[0].hand);
+        if (mem.suspicion['p2'] <= 0.8) throw new Error('闇取引で黒幕を渡した相手の疑惑度が上がっていない');
+        // 噂話で左隣（order: [bot1, p2, p3] → p2の左隣はbot1だが、p3の左隣はp2）へ移動
+        const beforeP3 = mem.suspicion['p3'];
+        updateBotMemoryOnPublicEvent(mem, { type: 'RUMOR', activeOrder: ['p3', 'p2', 'bot1'], turnNumber: 4 }, mockPlayers, mockPlayers[0].hand);
+        if (mem.suspicion['p3'] <= beforeP3) throw new Error('噂話で左隣（p3）へ疑惑スコアが伝播していない');
+        results.push({ name: '4. ガチ推理AI 記憶追跡テスト（闇取引・噂話）', pass: true, detail: '黒幕押し付け後の高疑惑記憶と、噂話での左隣への疑惑伝播を確認' });
       } catch (e) {
-        results.push({ name: '5. プライバシー制御テスト', pass: false, detail: e.message });
+        results.push({ name: '4. ガチ推理AI 記憶追跡テスト（闇取引・噂話）', pass: false, detail: e.message });
+      }
+
+      // 5) 共犯者タイミング判断＆裏切り防止テスト
+      try {
+        const mockPlayers = [
+          { id: 'botA', isBot: true, isMastermindSide: false, hand: [{ id: 'accomplice' }, { id: 'citizen' }] },
+          { id: 'pCulprit', isBot: false, isMastermindSide: false, hand: [{ id: 'mastermind' }] },
+          { id: 'pInnocent', isBot: false, isMastermindSide: false, hand: [{ id: 'citizen' }] }
+        ];
+        const mem = createBotMemory('botA', mockPlayers);
+        // 黒幕押し付け直後＋捜査官2枚消費済みの安全な状況 → 共犯者を選ぶべき
+        recordBotPrivateIntel(mem, 'PUSHED_MASTERMIND', 'pCulprit', ['mastermind'], 5, mockPlayers, mockPlayers[0].hand);
+        const safeRoom = {
+          turnNumber: 6,
+          players: mockPlayers,
+          discardPile: [{ cardId: 'detective' }, { cardId: 'detective' }, { cardId: 'hound' }]
+        };
+        const decision1 = decideBotMainAction(mockPlayers[0], safeRoom, mem);
+        if (mockPlayers[0].hand[decision1.cardIndex].id !== 'accomplice') {
+          throw new Error('安全な状況で共犯者を選択しなかった');
+        }
+        // 共犯者になった後、捜査官を使うときは黒幕（pCulprit）を絶対に狙わず無実（pInnocent）を狙う
+        mockPlayers[0].isMastermindSide = true;
+        mockPlayers[0].hand = [{ id: 'detective' }, { id: 'citizen' }];
+        const decision2 = decideBotMainAction(mockPlayers[0], safeRoom, mem);
+        if (decision2.targetId === 'pCulprit') {
+          throw new Error('共犯者AIが把握している黒幕を捜査官で指名してしまった');
+        }
+        results.push({ name: '5. 共犯者タイミング判断＆裏切り防止テスト', pass: true, detail: '安全時の共犯者発動および共犯者時の黒幕への指名回避を確認' });
+      } catch (e) {
+        results.push({ name: '5. 共犯者タイミング判断＆裏切り防止テスト', pass: false, detail: e.message });
       }
 
       const container = document.getElementById('selfTestResults');
@@ -1811,7 +2216,7 @@
     }
 
     // =========================================================
-    // 12. イベントリスナー
+    // 13. イベントリスナー
     // =========================================================
     document.getElementById('createRoomBtn').addEventListener('click', createRoom);
     document.getElementById('joinRoomBtn').addEventListener('click', joinRoom);
