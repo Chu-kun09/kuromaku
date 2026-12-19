@@ -2597,4 +2597,696 @@
           } else {
             addLog(`${actor.name} が『噂話』を出したが、対象人数が足りず不発だった。`);
           }
-        } else if
+        } else if (card.id === 'meeting') {
+          const activePlayers = players.filter(p => p.hand.length > 0);
+          if (activePlayers.length >= 2) {
+            phase = 'MEETING_SUBMIT';
+            meetingState = {
+              initiatorId: actor.id,
+              activeOrder: activePlayers.map(p => p.id),
+              pendingPlayers: activePlayers.map(p => p.id),
+              submissions: {}
+            };
+            addLog(`${actor.name} が『捜査会議』を招集！全員が右隣へ渡すカードを1枚選びます。`);
+          } else {
+            addLog(`${actor.name} が『捜査会議』を出したが、対象人数が足りず不発だった。`);
+          }
+        } else {
+          addLog(`${actor.name} が『${CARD_DEFS[card.id].name}』を出した。`);
+        }
+
+        let nextTurnIndex = data.turnIndex;
+        let nextTurnNumber = data.turnNumber;
+
+        if (status === 'playing' && phase === 'MAIN_TURN') {
+          const idx = getNextActivePlayerIndex(players, actorIdx);
+          if (idx === -1) {
+            status = 'finished';
+            winner = {
+              side: 'DRAW',
+              title: '全員の手札が尽きました',
+              reason: '手札を持つプレイヤーがいなくなったため、ゲームを終了します。',
+              winnerIds: []
+            };
+          } else {
+            nextTurnIndex = idx;
+            nextTurnNumber = data.turnNumber + 1;
+          }
+        }
+
+        tx.update(ref, {
+          status, phase, players,
+          turnIndex: nextTurnIndex, turnNumber: nextTurnNumber,
+          discardPile, logs, lastEvent,
+          tradeState, meetingState, privateNotice, winner,
+          updatedAt: Date.now()
+        });
+      });
+
+      if (postBotIntel && botMemories[postBotIntel.botId]) {
+        recordBotPrivateIntel(
+          botMemories[postBotIntel.botId],
+          postBotIntel.intelType,
+          postBotIntel.targetId,
+          postBotIntel.cardIds,
+          postBotIntel.turnNumber,
+          postBotIntel.players,
+          postBotIntel.myHand
+        );
+      }
+    }
+
+    async function submitTradeChoice(playerId, cardIndex, step) {
+      if (!currentRoomCode) return;
+      const ref = getRoomDocRef(currentRoomCode);
+      let pushedIntel = null;
+
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(ref);
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (data.status !== 'playing' || !data.tradeState) return;
+
+        const players = data.players.map(p => ({ ...p, hand: [...(p.hand || [])] }));
+        const ts = { ...data.tradeState };
+
+        if (step === 'SELF' && data.phase === 'TRADE_SELECT_SELF' && ts.actorId === playerId) {
+          const actor = players.find(p => p.id === playerId);
+          if (!actor || !actor.hand[cardIndex]) return;
+          ts.actorCardIndex = cardIndex;
+          tx.update(ref, {
+            phase: 'TRADE_SELECT_TARGET',
+            tradeState: ts,
+            updatedAt: Date.now()
+          });
+        } else if (step === 'TARGET' && data.phase === 'TRADE_SELECT_TARGET' && ts.targetId === playerId) {
+          const actorIdx = players.findIndex(p => p.id === ts.actorId);
+          const targetIdx = players.findIndex(p => p.id === ts.targetId);
+          if (actorIdx < 0 || targetIdx < 0) return;
+
+          const actor = players[actorIdx];
+          const target = players[targetIdx];
+          const aIdx = Math.min(ts.actorCardIndex ?? 0, actor.hand.length - 1);
+          const tIdx = Math.min(cardIndex, target.hand.length - 1);
+          if (aIdx < 0 || tIdx < 0) return;
+
+          const actorCard = actor.hand.splice(aIdx, 1)[0];
+          const targetCard = target.hand.splice(tIdx, 1)[0];
+          actor.hand.push(targetCard);
+          target.hand.push(actorCard);
+
+          if (actor.isBot && actorCard.id === 'mastermind') {
+            pushedIntel = { botId: actor.id, targetId: target.id, turnNumber: data.turnNumber, players, myHand: actor.hand };
+          } else if (target.isBot && targetCard.id === 'mastermind') {
+            pushedIntel = { botId: target.id, targetId: actor.id, turnNumber: data.turnNumber, players, myHand: target.hand };
+          }
+
+          const logs = [...(data.logs || []), {
+            id: Date.now(), cardId: 'trade',
+            text: `${actor.name} と ${target.name} の『闇取引』が完了した！`,
+            type: 'action'
+          }];
+          const nextSeq = (data.lastEvent?.seq || 0) + 1;
+          const nextTurnIndex = getNextActivePlayerIndex(players, actorIdx);
+
+          tx.update(ref, {
+            phase: 'MAIN_TURN',
+            players,
+            turnIndex: nextTurnIndex >= 0 ? nextTurnIndex : data.turnIndex,
+            turnNumber: data.turnNumber + 1,
+            tradeState: null,
+            logs,
+            lastEvent: {
+              seq: nextSeq, type: 'TRADE_COMPLETE', cardId: 'trade',
+              actorId: actor.id, actorName: actor.name,
+              targetId: target.id, targetName: target.name,
+              turnNumber: data.turnNumber, outcome: 'CONTINUE'
+            },
+            updatedAt: Date.now()
+          });
+        }
+      });
+
+      if (pushedIntel && botMemories[pushedIntel.botId]) {
+        recordBotPrivateIntel(
+          botMemories[pushedIntel.botId],
+          'PUSHED_MASTERMIND',
+          pushedIntel.targetId,
+          ['mastermind'],
+          pushedIntel.turnNumber,
+          pushedIntel.players,
+          pushedIntel.myHand
+        );
+      }
+    }
+
+    async function submitMeetingChoice(playerId, cardIndex) {
+      if (!currentRoomCode) return;
+      const ref = getRoomDocRef(currentRoomCode);
+
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(ref);
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (data.status !== 'playing' || data.phase !== 'MEETING_SUBMIT' || !data.meetingState) return;
+
+        const ms = {
+          ...data.meetingState,
+          pendingPlayers: [...(data.meetingState.pendingPlayers || [])],
+          submissions: { ...(data.meetingState.submissions || {}) }
+        };
+        if (!ms.pendingPlayers.includes(playerId)) return;
+
+        const players = data.players.map(p => ({ ...p, hand: [...(p.hand || [])] }));
+        const pObj = players.find(p => p.id === playerId);
+        if (!pObj || pObj.hand.length === 0) return;
+
+        ms.submissions[playerId] = Math.min(cardIndex, pObj.hand.length - 1);
+        ms.pendingPlayers = ms.pendingPlayers.filter(id => id !== playerId);
+
+        if (ms.pendingPlayers.length > 0) {
+          tx.update(ref, { meetingState: ms, updatedAt: Date.now() });
+        } else {
+          const order = ms.activeOrder || [];
+          const removedCards = order.map(pid => {
+            const p = players.find(x => x.id === pid);
+            const idx = Math.min(ms.submissions[pid] ?? 0, p.hand.length - 1);
+            return p.hand.splice(idx, 1)[0];
+          });
+          order.forEach((pid, pos) => {
+            const receiverPid = order[(pos + 1) % order.length];
+            const receiver = players.find(x => x.id === receiverPid);
+            if (receiver && removedCards[pos]) receiver.hand.push(removedCards[pos]);
+          });
+
+          const initiatorIdx = players.findIndex(p => p.id === ms.initiatorId);
+          const nextTurnIndex = getNextActivePlayerIndex(players, initiatorIdx >= 0 ? initiatorIdx : data.turnIndex);
+          const logs = [...(data.logs || []), {
+            id: Date.now(), cardId: 'meeting',
+            text: `『捜査会議』が完了！全員が選んだ1枚を右隣へ渡した。`,
+            type: 'action'
+          }];
+          const nextSeq = (data.lastEvent?.seq || 0) + 1;
+
+          tx.update(ref, {
+            phase: 'MAIN_TURN',
+            players,
+            turnIndex: nextTurnIndex >= 0 ? nextTurnIndex : data.turnIndex,
+            turnNumber: data.turnNumber + 1,
+            meetingState: null,
+            logs,
+            lastEvent: {
+              seq: nextSeq, type: 'MEETING', cardId: 'meeting',
+              activeOrder: order, turnNumber: data.turnNumber, outcome: 'CONTINUE'
+            },
+            updatedAt: Date.now()
+          });
+        }
+      });
+    }
+
+    // =========================================================
+    // 13. ボット自動行動（turnKey管理・安全フォールバック・10秒ウォッチドッグ）
+    // =========================================================
+    let scheduledTurnKey = null;
+    let botScheduleTimer = null;
+    let botWatchdogTimer = null;
+
+    function clearBotSchedulerState() {
+      clearTimeout(botScheduleTimer);
+      clearTimeout(botWatchdogTimer);
+      botScheduleTimer = null;
+      botWatchdogTimer = null;
+      scheduledTurnKey = null;
+      isBotWorking = false;
+    }
+
+    function getTurnKey(room) {
+      if (!room) return '';
+      const phase = room.phase || 'MAIN_TURN';
+      const pending = (room.meetingState?.pendingPlayers || []).join(',');
+      const tradeStep = room.tradeState ? `${room.tradeState.actorId}_${room.tradeState.targetId}` : '';
+      return `${room.status}_${room.turnNumber}_${room.turnIndex}_${phase}_${tradeStep}_${pending}`;
+    }
+
+    function getPendingBotTask(room) {
+      if (!room || room.status !== 'playing') return null;
+      const phase = room.phase || 'MAIN_TURN';
+      const preset = SPEED_PRESETS[currentSpeedKey];
+
+      if (phase === 'MAIN_TURN') {
+        const active = room.players[room.turnIndex];
+        if (active && active.isBot && active.hand && active.hand.length > 0) {
+          return {
+            thinkMs: preset.botDelayMs,
+            run: async () => {
+              let cardIndex = 0;
+              let targetId = null;
+              let houndPick = null;
+              try {
+                const mem = botMemories[active.id] || createBotMemory(active.id, room.players);
+                botMemories[active.id] = mem;
+                const decision = decideBotMainAction(active, room, mem);
+                if (decision && active.hand[decision.cardIndex] && isCardPlayable(active.hand[decision.cardIndex], active.hand, room.turnNumber)) {
+                  cardIndex = decision.cardIndex;
+                  targetId = decision.targetId;
+                } else {
+                  throw new Error('FALLBACK_NEEDED');
+                }
+              } catch {
+                // 安全フォールバック：初ターン目撃者を含む合法手の先頭を確実に選択
+                const fallbackIdx = active.hand.findIndex(c => isCardPlayable(c, active.hand, room.turnNumber));
+                cardIndex = fallbackIdx >= 0 ? fallbackIdx : 0;
+                const validTargets = room.players.filter(p => p.id !== active.id && p.hand.length > 0);
+                targetId = validTargets.length > 0 ? validTargets[0].id : null;
+              }
+              const card = active.hand[cardIndex];
+              const target = targetId ? room.players.find(p => p.id === targetId && p.hand.length > 0) : null;
+              if (card && card.id === 'hound' && target) {
+                houndPick = Math.floor(Math.random() * target.hand.length);
+              }
+              await playCardTransaction(active.id, cardIndex, target?.id || null, houndPick);
+            }
+          };
+        }
+      } else if (phase === 'TRADE_SELECT_SELF') {
+        const actor = room.players.find(p => p.id === room.tradeState?.actorId);
+        if (actor && actor.isBot) {
+          return {
+            thinkMs: preset.subDelayMs,
+            run: async () => {
+              let idx = 0;
+              try {
+                const mem = botMemories[actor.id] || createBotMemory(actor.id, room.players);
+                idx = decideBotGiveCardIndex(actor, room, mem);
+              } catch { idx = 0; }
+              await submitTradeChoice(actor.id, idx, 'SELF');
+            }
+          };
+        }
+      } else if (phase === 'TRADE_SELECT_TARGET') {
+        const target = room.players.find(p => p.id === room.tradeState?.targetId);
+        if (target && target.isBot) {
+          return {
+            thinkMs: preset.subDelayMs,
+            run: async () => {
+              let idx = 0;
+              try {
+                const mem = botMemories[target.id] || createBotMemory(target.id, room.players);
+                idx = decideBotGiveCardIndex(target, room, mem);
+              } catch { idx = 0; }
+              await submitTradeChoice(target.id, idx, 'TARGET');
+            }
+          };
+        }
+      } else if (phase === 'MEETING_SUBMIT') {
+        const pendingBotId = (room.meetingState?.pendingPlayers || []).find(pid => {
+          const p = room.players.find(x => x.id === pid);
+          return p && p.isBot;
+        });
+        if (pendingBotId) {
+          const bot = room.players.find(x => x.id === pendingBotId);
+          return {
+            thinkMs: Math.max(300, preset.subDelayMs - 200),
+            run: async () => {
+              let idx = 0;
+              try {
+                const mem = botMemories[bot.id] || createBotMemory(bot.id, room.players);
+                idx = decideBotGiveCardIndex(bot, room, mem);
+              } catch { idx = 0; }
+              await submitMeetingChoice(bot.id, idx);
+            }
+          };
+        }
+      }
+      return null;
+    }
+
+    function armBotWatchdog(turnKey) {
+      clearTimeout(botWatchdogTimer);
+      botWatchdogTimer = setTimeout(() => {
+        if (!currentRoomData || !isHost(currentRoomData) || currentRoomData.status !== 'playing') return;
+        if (isBotPaused) return;
+        if (getTurnKey(currentRoomData) === turnKey && getPendingBotTask(currentRoomData)) {
+          // 10秒以上進行しなかった場合はスタックフラグを自動リセットして再実行
+          isAnimationPlaying = false;
+          isBotWorking = false;
+          scheduledTurnKey = null;
+          maybeScheduleBotTurn(currentRoomData);
+        }
+      }, 10000);
+    }
+
+    function maybeScheduleBotTurn(room) {
+      if (!room || !isHost(room) || room.status !== 'playing') {
+        clearBotSchedulerState();
+        return;
+      }
+      const task = getPendingBotTask(room);
+      if (!task) {
+        clearTimeout(botWatchdogTimer);
+        botWatchdogTimer = null;
+        return;
+      }
+      if (isBotPaused || isAnimationPlaying) return;
+
+      const turnKey = getTurnKey(room);
+      if (scheduledTurnKey === turnKey && (isBotWorking || botScheduleTimer)) {
+        return;
+      }
+
+      clearTimeout(botScheduleTimer);
+      scheduledTurnKey = turnKey;
+      armBotWatchdog(turnKey);
+
+      botScheduleTimer = setTimeout(async () => {
+        botScheduleTimer = null;
+        if (!currentRoomData || currentRoomData.status !== 'playing') return;
+        if (isBotPaused || isAnimationPlaying) {
+          scheduledTurnKey = null;
+          return;
+        }
+        if (getTurnKey(currentRoomData) !== turnKey) {
+          scheduledTurnKey = null;
+          maybeScheduleBotTurn(currentRoomData);
+          return;
+        }
+
+        isBotWorking = true;
+        let failed = false;
+        try {
+          await task.run();
+        } catch {
+          failed = true;
+        } finally {
+          isBotWorking = false;
+          if (failed) {
+            scheduledTurnKey = null;
+            setTimeout(() => {
+              if (currentRoomData && isHost(currentRoomData) && currentRoomData.status === 'playing') {
+                maybeScheduleBotTurn(currentRoomData);
+              }
+            }, 1000);
+          }
+        }
+      }, task.thinkMs);
+    }
+
+    // =========================================================
+    // 14. 動作検証（セルフテスト）スイート（6項目）
+    // =========================================================
+    async function checkAndRunBotActions(room) {
+      if (isBotWorking || !room || room.status !== 'playing') return;
+      const phase = room.phase || 'MAIN_TURN';
+      const preset = SPEED_PRESETS[currentSpeedKey];
+
+      let actionFn = null;
+      let thinkMs = preset.botDelayMs;
+
+      if (phase === 'MAIN_TURN') {
+        const active = room.players[room.turnIndex];
+        if (active && active.isBot) {
+          actionFn = async () => {
+            const mem = botMemories[active.id] || createBotMemory(active.id, room.players);
+            botMemories[active.id] = mem;
+            const decision = decideBotMainAction(active, room, mem);
+            if (!decision) return;
+            const card = active.hand[decision.cardIndex];
+            const target = decision.targetId ? room.players.find(p => p.id === decision.targetId) : null;
+            const houndPick = (card.id === 'hound' && target) ? Math.floor(Math.random() * target.hand.length) : null;
+            await playCardTransaction(active.id, decision.cardIndex, decision.targetId, houndPick);
+          };
+        }
+      } else if (phase === 'TRADE_SELECT_SELF') {
+        const actor = room.players.find(p => p.id === room.tradeState?.actorId);
+        if (actor && actor.isBot) {
+          thinkMs = preset.subDelayMs;
+          actionFn = async () => {
+            const mem = botMemories[actor.id] || createBotMemory(actor.id, room.players);
+            await submitTradeChoice(actor.id, decideBotGiveCardIndex(actor, room, mem), 'SELF');
+          };
+        }
+      } else if (phase === 'TRADE_SELECT_TARGET') {
+        const target = room.players.find(p => p.id === room.tradeState?.targetId);
+        if (target && target.isBot) {
+          thinkMs = preset.subDelayMs;
+          actionFn = async () => {
+            const mem = botMemories[target.id] || createBotMemory(target.id, room.players);
+            await submitTradeChoice(target.id, decideBotGiveCardIndex(target, room, mem), 'TARGET');
+          };
+        }
+      } else if (phase === 'MEETING_SUBMIT') {
+        const pendingBotId = (room.meetingState?.pendingPlayers || []).find(pid => {
+          const p = room.players.find(x => x.id === pid);
+          return p && p.isBot;
+        });
+        if (pendingBotId) {
+          const bot = room.players.find(x => x.id === pendingBotId);
+          thinkMs = Math.max(300, preset.subDelayMs - 200);
+          actionFn = async () => {
+            const mem = botMemories[bot.id] || createBotMemory(bot.id, room.players);
+            await submitMeetingChoice(bot.id, decideBotGiveCardIndex(bot, room, mem));
+          };
+        }
+      }
+
+      if (!actionFn) return;
+
+      isBotWorking = true;
+      try {
+        await waitForAnimationIdle();
+        await waitWhilePaused();
+        await sleep(thinkMs);
+        await waitWhilePaused();
+        if (!currentRoomData || currentRoomData.status !== 'playing') return;
+        await actionFn();
+        await waitForAnimationIdle();
+        await sleep(SPEED_PRESETS[currentSpeedKey].pauseAfterMs);
+        await waitWhilePaused();
+      } finally {
+        isBotWorking = false;
+        if (currentRoomData && isHost(currentRoomData) && currentRoomData.status === 'playing') {
+          checkAndRunBotActions(currentRoomData);
+        }
+      }
+    }
+
+    // =========================================================
+    // 14. 動作検証（セルフテスト）スイート（5項目）
+    // =========================================================
+    function runSelfTests() {
+      const results = [];
+
+      // 1) デッキ枚数・固定カード検証
+      try {
+        for (let n = 3; n <= 8; n++) {
+          const deck = generateDeckForPlayers(n);
+          if (deck.length !== n * 4) throw new Error(`${n}人時の総枚数が不正: ${deck.length}`);
+          const ids = deck.map(c => c.id);
+          for (const fixedId of FIXED_BASE_CARDS) {
+            if (!ids.includes(fixedId)) throw new Error(`${n}人時に固定カード ${fixedId} が欠落`);
+          }
+          if (ids.filter(id => id === 'mastermind').length !== 1) throw new Error(`${n}人時に黒幕が1枚ではない`);
+        }
+        results.push({ name: '1. デッキ枚数・固定カード検証（3〜8人）', pass: true, detail: '全人数で総枚数＝人数×4、固定4枚・黒幕1枚を確認' });
+      } catch (e) {
+        results.push({ name: '1. デッキ枚数・固定カード検証（3〜8人）', pass: false, detail: e.message });
+      }
+
+      // 2) プライバシー保護検証
+      try {
+        const notice = { id: 'n1', viewerId: 'uid_owner', cards: ['mastermind'] };
+        if (!canViewPrivateNotice(notice, 'uid_owner')) throw new Error('本人が閲覧できない');
+        if (canViewPrivateNotice(notice, 'uid_other')) throw new Error('他人のUIDで閲覧可能になっている');
+        results.push({ name: '2. プライバシー保護検証', pass: true, detail: '本人UIDのみ表示・他人UIDでは非表示となることを確認' });
+      } catch (e) {
+        results.push({ name: '2. プライバシー保護検証', pass: false, detail: e.message });
+      }
+
+      // 3) ターン進行・デッドロック防止検証
+      try {
+        const mockPlayers = [
+          { id: 'p0', hand: [{ id: 'citizen' }] },
+          { id: 'p1', hand: [] },
+          { id: 'p2', hand: [{ id: 'alibi' }] }
+        ];
+        if (getNextActivePlayerIndex(mockPlayers, 0) !== 2) throw new Error('手札0枚プレイヤーがスキップされない');
+        if (getNextActivePlayerIndex([{ id: 'p0', hand: [] }], 0) !== -1) throw new Error('全員0枚時の安全終了ガードが機能していない');
+        if (evaluateDetectiveAccusation([{ id: 'mastermind' }, { id: 'alibi' }]) !== false) throw new Error('鉄壁の証拠での回避判定が不正');
+        results.push({ name: '3. ターン進行・デッドロック防止検証', pass: true, detail: '手札0枚自動スキップ・全員0枚安全終了・鉄壁の証拠回避を確認' });
+      } catch (e) {
+        results.push({ name: '3. ターン進行・デッドロック防止検証', pass: false, detail: e.message });
+      }
+
+      // 4) ガチ推理AI 記憶追跡テスト
+      try {
+        const mockPlayers = [
+          { id: 'bot1', isBot: true, hand: [{ id: 'citizen' }, { id: 'detective' }] },
+          { id: 'p2', isBot: false, hand: [{ id: 'mastermind' }, { id: 'citizen' }] },
+          { id: 'p3', isBot: false, hand: [{ id: 'alibi' }, { id: 'citizen' }] }
+        ];
+        const mem = createBotMemory('bot1', mockPlayers);
+        recordBotPrivateIntel(mem, 'PUSHED_MASTERMIND', 'p2', ['mastermind'], 3, mockPlayers, mockPlayers[0].hand);
+        if (mem.suspicion['p2'] <= 0.8) throw new Error('闇取引後の疑惑度が上がっていない');
+        const beforeP3 = mem.suspicion['p3'];
+        updateBotMemoryOnPublicEvent(mem, { type: 'RUMOR', activeOrder: ['p3', 'p2', 'bot1'], turnNumber: 4 }, mockPlayers, mockPlayers[0].hand);
+        if (mem.suspicion['p3'] <= beforeP3) throw new Error('噂話で左隣（p3）へ疑惑が伝播していない');
+        results.push({ name: '4. ガチ推理AI 記憶追跡テスト', pass: true, detail: '黒幕押し付け記憶と噂話での左隣への疑惑伝播を確認' });
+      } catch (e) {
+        results.push({ name: '4. ガチ推理AI 記憶追跡テスト', pass: false, detail: e.message });
+      }
+
+      // 5) 共犯者タイミング判断＆裏切り防止テスト
+      try {
+        const mockPlayers = [
+          { id: 'botA', isBot: true, isMastermindSide: false, hand: [{ id: 'accomplice' }, { id: 'citizen' }] },
+          { id: 'pCulprit', isBot: false, isMastermindSide: false, hand: [{ id: 'mastermind' }] },
+          { id: 'pInnocent', isBot: false, isMastermindSide: false, hand: [{ id: 'citizen' }] }
+        ];
+        const mem = createBotMemory('botA', mockPlayers);
+        recordBotPrivateIntel(mem, 'PUSHED_MASTERMIND', 'pCulprit', ['mastermind'], 5, mockPlayers, mockPlayers[0].hand);
+        const safeRoom = {
+          turnNumber: 6, players: mockPlayers,
+          discardPile: [{ cardId: 'detective' }, { cardId: 'detective' }, { cardId: 'hound' }]
+        };
+        const decision1 = decideBotMainAction(mockPlayers[0], safeRoom, mem);
+        if (mockPlayers[0].hand[decision1.cardIndex].id !== 'accomplice') throw new Error('安全時に共犯者を選ばなかった');
+        mockPlayers[0].isMastermindSide = true;
+        mockPlayers[0].hand = [{ id: 'detective' }, { id: 'citizen' }];
+        const decision2 = decideBotMainAction(mockPlayers[0], safeRoom, mem);
+        if (decision2.targetId === 'pCulprit') throw new Error('共犯者AIが黒幕を指名してしまった');
+        results.push({ name: '5. 共犯者タイミング判断＆裏切り防止テスト', pass: true, detail: '安全時の共犯者発動と黒幕指名回避を確認' });
+      } catch (e) {
+        results.push({ name: '5. 共犯者タイミング判断＆裏切り防止テスト', pass: false, detail: e.message });
+      }
+
+      // 6) 初ターンからのボット連続進行＆割り込み応答（フリーズ防止）検証
+      try {
+        const mockRoom1 = {
+          status: 'playing', phase: 'MAIN_TURN', turnNumber: 1, turnIndex: 0,
+          discardPile: [],
+          players: [
+            { id: 'bot1', isBot: true, isMastermindSide: false, hand: [{ id: 'citizen' }, { id: 'witness' }, { id: 'alibi' }, { id: 'trade' }] },
+            { id: 'bot2', isBot: true, isMastermindSide: false, hand: [{ id: 'mastermind' }, { id: 'citizen' }, { id: 'detective' }, { id: 'rumor' }] },
+            { id: 'human', isBot: false, isMastermindSide: false, hand: [{ id: 'citizen' }, { id: 'informant' }, { id: 'meeting' }, { id: 'alibi' }] }
+          ]
+        };
+        const mem1 = createBotMemory('bot1', mockRoom1.players);
+        const turn1Decision = decideBotMainAction(mockRoom1.players[0], mockRoom1, mem1);
+        if (!turn1Decision || mockRoom1.players[0].hand[turn1Decision.cardIndex].id !== 'witness') {
+          throw new Error('初ターンにボットが目撃者を選択できなかった');
+        }
+        const key1 = getTurnKey(mockRoom1);
+        const mockRoomTrade = { ...mockRoom1, turnNumber: 2, phase: 'TRADE_SELECT_TARGET', tradeState: { actorId: 'human', targetId: 'bot2' } };
+        const key2 = getTurnKey(mockRoomTrade);
+        if (key1 === key2) throw new Error('フェーズ遷移時にturnKeyが更新されていない');
+        if (!getPendingBotTask(mockRoomTrade)) throw new Error('闇取引のボット応答タスクが検出されない');
+        const mockRoomMeeting = { ...mockRoom1, turnNumber: 3, phase: 'MEETING_SUBMIT', meetingState: { pendingPlayers: ['bot2', 'human'] } };
+        if (!getPendingBotTask(mockRoomMeeting)) throw new Error('捜査会議のボット応答タスクが検出されない');
+        results.push({ name: '6. 初ターンからのボット連続進行＆割り込み応答検証', pass: true, detail: '初ターン目撃者選択・turnKey遷移・闇取引/捜査会議のボット自動応答を確認' });
+      } catch (e) {
+        results.push({ name: '6. 初ターンからのボット連続進行＆割り込み応答検証', pass: false, detail: e.message });
+      }
+
+      document.getElementById('selfTestResults').innerHTML = results.map(r => `
+        <div class="p-3 rounded-2xl border ${r.pass ? 'bg-emerald-950/45 border-emerald-500/40' : 'bg-crimson-950/55 border-crimson-500/60'}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-white">${r.name}</span>
+            <span class="px-2 py-0.5 rounded-lg text-[11px] font-black ${r.pass ? 'bg-emerald-500/20 text-emerald-300' : 'bg-crimson-500/30 text-crimson-300'}">
+              ${r.pass ? 'PASS' : 'FAIL'}
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-300">${escapeHtml(r.detail)}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 15. イベントリスナー
+    // =========================================================
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSpeedKey = btn.dataset.speed;
+        document.querySelectorAll('.speed-btn').forEach(b => {
+          const active = b.dataset.speed === currentSpeedKey;
+          b.className = `speed-btn px-2 py-1 rounded-lg transition ${active ? 'bg-gold-500 text-night-950' : 'text-slate-400 hover:text-white'}`;
+        });
+        showToast(`演出速度を「${SPEED_PRESETS[currentSpeedKey].label}」に変更しました`, 'info');
+      });
+    });
+
+    document.getElementById('toggleSoundBtn').addEventListener('click', () => {
+      SoundFX.enabled = !SoundFX.enabled;
+      document.getElementById('soundIcon').textContent = SoundFX.enabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = SoundFX.enabled ? '音ON' : '音OFF';
+      if (SoundFX.enabled) SoundFX.playCard();
+    });
+
+    document.getElementById('togglePauseBtn').addEventListener('click', () => {
+      isBotPaused = !isBotPaused;
+      document.getElementById('pauseIcon').textContent = isBotPaused ? '▶' : '⏸';
+      document.getElementById('pauseLabel').textContent = isBotPaused ? '再開' : '一時停止';
+      document.getElementById('pauseStatePill').classList.toggle('hidden', !isBotPaused);
+      showToast(isBotPaused ? 'CPUの進行を一時停止しました' : 'CPUの進行を再開しました', 'info');
+      if (!isBotPaused) {
+        const resolvers = botResumeResolvers.splice(0, botResumeResolvers.length);
+        resolvers.forEach(fn => fn());
+        if (currentRoomData && isHost(currentRoomData) && currentRoomData.status === 'playing') {
+          maybeScheduleBotTurn(currentRoomData);
+        }
+      }
+    });
+
+    document.getElementById('openHistoryBtn').addEventListener('click', () => {
+      const list = document.getElementById('historyModalList');
+      const logs = [...(currentRoomData?.logs || [])].reverse().slice(0, 20);
+      if (logs.length === 0) {
+        list.innerHTML = `<p class="text-slate-400 text-center py-6">まだ行動履歴がありません。</p>`;
+      } else {
+        list.innerHTML = logs.map(log => {
+          const icon = log.cardId && CARD_DEFS[log.cardId] ? CARD_DEFS[log.cardId].icon : '🔹';
+          const color = log.type === 'win' ? 'text-gold-300 border-gold-500/40 bg-gold-500/10'
+            : log.type === 'alert' ? 'text-crimson-300 border-crimson-500/30 bg-crimson-950/40'
+            : log.type === 'system' ? 'text-sky-300 border-sky-500/25 bg-night-950/70'
+            : 'text-slate-200 border-slate-700 bg-night-950/70';
+          return `<div class="px-3 py-2 rounded-xl border flex items-start gap-2.5 ${color}"><span class="shrink-0 text-base">${icon}</span><span>${escapeHtml(log.text)}</span></div>`;
+        }).join('');
+      }
+      document.getElementById('historyModal').classList.remove('hidden');
+    });
+    document.getElementById('closeHistoryBtn').addEventListener('click', () => {
+      document.getElementById('historyModal').classList.add('hidden');
+    });
+
+    document.getElementById('retryAuthBtn').addEventListener('click', initApp);
+    document.getElementById('createRoomBtn').addEventListener('click', createRoom);
+    document.getElementById('joinRoomBtn').addEventListener('click', joinRoom);
+    document.getElementById('joinCodeInput').addEventListener('keydown', e => { if (e.key === 'Enter') joinRoom(); });
+    document.getElementById('copyCodeBtn').addEventListener('click', () => { if (currentRoomCode) copyText(currentRoomCode); });
+    document.getElementById('leaveRoomBtn').addEventListener('click', leaveRoom);
+    document.getElementById('addBotBtn').addEventListener('click', addBot);
+    document.getElementById('toggleReadyBtn').addEventListener('click', toggleReady);
+    document.getElementById('startGameBtn').addEventListener('click', startGame);
+    document.getElementById('rematchBtn').addEventListener('click', startGame);
+    document.getElementById('backToLobbyBtn').addEventListener('click', backToLobby);
+
+    document.getElementById('openRulesBtn').addEventListener('click', () => document.getElementById('rulesModal').classList.remove('hidden'));
+    document.getElementById('closeRulesBtn').addEventListener('click', () => document.getElementById('rulesModal').classList.add('hidden'));
+    document.getElementById('openSelfTestBtn').addEventListener('click', () => {
+      document.getElementById('selfTestModal').classList.remove('hidden');
+      runSelfTests();
+    });
+    document.getElementById('homeSelfTestBtn').addEventListener('click', () => {
+      document.getElementById('selfTestModal').classList.remove('hidden');
+      runSelfTests();
+    });
+    document.getElementById('closeSelfTestBtn').addEventListener('click', () => document.getElementById('selfTestModal').classList.add('hidden'));
+    document.getElementById('runSelfTestBtn').addEventListener('click', runSelfTests);
+
+    document.getElementById('actionModalCancelBtn').addEventListener('click', () => document.getElementById('actionModal').classList.add('hidden'));
+    document.getElementById('actionModalCloseBtn').addEventListener('click', () => document.getElementById('actionModal').classList.add('hidden'));
+
+    window.addEventListener('load', initApp);
+  </script>
+</body>
+</html>
