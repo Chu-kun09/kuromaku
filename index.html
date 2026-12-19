@@ -181,6 +181,184 @@
     ::-webkit-scrollbar-track { background: #0a0f1c; }
     ::-webkit-scrollbar-thumb { background: #2e416e; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #c99e32; }
+
+    /* =====================================================
+       固定カメラ・立体楕円テーブル（CSS 3D）＆カード飛行演出
+       ===================================================== */
+    .table-stage {
+      perspective: 1100px;
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+    }
+    @media (min-width: 640px) {
+      .table-stage { min-height: 460px; }
+    }
+
+    .table-ellipse-wrap {
+      position: absolute;
+      inset: 14% 7% 20% 7%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .table-ellipse {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transform: rotateX(46deg);
+      transform-style: preserve-3d;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(30, 50, 92, 0.92) 0%, rgba(12, 20, 40, 0.96) 58%, rgba(5, 8, 18, 0.99) 100%);
+      border: 4px solid rgba(201, 158, 50, 0.52);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.85),
+        0 10px 0 #3f2f0d,
+        0 16px 26px rgba(0, 0, 0, 0.9),
+        inset 0 0 60px rgba(0, 0, 0, 0.78),
+        inset 0 0 0 3px rgba(250, 227, 156, 0.16);
+      position: relative;
+    }
+    .table-ellipse::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(232, 196, 104, 0.25);
+    }
+
+    /* 中央の捨て札山エリア */
+    .table-center-hub {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .discard-stack-zone {
+      position: relative;
+      width: 78px;
+      height: 108px;
+    }
+    @media (min-width: 640px) {
+      .discard-stack-zone {
+        width: 90px;
+        height: 124px;
+      }
+    }
+
+    /* 他プレイヤー席（楕円周囲に配置） */
+    .seat-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      transition: transform 0.25s ease;
+    }
+    .seat-badge {
+      background: linear-gradient(180deg, rgba(22, 32, 56, 0.94) 0%, rgba(8, 12, 24, 0.96) 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+    }
+    .seat-active .seat-badge {
+      border-color: #fae39c;
+      box-shadow: 0 0 0 2px rgba(232, 196, 104, 0.65), 0 0 24px rgba(232, 196, 104, 0.55);
+    }
+    .seat-fan {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.7));
+    }
+    .seat-fan-card {
+      width: 18px;
+      height: 27px;
+      border-radius: 4px;
+      margin-left: -8px;
+    }
+    .seat-fan-card:first-child { margin-left: 0; }
+
+    /* 自分の手札ファン状レイアウト */
+    .my-hand-fan {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      min-height: 224px;
+      padding: 18px 8px 6px 8px;
+      overflow-x: auto;
+      overflow-y: visible;
+    }
+    .my-hand-fan .card-ui {
+      margin-left: -14px;
+      transform-origin: bottom center;
+    }
+    .my-hand-fan .card-ui:first-child { margin-left: 0; }
+    @media (min-width: 640px) {
+      .my-hand-fan .card-ui { margin-left: -10px; }
+    }
+    .my-hand-fan .card-ui:hover:not(:disabled) {
+      transform: translateY(-22px) scale(1.06) rotate(0deg) !important;
+      z-index: 30;
+    }
+
+    /* マイクロシェイク（バーン！着地時の軽い揺れ） */
+    @keyframes tableShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-5px, 3px); }
+      35% { transform: translate(5px, -3px); }
+      55% { transform: translate(-3px, 2px); }
+      75% { transform: translate(3px, -1px); }
+    }
+    .shake-impact {
+      animation: tableShake 0.34s ease-out;
+    }
+
+    /* 衝撃波リング */
+    @keyframes shockwaveExpand {
+      0% { transform: translate(-50%, -50%) scale(0.25); opacity: 0.95; border-width: 6px; }
+      100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; border-width: 1px; }
+    }
+    .fx-shockwave {
+      position: fixed;
+      width: 110px;
+      height: 110px;
+      border-radius: 9999px;
+      border: 5px solid #fae39c;
+      box-shadow: 0 0 28px rgba(250, 227, 156, 0.8), inset 0 0 20px rgba(225, 29, 72, 0.6);
+      pointer-events: none;
+      z-index: 44;
+      animation: shockwaveExpand 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* パーティクル */
+    @keyframes particleBurst {
+      0% { transform: translate(-50%, -50%) translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0.2); opacity: 0; }
+    }
+    .fx-particle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 45;
+      animation: particleBurst 0.55s ease-out forwards;
+    }
+
+    /* 飛行カード */
+    .fx-flying-card {
+      position: fixed;
+      pointer-events: none;
+      z-index: 46;
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.78);
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-gold-500 selection:text-noir-950">
@@ -235,6 +413,9 @@
 
   <!-- トースト通知 -->
   <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 items-center pointer-events-none w-[92%] max-w-md"></div>
+
+  <!-- カード飛行・衝撃波・パーティクル専用オーバーレイ -->
+  <div id="fxLayer" class="fixed inset-0 z-40 pointer-events-none overflow-hidden"></div>
 
   <!-- ドラマチック・カードプレイ・カットイン演出オーバーレイ -->
   <div id="cutinOverlay" class="hidden fixed inset-0 z-40 pointer-events-none flex items-center justify-center p-4">
@@ -362,40 +543,52 @@
             <span class="px-2 py-1 rounded-lg bg-noir-800 border border-slate-600 text-[11px] text-slate-300">＋ ランダム枠 <strong id="lobbyRandomBadge" class="text-gold-300">8枚</strong></span>
           </div>
         </div>
+    <!-- 3. ゲームプレイ画面（固定カメラ・立体円卓レイアウト） -->
+    <section id="gameView" class="hidden flex flex-col gap-3">
 
-        <div class="flex flex-col sm:flex-row gap-3 justify-end">
-          <button id="toggleReadyBtn" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-noir-800 hover:bg-noir-700 border border-slate-500 text-white font-bold transition active:scale-95">
-            準備完了にする
-          </button>
-          <button id="startGameBtn" class="hidden w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-crimson-600 to-crimson-500 hover:from-crimson-500 hover:to-rose-500 text-white font-black shadow-lg shadow-crimson-600/35 transition active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed">
-            ゲームを開始する
-          </button>
+      <!-- 上部：テーブルステータスバー -->
+      <div class="noir-felt rounded-2xl px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="px-2.5 py-1 rounded-lg bg-noir-950 border border-gold-500/40 text-xs font-mono font-bold text-gold-300" id="gameRoomBadge">----</span>
+          <div id="turnIndicator" class="text-sm sm:text-base font-bold text-white"></div>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span id="phaseBadge" class="hidden px-2.5 py-1 rounded-lg bg-amber-600/25 border border-amber-400/50 text-amber-300 font-bold"></span>
+          <span id="mySideBadge" class="hidden px-2.5 py-1 rounded-lg bg-crimson-700/35 border border-crimson-400/60 text-crimson-200 font-bold">黒幕陣営（共犯者）</span>
         </div>
       </div>
-    </section>
 
-    <!-- 3. ゲームプレイ画面 -->
-    <section id="gameView" class="hidden flex flex-col gap-4">
-
-      <!-- 上部：テーブルステータス ＆ プレイヤーシート -->
-      <div class="noir-felt rounded-2xl p-3 sm:p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-gold-500/20">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <span class="px-2.5 py-1 rounded-lg bg-noir-950 border border-gold-500/40 text-xs font-mono font-bold text-gold-300" id="gameRoomBadge">----</span>
-            <div id="turnIndicator" class="text-sm sm:text-base font-bold text-white"></div>
-          </div>
-          <div class="flex items-center gap-2 text-xs">
-            <span id="phaseBadge" class="hidden px-2.5 py-1 rounded-lg bg-amber-600/25 border border-amber-400/50 text-amber-300 font-bold"></span>
-            <span id="mySideBadge" class="hidden px-2.5 py-1 rounded-lg bg-crimson-700/35 border border-crimson-400/60 text-crimson-200 font-bold">黒幕陣営（共犯者）</span>
-          </div>
+      <!-- メイン：固定カメラ立体楕円テーブルステージ -->
+      <div id="tableStage" class="noir-felt rounded-3xl p-2 sm:p-4 table-stage overflow-hidden">
+        <!-- 楕円テーブル本体（CSS 3D rotateX） -->
+        <div class="table-ellipse-wrap">
+          <div class="table-ellipse"></div>
         </div>
 
-        <!-- プレイヤーシート（他人の手札は裏面カードのみ描画） -->
-        <div id="playersBoard" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3"></div>
+        <!-- テーブル中央：捨て札山（ランダム角度で重なる） -->
+        <div class="table-center-hub" id="centerDiscardAnchor">
+          <div id="centerDiscardStack" class="discard-stack-zone"></div>
+          <span class="mt-2 px-2.5 py-0.5 rounded-full bg-noir-950/90 border border-gold-500/40 text-[10px] font-bold text-gold-300">
+            捨て札 <span id="discardCount">0</span> 枚
+          </span>
+        </div>
+
+        <!-- 周囲の他プレイヤー席（JSで楕円アーク配置） -->
+        <div id="playersBoard" class="absolute inset-0 pointer-events-none"></div>
+
+        <!-- テーブル下部：自分席アンカー＆扇形（ファン）手札エリア -->
+        <div id="mySeatAnchor" class="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 w-[98%] max-w-4xl z-20 flex flex-col items-center">
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-0.5 px-3 py-1 rounded-full bg-noir-950/85 border border-gold-500/35 shadow-lg">
+            <span class="text-xs font-black text-gold-300 gold-glow-text">あなた</span>
+            <span id="myHandCount" class="px-2 py-0.5 rounded-full bg-noir-800 border border-gold-500/30 text-[10px] font-bold text-gold-200">0 枚</span>
+            <span id="handInstruction" class="text-[11px] sm:text-xs text-slate-200 font-semibold"></span>
+          </div>
+          <div id="myHandContainer" class="my-hand-fan w-full"></div>
+        </div>
       </div>
 
-      <!-- 中央：捜査ログ ＆ 場の捨て札 -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <!-- 下部サブパネル：捜査ログ ＆ 捨て札履歴リスト -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <div class="lg:col-span-2 noir-felt rounded-2xl p-3 sm:p-4 flex flex-col">
           <div class="flex items-center justify-between mb-2">
             <h3 class="text-xs font-bold text-gold-300 tracking-wider uppercase flex items-center gap-1.5">
@@ -403,30 +596,18 @@
             </h3>
             <span class="text-[11px] text-slate-400">最新順</span>
           </div>
-          <div id="actionLogList" class="h-36 sm:h-44 overflow-y-auto space-y-1.5 pr-1 text-xs sm:text-sm"></div>
+          <div id="actionLogList" class="h-28 sm:h-36 overflow-y-auto space-y-1.5 pr-1 text-xs sm:text-sm"></div>
         </div>
 
         <div class="noir-felt rounded-2xl p-3 sm:p-4 flex flex-col">
           <div class="flex items-center justify-between mb-2">
             <h3 class="text-xs font-bold text-slate-300 tracking-wider uppercase flex items-center gap-1.5">
-              <span>🃏</span><span>場の捨て札</span>
+              <span>🃏</span><span>捨て札履歴</span>
             </h3>
-            <span id="discardCount" class="text-[11px] text-gold-400 font-bold">0 枚</span>
+            <span class="text-[11px] text-slate-400">最新順</span>
           </div>
-          <div id="discardList" class="h-36 sm:h-44 overflow-y-auto flex flex-wrap gap-1.5 content-start pr-1"></div>
+          <div id="discardList" class="h-28 sm:h-36 overflow-y-auto flex flex-wrap gap-1.5 content-start pr-1"></div>
         </div>
-      </div>
-
-      <!-- 下部：自分の手札エリア -->
-      <div id="myHandArea" class="noir-felt rounded-3xl p-4 sm:p-6 border-gold-500/35">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2">
-            <h3 class="text-sm sm:text-base font-black text-gold-300 gold-glow-text">あなたの手札</h3>
-            <span id="myHandCount" class="px-2.5 py-0.5 rounded-full bg-noir-950 border border-gold-500/30 text-xs font-bold text-gold-200">0 枚</span>
-          </div>
-          <p id="handInstruction" class="text-xs sm:text-sm text-slate-200 font-semibold"></p>
-        </div>
-        <div id="myHandContainer" class="flex flex-wrap justify-center gap-3 sm:gap-4 pt-2 pb-1"></div>
       </div>
 
     </section>
@@ -633,197 +814,254 @@
           osc.connect(gain); gain.connect(ctx.destination);
           osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.8);
         });
+      },
+      // カード着地「バーン！」叩きつけ音
+      playSlam() {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(155, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.16);
+        gain.gain.setValueAtTime(0.32, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.2);
+      },
+      // カード移動「プシッ！」空気音
+      playWhoosh() {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const bufferSize = ctx.sampleRate * 0.16;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(600, now);
+        filter.frequency.exponentialRampToValueAtTime(2200, now + 0.12);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        noise.start(now);
       }
     };
 
     // =========================================================
-    // 3. 演出速度設定（ゆっくり / ふつう / はやい）
+    // 7. 立体円卓・カード飛行・バーン！衝撃波・カットイン演出
     // =========================================================
-    const SPEED_PRESETS = {
-      slow:   { label: 'ゆっくり', botDelayMs: 2400, cutinMs: 2000, subDelayMs: 1100 },
-      normal: { label: 'ふつう',   botDelayMs: 1600, cutinMs: 1500, subDelayMs: 800  },
-      fast:   { label: 'はやい',   botDelayMs: 700,  cutinMs: 950,  subDelayMs: 420  }
-    };
-    let currentSpeedKey = 'normal';
+    let lastCutinSeq = 0;
+    let cutinTimer = null;
+    let highlightedTargetId = null;
+    let highlightTimer = null;
 
-    // =========================================================
-    // 4. 全11種類の専用カスタムSVGアートワーク ＆ カード定義
-    // =========================================================
-    const CARD_SVGS = {
-      // 黒幕：シルクハットと光る赤い瞳のシルエット
-      mastermind: `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none">
-        <defs><radialGradient id="gM" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e11d48" stop-opacity="0.45"/><stop offset="100%" stop-color="#04060c" stop-opacity="0"/></radialGradient></defs>
-        <circle cx="40" cy="40" r="36" fill="url(#gM)"/>
-        <path d="M16 42h48M24 42l4-26h24l4 26" fill="#0f172a" stroke="#e8c468" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M26 36h28" stroke="#e11d48" stroke-width="3.5"/>
-        <path d="M22 44c2 14 10 22 18 22s16-8 18-22" fill="#090d16" stroke="#475569" stroke-width="1.5"/>
-        <ellipse cx="32" cy="51" rx="3.8" ry="2" fill="#fb7185"/>
-        <ellipse cx="48" cy="51" rx="3.8" ry="2" fill="#fb7185"/>
-        <circle cx="32" cy="51" r="1.2" fill="#fff"/>
-        <circle cx="48" cy="51" r="1.2" fill="#fff"/>
-      </svg>`,
-
-      // 捜査官：虫眼鏡と輝く星バッジ
-      detective: `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none">
-        <circle cx="35" cy="34" r="19" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" stroke-width="3"/>
-        <circle cx="35" cy="34" r="13" stroke="#bae6fd" stroke-width="1.2" stroke-dasharray="3 3"/>
-        <path d="M49 48l17 17" stroke="#e8c468" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M35 23l2.6 6.2 6.7.6-5.1 4.4 1.6 6.5L35 37.2l-5.8 3.5 1.6-6.5-5.1-4.4 6.7-.6L35 23z" fill="#fae39c"/>
-      </svg>`,
-
-      // 共犯者：仮面の影と短剣
-      accomplice: `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none">
-        <path d="M18 32c0-7 10-12 22-12s22 5 22 12c0 11-8 21-22 21S18 43 18 32z" fill="#1e1b2e" stroke="#fb7185" stroke-width="2.2"/>
-        <path d="M26 33c3-2 7-2 10 0-3 3-7 3-10 0zM44 33c3-2 7-2 10 0-3 3-7 3-10 0z" fill="#fb7185"/>
-        <path d="M56 16L24 64" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M22 54l10 8" stroke="#e8c468" stroke-width="3.2" stroke-linecap="round"/>
-      </svg>`,
-
-      // 鉄壁の証拠：封印された懐中時計と紋章
-      alibi: `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none">
-        <path d="M40 12l24 9v18c0 15-10 25-24 30-14-5-24-15-24-30V21l24-9z" fill="#083344" stroke="#22d3ee" stroke-width="2.5"/>
-        <circle cx="40" cy="40" r="14" fill="#0f172a" stroke="#e8c468" stroke-width="2.2"/>
-        <path d="M40 31v9l6 4" stroke="#fae39c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="40" cy="40" r="2" fill="#22d3ee"/>
-      </svg>`,
-
-      // 追撃犬：赤い首輪の鋭い猟犬
-      hound: `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none">
-        <path d="M20 58l8-28 6-14 8 10h12l8-10 4 14 4 12-10 6-6 10H20z" fill="#1c1917" stroke="#fb923c" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M26 48h28" stroke="#e11d48" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="40" cy="52" r="3" fill="#e8c468"/>
-        <polygon points="46,31 53,30 50,35" fill="#fb923c"/>
-        <path d="M58 40l8-2-4 6" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
-      </svg>`,
-
-      // 密告者：鍵穴から覗く目
-      informant: `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none">
-        <path d="M40 14a16 16 0 0 0-11 27.6L24 66h32l-5-24.4A16 16 0 0 0 40 14z" fill="#022c22" stroke="#34d399" stroke-width="2.5"/>
-        <path d="M28 30c3.5-5 8.5-7 12-7s8.5 2 12 7c-3.5 5-8.5 7-12 7s-8.5-2-12-7z" fill="#ecfdf5"/>
-        <circle cx="40" cy="30" r="4.5" fill="#059669"/>
-        <circle cx="40" cy="30" r="2" fill="#020617"/>
-      </svg>`,
-
-      // 闇取引：交差する手と機密封筒
-      trade: `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none">
-        <rect x="18" y="24" width="44" height="30" rx="4" fill="#2e1065" stroke="#c084fc" stroke-width="2.4"/>
-        <path d="M18 26l22 16 22-16" stroke="#c084fc" stroke-width="2.2"/>
-        <circle cx="40" cy="41" r="5.5" fill="#e11d48" stroke="#fae39c" stroke-width="1.5"/>
-        <path d="M12 60h18l6-6M68 60H50l-6-6" stroke="#e8c468" stroke-width="2.6" stroke-linecap="round"/>
-      </svg>`,
-
-      // 噂話：広がる波紋とシルエット
-      rumor: `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none">
-        <circle cx="40" cy="40" r="28" stroke="#818cf8" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.6"/>
-        <circle cx="40" cy="40" r="19" stroke="#a5b4fc" stroke-width="2" opacity="0.85"/>
-        <path d="M26 35c0-6 6-11 14-11s14 5 14 11-6 11-14 11c-2 0-4-.3-6-1l-7 4 2-6c-2-2-3-5-3-8z" fill="#312e81" stroke="#c7d2fe" stroke-width="2"/>
-        <circle cx="35" cy="35" r="2" fill="#fae39c"/><circle cx="40" cy="35" r="2" fill="#fae39c"/><circle cx="45" cy="35" r="2" fill="#fae39c"/>
-      </svg>`,
-
-      // 捜査会議：円卓と書類
-      meeting: `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none">
-        <ellipse cx="40" cy="44" rx="28" ry="18" fill="#134e4a" stroke="#2dd4bf" stroke-width="2.5"/>
-        <rect x="30" y="34" width="20" height="15" rx="2" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
-        <path d="M34 39h12M34 43h9" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="40" cy="18" r="5" fill="#99f6e4"/><circle cx="15" cy="30" r="4.5" fill="#5eead4"/><circle cx="65" cy="30" r="4.5" fill="#5eead4"/>
-      </svg>`,
-
-      // 目撃者：ランタンと足跡
-      witness: `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none">
-        <defs><radialGradient id="gW" cx="50%" cy="45%" r="45%"><stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/><stop offset="100%" stop-color="#04060c" stop-opacity="0"/></radialGradient></defs>
-        <circle cx="40" cy="40" r="34" fill="url(#gW)"/>
-        <path d="M32 22h16l4 28H28l4-28z" fill="#451a03" stroke="#fbbf24" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M35 22v-5a5 5 0 0 1 10 0v5" stroke="#e8c468" stroke-width="2.2"/>
-        <ellipse cx="40" cy="37" rx="4.5" ry="7" fill="#fef08a"/>
-        <path d="M26 56h28" stroke="#e8c468" stroke-width="3" stroke-linecap="round"/>
-      </svg>`,
-
-      // 一般人：雨傘のシルエット
-      citizen: `<svg viewBox="0 0 80 80" class="w-full h-full" fill="none">
-        <path d="M16 42c0-14 11-24 24-24s24 10 24 24H16z" fill="#1e293b" stroke="#94a3b8" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M40 14v46a5 5 0 0 1-10 0" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M22 18l-3 6M58 16l-3 6M64 28l-3 6" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>`
-    };
-
-    const CARD_DEFS = {
-      witness: {
-        id: 'witness', name: '目撃者', icon: '👁️', badge: '固定×1',
-        color: 'border-amber-400/80 text-amber-300', bgAccent: 'from-amber-950/75 via-noir-900 to-noir-950',
-        cutinTheme: 'border-amber-400 bg-gradient-to-b from-amber-950/95 to-noir-950/95',
-        cutinText: '事件の幕が上がる…！',
-        desc: '最初のターンに必ず出すカード。このカードを持つ人からゲームを開始する。'
-      },
-      mastermind: {
-        id: 'mastermind', name: '黒幕', icon: '🦇', badge: '固定×1',
-        color: 'border-crimson-500/90 text-crimson-300', bgAccent: 'from-crimson-950/85 via-noir-900 to-noir-950',
-        cutinTheme: 'border-crimson-500 bg-gradient-to-b from-crimson-950/95 to-noir-950/95',
-        cutinText: '闇夜へ完全逃亡…！黒幕の勝利！',
-        desc: '手札の最後の1枚として場に出せれば「黒幕陣営」の勝利。手札が2枚以上ある時は出せない。'
-      },
-      detective: {
-        id: 'detective', name: '捜査官', icon: '🕵️', badge: '固定1+枠3',
-        color: 'border-sky-400/85 text-sky-300', bgAccent: 'from-sky-950/80 via-noir-900 to-noir-950',
-        cutinTheme: 'border-sky-400 bg-gradient-to-b from-sky-950/95 to-noir-950/95',
-        cutinText: '黒幕を名指し！真相を暴け！',
-        desc: '他プレイヤー1人を指名し、黒幕なら即座に勝利（相手が『鉄壁の証拠』を持っていれば回避）。'
-      },
-      alibi: {
-        id: 'alibi', name: '鉄壁の証拠', icon: '🛡️', badge: '固定1+枠4',
-        color: 'border-cyan-400/85 text-cyan-300', bgAccent: 'from-cyan-950/75 via-noir-900 to-noir-950',
-        cutinTheme: 'border-cyan-400 bg-gradient-to-b from-cyan-950/95 to-noir-950/95',
-        cutinText: '完璧なアリバイを提示！',
-        desc: '手札に持っている間、捜査官に指名されても「黒幕ではない」と回避できる。場に出しても効果なし。'
-      },
-      accomplice: {
-        id: 'accomplice', name: '共犯者', icon: '👥', badge: '枠2',
-        color: 'border-rose-400/85 text-rose-300', bgAccent: 'from-rose-950/80 via-noir-900 to-noir-950',
-        cutinTheme: 'border-rose-500 bg-gradient-to-b from-rose-950/95 to-noir-950/95',
-        cutinText: '闇の裏切り…！黒幕陣営へ加担！',
-        desc: '場に出すと黒幕陣営になり、黒幕が勝利した時に共に勝利する。'
-      },
-      hound: {
-        id: 'hound', name: '追撃犬', icon: '🐺', badge: '枠1',
-        color: 'border-orange-400/85 text-orange-300', bgAccent: 'from-orange-950/75 via-noir-900 to-noir-950',
-        cutinTheme: 'border-orange-400 bg-gradient-to-b from-orange-950/95 to-noir-950/95',
-        cutinText: '鋭い嗅覚が獲物を追う！',
-        desc: '相手の伏せカードから1枚確認。黒幕なら『鉄壁の証拠』を貫通して即勝利！ハズレなら戻す。'
-      },
-      trade: {
-        id: 'trade', name: '闇取引', icon: '🤝', badge: '枠5',
-        color: 'border-purple-400/85 text-purple-300', bgAccent: 'from-purple-950/80 via-noir-900 to-noir-950',
-        cutinTheme: 'border-purple-400 bg-gradient-to-b from-purple-950/95 to-noir-950/95',
-        cutinText: '裏社会での秘密交換が始まる…',
-        desc: '手札がある他プレイヤー1人を選び、お互いに1枚ずつ選んで交換する。'
-      },
-      rumor: {
-        id: 'rumor', name: '噂話', icon: '💬', badge: '枠4',
-        color: 'border-indigo-400/85 text-indigo-300', bgAccent: 'from-indigo-950/80 via-noir-900 to-noir-950',
-        cutinTheme: 'border-indigo-400 bg-gradient-to-b from-indigo-950/95 to-noir-950/95',
-        cutinText: '全員の手札が左隣へ動く！',
-        desc: '手札がある全員が、左隣（前の番号）のプレイヤーへ手札から1枚渡す。'
-      },
-      informant: {
-        id: 'informant', name: '密告者', icon: '🕶️', badge: '枠2',
-        color: 'border-emerald-400/85 text-emerald-300', bgAccent: 'from-emerald-950/75 via-noir-900 to-noir-950',
-        cutinTheme: 'border-emerald-400 bg-gradient-to-b from-emerald-950/95 to-noir-950/95',
-        cutinText: '極秘情報をこっそり覗き見る…',
-        desc: '手札がある他プレイヤー1人の手札をすべてこっそり見る（本人の画面のみ表示）。'
-      },
-      meeting: {
-        id: 'meeting', name: '捜査会議', icon: '📋', badge: '枠3',
-        color: 'border-teal-400/85 text-teal-300', bgAccent: 'from-teal-950/75 via-noir-900 to-noir-950',
-        cutinTheme: 'border-teal-400 bg-gradient-to-b from-teal-950/95 to-noir-950/95',
-        cutinText: '緊急招集！全員で1枚ずつ提出！',
-        desc: '手札がある全員が1枚選び、一斉に右隣（次の番号）のプレイヤーへ渡す。'
-      },
-      citizen: {
-        id: 'citizen', name: '一般人', icon: '👤', badge: '枠4',
-        color: 'border-slate-400/75 text-slate-300', bgAccent: 'from-slate-800/70 via-noir-900 to-noir-950',
-        cutinTheme: 'border-slate-400 bg-gradient-to-b from-slate-800/95 to-noir-950/95',
-        cutinText: '静かに様子を窺う…',
-        desc: '特殊効果なし。ブラフや手札枚数の調整にいつでも場に出せる。'
+    // 席IDから画面上の中心座標を取得（自分 or 他プレイヤー or 中央）
+    function getSeatCenter(playerId) {
+      let el = null;
+      if (playerId === currentUser?.uid) {
+        el = document.getElementById('mySeatAnchor');
+      } else {
+        el = document.querySelector(`[data-seat-id="${playerId}"]`);
       }
+      if (!el) el = document.getElementById('centerDiscardAnchor');
+      const r = el.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+
+    function spawnShockwaveAndParticles(x, y, isRed = false) {
+      const fx = document.getElementById('fxLayer');
+      if (!fx) return;
+
+      // 衝撃波リング
+      const ring = document.createElement('div');
+      ring.className = 'fx-shockwave';
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+      if (isRed) ring.style.borderColor = '#fb7185';
+      fx.appendChild(ring);
+      setTimeout(() => ring.remove(), 620);
+
+      // パーティクル
+      const colors = isRed ? ['#fb7185', '#e11d48', '#fae39c', '#ffffff'] : ['#fae39c', '#e8c468', '#38bdf8', '#ffffff'];
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('div');
+        p.className = 'fx-particle';
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() * 0.25);
+        const dist = 55 + Math.random() * 75;
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.background = colors[i % colors.length];
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        fx.appendChild(p);
+        setTimeout(() => p.remove(), 600);
+      }
+
+      // テーブルを軽く揺らす（マイクロシェイク）
+      const stage = document.getElementById('tableStage');
+      if (stage) {
+        stage.classList.remove('shake-impact');
+        void stage.offsetWidth;
+        stage.classList.add('shake-impact');
+      }
+    }
+
+    // 席→中央へのカード飛行＆フリップ＆叩きつけ「バーン！」
+    function animateCardPlayFlight(actorId, cardId, onImpact) {
+      const fx = document.getElementById('fxLayer');
+      const start = getSeatCenter(actorId);
+      const center = getSeatCenter('__CENTER__');
+      if (!fx) { onImpact?.(); return; }
+
+      const def = CARD_DEFS[cardId];
+      const fly = document.createElement('div');
+      const isSlow = currentSpeedKey === 'slow';
+      const dur = isSlow ? 620 : currentSpeedKey === 'fast' ? 300 : 440;
+
+      fly.className = `fx-flying-card w-20 h-28 sm:w-24 sm:h-32 rounded-2xl border-2 ${def ? def.color.split(' ')[0] : 'border-gold-400'} bg-gradient-to-b ${def ? def.bgAccent : 'from-noir-800 to-noir-950'} p-2 flex flex-col items-center justify-between`;
+      fly.style.left = `${start.x - 44}px`;
+      fly.style.top = `${start.y - 60}px`;
+      fly.innerHTML = def
+        ? `<div class="text-[10px] font-black text-white truncate w-full text-center">${def.name}</div><div class="w-12 h-12 sm:w-14 sm:h-14">${CARD_SVGS[cardId]}</div><div class="text-[9px] text-gold-300 font-bold">PLAY</div>`
+        : '';
+      fx.appendChild(fly);
+
+      const dx = center.x - start.x;
+      const dy = center.y - start.y;
+      const finalRot = (Math.random() * 24 - 12).toFixed(1);
+
+      const anim = fly.animate([
+        { transform: `translate(0px, 0px) scale(0.55) rotateY(180deg) rotate(0deg)`, opacity: 0.9 },
+        { transform: `translate(${dx * 0.6}px, ${dy * 0.6 - 50}px) scale(1.22) rotateY(30deg) rotate(${finalRot * 0.5}deg)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(${dx}px, ${dy}px) scale(1.0) rotateY(0deg) rotate(${finalRot}deg)`, opacity: 1 }
+      ], { duration: dur, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+
+      anim.onfinish = () => {
+        SoundFX.playSlam();
+        spawnShockwaveAndParticles(center.x, center.y, cardId === 'mastermind' || cardId === 'accomplice');
+        onImpact?.();
+        setTimeout(() => fly.remove(), 220);
+      };
+    }
+
+    // 席→席への裏向きカード飛行（「プシッ！」交換・移動）
+    function animateCardSwapFlight(fromId, toId, delayMs = 0) {
+      setTimeout(() => {
+        const fx = document.getElementById('fxLayer');
+        if (!fx) return;
+        const start = getSeatCenter(fromId);
+        const end = getSeatCenter(toId);
+        const dx = end.x - start.x;
+        const dy = end.y - start.y;
+
+        const card = document.createElement('div');
+        card.className = 'fx-flying-card card-back w-10 h-14 sm:w-12 sm:h-16 rounded-lg';
+        card.style.left = `${start.x - 22}px`;
+        card.style.top = `${start.y - 30}px`;
+        fx.appendChild(card);
+
+        SoundFX.playWhoosh();
+        const dur = currentSpeedKey === 'slow' ? 680 : currentSpeedKey === 'fast' ? 320 : 480;
+        const anim = card.animate([
+          { transform: `translate(0px, 0px) scale(0.9) rotate(0deg)`, opacity: 0.95 },
+          { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 32}px) scale(1.12) rotate(12deg)`, opacity: 1, offset: 0.5 },
+          { transform: `translate(${dx}px, ${dy}px) scale(0.85) rotate(0deg)`, opacity: 0 }
+        ], { duration: dur, easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)', fill: 'forwards' });
+        anim.onfinish = () => card.remove();
+      }, delayMs);
+    }
+
+    function triggerCutinForEvent(ev) {
+      if (!ev || !ev.seq || ev.seq <= lastCutinSeq) return;
+      lastCutinSeq = ev.seq;
+
+      if (ev.type === 'START') return;
+
+      // ターゲット発光ハイライト
+      if (ev.targetId) {
+        highlightedTargetId = ev.targetId;
+        clearTimeout(highlightTimer);
+        highlightTimer = setTimeout(() => {
+          highlightedTargetId = null;
+          if (currentRoomData) renderGame(currentRoomData);
+        }, SPEED_PRESETS[currentSpeedKey].cutinMs + 700);
+      }
+
+      // 闇取引（2枚がすれ違って飛行）
+      if (ev.type === 'TRADE_COMPLETE' && ev.actorId && ev.targetId) {
+        animateCardSwapFlight(ev.actorId, ev.targetId, 0);
+        animateCardSwapFlight(ev.targetId, ev.actorId, 90);
+        SoundFX.playSwap();
+        return;
+      }
+
+      // 噂話（左隣へ一斉移動）・捜査会議（右隣へ一斉移動）
+      if ((ev.type === 'RUMOR' || ev.type === 'MEETING') && Array.isArray(ev.activeOrder) && ev.activeOrder.length >= 2) {
+        const ord = ev.activeOrder;
+        ord.forEach((pid, pos) => {
+          const toPid = ev.type === 'RUMOR'
+            ? ord[(pos - 1 + ord.length) % ord.length]
+            : ord[(pos + 1) % ord.length];
+          animateCardSwapFlight(pid, toPid, pos * 55);
+        });
+        if (ev.type === 'MEETING') return;
+      }
+
+      const cardId = ev.cardId;
+      if (!cardId || !CARD_DEFS[cardId]) return;
+
+      // カード飛行＆叩きつけ「バーン！」演出を実行
+      if (ev.actorId) {
+        animateCardPlayFlight(ev.actorId, cardId, () => {
+          if (ev.outcome === 'WIN') {
+            SoundFX.playVictory(cardId === 'mastermind');
+          } else {
+            SoundFX.playCutin(cardId === 'mastermind' || cardId === 'detective' || cardId === 'accomplice');
+          }
+        });
+      }
+
+      const def = CARD_DEFS[cardId];
+      // カットイン表示
+      const overlay = document.getElementById('cutinOverlay');
+      const box = document.getElementById('cutinCardBox');
+      const flash = document.getElementById('cutinFlashLayer');
+      const durationMs = ev.outcome === 'WIN'
+        ? SPEED_PRESETS[currentSpeedKey].cutinMs + 550
+        : Math.max(900, SPEED_PRESETS[currentSpeedKey].cutinMs - 150);
+
+      box.className = `relative z-10 w-full max-w-md rounded-3xl p-6 sm:p-7 border-2 text-center shadow-2xl overflow-hidden ${def.cutinTheme}`;
+      box.style.setProperty('--cutin-duration', `${durationMs}ms`);
+
+      document.getElementById('cutinSubText').textContent = ev.outcome === 'WIN' ? 'CASE CLOSED' : 'CARD ACTIVATED';
+      document.getElementById('cutinArtWrap').innerHTML = CARD_SVGS[cardId] || '';
+      document.getElementById('cutinCardName').textContent = def.name;
+      document.getElementById('cutinActors').textContent = ev.targetName
+        ? `${ev.actorName}  ▶  ${ev.targetName}`
+        : `${ev.actorName} が発動`;
+      document.getElementById('cutinBanner').textContent = ev.bannerText || def.cutinText;
+
+      flash.style.background = cardId === 'mastermind' || cardId === 'accomplice'
+        ? 'radial-gradient(circle, rgba(225,29,72,0.55) 0%, transparent 70%)'
+        : 'radial-gradient(circle, rgba(232,196,104,0.45) 0%, transparent 70%)';
+
+      setTimeout(() => {
+        overlay.classList.remove('hidden');
+        box.classList.remove('cutin-animate');
+        flash.classList.remove('cutin-flash');
+        void box.offsetWidth;
+        box.classList.add('cutin-animate');
+        flash.classList.add('cutin-flash');
+        clearTimeout(cutinTimer);
+        cutinTimer = setTimeout(() => overlay.classList.add('hidden'), durationMs);
+      }, currentSpeedKey === 'fast' ? 180 : 280);
+    }
     };
 
     const FIXED_BASE_CARDS = ['witness', 'mastermind', 'detective', 'alibi'];
@@ -1693,39 +1931,80 @@
 
       document.getElementById('mySideBadge').classList.toggle('hidden', !me?.isMastermindSide);
 
-      // プレイヤーシート（他人の手札は高級感ある裏面カードのみ描画）
+      // 自分基準で他プレイヤーを時計回りの楕円アークに配置
+      const total = room.players.length;
+      const myIdx = Math.max(0, room.players.findIndex(p => p.id === currentUser.uid));
+      const others = [];
+      for (let step = 1; step < total; step++) {
+        const idx = (myIdx + step) % total;
+        others.push({ player: room.players[idx], origIdx: idx });
+      }
+
+      // 1〜7人の見やすい固定座標（%）：左下→左→左上→上→右上→右→右下
+      const SEAT_ARCS = {
+        2: [{ x: 25, y: 20 }, { x: 75, y: 20 }],
+        3: [{ x: 14, y: 38 }, { x: 50, y: 14 }, { x: 86, y: 38 }],
+        4: [{ x: 13, y: 40 }, { x: 33, y: 14 }, { x: 67, y: 14 }, { x: 87, y: 40 }],
+        5: [{ x: 12, y: 45 }, { x: 22, y: 18 }, { x: 50, y: 12 }, { x: 78, y: 18 }, { x: 88, y: 45 }],
+        6: [{ x: 11, y: 46 }, { x: 18, y: 20 }, { x: 38, y: 12 }, { x: 62, y: 12 }, { x: 82, y: 20 }, { x: 89, y: 46 }],
+        7: [{ x: 10, y: 48 }, { x: 14, y: 26 }, { x: 30, y: 13 }, { x: 50, y: 11 }, { x: 70, y: 13 }, { x: 86, y: 26 }, { x: 90, y: 48 }]
+      };
+      const arcPositions = SEAT_ARCS[others.length] || SEAT_ARCS[7];
+
       const board = document.getElementById('playersBoard');
-      board.innerHTML = room.players.map((p, idx) => {
-        const isCurrent = idx === room.turnIndex && room.status === 'playing';
-        const isMe = p.id === currentUser.uid;
+      board.innerHTML = others.map((entry, i) => {
+        const p = entry.player;
+        const pos = arcPositions[i] || { x: 50, y: 15 };
+        const isCurrent = entry.origIdx === room.turnIndex && room.status === 'playing';
         const isTargetGlow = highlightedTargetId === p.id;
         const handLen = p.hand ? p.hand.length : 0;
-        const backsHtml = Array.from({ length: handLen }).map(() =>
-          `<span class="card-back inline-block w-4 h-6 rounded-[4px]"></span>`
-        ).join('');
+
+        // テーブル内側を向く裏面ファンカード
+        const fanHtml = Array.from({ length: handLen }).map((_, ci) => {
+          const mid = (handLen - 1) / 2;
+          const deg = (ci - mid) * 11;
+          return `<span class="card-back seat-fan-card" style="transform: rotate(${deg}deg);"></span>`;
+        }).join('');
 
         return `
-          <div class="rounded-2xl p-2.5 sm:p-3 border transition ${
-            isTargetGlow
-              ? 'bg-crimson-950/60 target-highlight'
-              : isCurrent
-                ? 'bg-noir-800/95 border-gold-400 shadow-lg shadow-gold-500/20'
-                : 'bg-noir-950/75 border-slate-700/70'
-          }">
-            <div class="flex items-center justify-between gap-1 mb-1.5">
-              <p class="font-bold text-xs sm:text-sm truncate ${isMe ? 'text-gold-300' : 'text-white'}">
-                ${p.isBot ? '🤖' : ''}${escapeHtml(p.name)}
-              </p>
-              <div class="flex items-center gap-1 shrink-0">
-                ${p.isMastermindSide ? '<span title="共犯者（黒幕陣営）" class="text-xs text-crimson-400">👥</span>' : ''}
-                ${isCurrent && p.isBot ? '<span class="text-[10px] text-indigo-300 thinking-badge">思考中</span>' : ''}
-                ${isCurrent ? '<span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>' : ''}
+          <div
+            data-seat-id="${p.id}"
+            style="left: ${pos.x}%; top: ${pos.y}%;"
+            class="seat-node ${isCurrent ? 'seat-active' : ''} ${isTargetGlow ? 'scale-110' : ''} flex flex-col items-center pointer-events-auto"
+          >
+            <div class="seat-badge rounded-2xl px-2.5 py-1.5 min-w-[82px] sm:min-w-[100px] text-center ${isTargetGlow ? 'target-highlight' : ''}">
+              <div class="flex items-center justify-center gap-1">
+                <span class="text-xs">${p.isBot ? '🤖' : '🕵️'}</span>
+                <span class="font-bold text-[11px] sm:text-xs text-white truncate max-w-[68px] sm:max-w-[84px]">${escapeHtml(p.name)}</span>
+                ${p.isMastermindSide ? '<span title="共犯者" class="text-[10px] text-crimson-400">👥</span>' : ''}
+              </div>
+              <div class="flex items-center justify-center gap-1 mt-0.5">
+                <span class="text-[10px] text-gold-300 font-bold">${handLen}枚</span>
+                ${isCurrent && p.isBot ? '<span class="text-[9px] text-indigo-300 thinking-badge">思考中</span>' : ''}
+                ${isCurrent ? '<span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>' : ''}
               </div>
             </div>
-            <div class="flex items-center justify-between gap-1">
-              <div class="flex items-center gap-1">${backsHtml || '<span class="text-[10px] text-slate-500">手札なし</span>'}</div>
-              <span class="text-[11px] text-slate-300 font-semibold shrink-0">${handLen}枚</span>
-            </div>
+            <div class="seat-fan">${fanHtml || '<span class="text-[9px] text-slate-500 mt-1">なし</span>'}</div>
+          </div>
+        `;
+      }).join('');
+
+      // 中央の捨て札山（直近最大6枚をランダム角度で重ねる）
+      const centerStack = document.getElementById('centerDiscardStack');
+      const piles = (room.discardPile || []).slice(-6);
+      centerStack.innerHTML = piles.map((item, idx) => {
+        const def = CARD_DEFS[item.cardId];
+        const seed = (idx * 37 + item.cardId.charCodeAt(0) * 13) % 28 - 14;
+        const ox = ((idx * 17) % 10) - 5;
+        const oy = ((idx * 13) % 8) - 4;
+        return `
+          <div
+            style="transform: translate(${ox}px, ${oy}px) rotate(${seed}deg); z-index: ${idx + 1};"
+            class="absolute inset-0 rounded-xl border-2 ${def.color.split(' ')[0]} bg-gradient-to-b ${def.bgAccent} p-1.5 flex flex-col items-center justify-between shadow-xl"
+          >
+            <span class="text-[9px] font-black text-white truncate w-full text-center">${def.name}</span>
+            <div class="w-11 h-11 sm:w-12 sm:h-12">${CARD_SVGS[item.cardId]}</div>
+            <span class="text-[8px] text-slate-300 truncate w-full text-center">${escapeHtml(item.playerName)}</span>
           </div>
         `;
       }).join('');
@@ -1776,6 +2055,7 @@
       }
 
       const handContainer = document.getElementById('myHandContainer');
+      const hLen = hand.length;
       handContainer.innerHTML = hand.map((card, idx) => {
         const def = CARD_DEFS[card.id];
         let canClick = false;
@@ -1788,23 +2068,29 @@
           if (!canClick) lockReason = room.turnNumber === 1 ? '1手目は目撃者のみ' : '残り1枚の時のみ';
         }
 
+        // 扇形（ファン状）の角度＆高さオフセット
+        const mid = (hLen - 1) / 2;
+        const fanDeg = (idx - mid) * (hLen >= 5 ? 4.5 : 6);
+        const fanY = Math.abs(idx - mid) * 5;
+
         return `
           <button
             data-hand-idx="${idx}"
             title="${lockReason || def.desc}"
-            class="card-ui w-[46%] sm:w-40 min-h-[195px] sm:min-h-[218px] rounded-2xl border-2 ${def.color.split(' ')[0]} bg-gradient-to-b ${def.bgAccent} p-2.5 sm:p-3 text-left flex flex-col justify-between shadow-xl"
+            style="transform: translateY(${fanY}px) rotate(${fanDeg}deg);"
+            class="card-ui shrink-0 w-28 sm:w-36 min-h-[168px] sm:min-h-[196px] rounded-2xl border-2 ${def.color.split(' ')[0]} bg-gradient-to-b ${def.bgAccent} p-2 sm:p-2.5 text-left flex flex-col justify-between shadow-2xl"
             ${canClick ? '' : 'disabled'}
           >
             <div class="flex items-center justify-between w-full">
-              <span class="font-black text-xs sm:text-sm text-white tracking-wide">${def.name}</span>
-              <span class="text-[9px] px-1.5 py-0.5 rounded bg-black/55 border border-white/15 text-gold-300 font-bold">${def.badge}</span>
+              <span class="font-black text-[11px] sm:text-xs text-white tracking-wide truncate">${def.name}</span>
+              <span class="text-[8px] px-1 py-0.5 rounded bg-black/55 border border-white/15 text-gold-300 font-bold shrink-0">${def.badge}</span>
             </div>
-            <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto my-1.5 rounded-xl bg-noir-950/65 border border-white/10 p-1.5 flex items-center justify-center">
+            <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto my-1 rounded-xl bg-noir-950/65 border border-white/10 p-1 flex items-center justify-center">
               ${CARD_SVGS[card.id]}
             </div>
             <div>
-              <p class="text-[10px] text-slate-300 leading-snug line-clamp-3">${def.desc}</p>
-              ${lockReason ? `<span class="mt-1 inline-block text-[9px] font-bold text-amber-300 bg-black/75 border border-amber-500/40 rounded px-1.5 py-0.5">${lockReason}</span>` : ''}
+              <p class="text-[9px] sm:text-[10px] text-slate-300 leading-snug line-clamp-2">${def.desc}</p>
+              ${lockReason ? `<span class="mt-0.5 inline-block text-[8px] font-bold text-amber-300 bg-black/75 border border-amber-500/40 rounded px-1 py-0.5">${lockReason}</span>` : ''}
             </div>
           </button>
         `;
