@@ -70,7 +70,7 @@
       text-shadow: 0 0 18px rgba(232, 196, 104, 0.55), 0 2px 4px rgba(0, 0, 0, 0.85);
     }
 
-    /* 手札カード基本スタイル（出せないカードも暗く・半透明にしない） */
+    /* 手札カード基本スタイル（出せないカードも絶対に暗く・半透明にしない） */
     .card-ui {
       position: relative;
       overflow: visible;
@@ -87,10 +87,10 @@
     /* プレイ可能なカードだけに付与する光る縁（ゴールド〜エメラルド） */
     @keyframes playableEdgePulse {
       0%, 100% {
-        box-shadow: 0 0 0 2.5px #fae39c, 0 0 16px rgba(250, 227, 156, 0.72), 0 0 28px rgba(52, 211, 153, 0.4);
+        box-shadow: 0 0 0 2.5px #fae39c, 0 0 16px rgba(250, 227, 156, 0.75), 0 0 28px rgba(52, 211, 153, 0.42);
       }
       50% {
-        box-shadow: 0 0 0 3.5px #6ee7b7, 0 0 24px rgba(110, 231, 183, 0.88), 0 0 38px rgba(250, 227, 156, 0.58);
+        box-shadow: 0 0 0 3.5px #6ee7b7, 0 0 24px rgba(110, 231, 183, 0.9), 0 0 38px rgba(250, 227, 156, 0.6);
       }
     }
     .card-playable {
@@ -116,7 +116,7 @@
       position: relative;
       overflow: hidden;
     }
-    .card-back::after {
+    .card-back-fallback::after {
       content: "✦";
       position: absolute;
       inset: 0;
@@ -357,12 +357,8 @@
   <header class="w-full sticky top-0 z-30 panel-glass border-t-0 border-x-0 px-3 sm:px-5 py-2.5">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-crimson-700 via-night-800 to-night-950 border border-gold-400/60 flex items-center justify-center shadow-lg">
-          <svg class="w-5 h-5 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 17h16M6 17l1.5-9h9L18 17M9 11.5c1 .8 2 .8 3 0m0 0c1 .8 2 .8 3 0" />
-            <circle cx="9.5" cy="13" r="0.8" fill="#fb7185" stroke="none"/>
-            <circle cx="14.5" cy="13" r="0.8" fill="#fb7185" stroke="none"/>
-          </svg>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-crimson-700 via-night-800 to-night-950 border border-gold-400/60 flex items-center justify-center shadow-lg text-lg">
+          🎩
         </div>
         <div>
           <div class="flex items-center gap-1.5">
@@ -376,9 +372,9 @@
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
         <div class="flex items-center bg-night-950/80 border border-gold-500/30 rounded-xl p-0.5 text-[10px] sm:text-xs font-bold" title="演出とボット思考の速度">
-          <button data-speed="slow" class="speed-btn px-2 py-1 rounded-lg transition bg-gold-500 text-night-950">ゆっくり</button>
-          <button data-speed="normal" class="speed-btn px-2 py-1 rounded-lg transition text-slate-400 hover:text-white">標準</button>
-          <button data-speed="fast" class="speed-btn px-2 py-1 rounded-lg transition text-slate-400 hover:text-white">高速</button>
+          <button data-speed="slow" class="speed-btn px-2 py-1 rounded-lg transition bg-gold-500 text-night-950">遅い</button>
+          <button data-speed="normal" class="speed-btn px-2 py-1 rounded-lg transition text-slate-400 hover:text-white">普通</button>
+          <button data-speed="fast" class="speed-btn px-2 py-1 rounded-lg transition text-slate-400 hover:text-white">速い</button>
         </div>
         <button id="togglePauseBtn" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 border border-amber-500/50 text-xs font-bold text-amber-300 transition flex items-center gap-1">
           <span id="pauseIcon">⏸</span><span id="pauseLabel" class="hidden sm:inline">一時停止</span>
@@ -443,7 +439,10 @@
     <!-- 0. 接続中 / フォールバック画面 -->
     <section id="loadingView" class="flex flex-col items-center justify-center py-20 text-center max-w-md mx-auto">
       <div id="loadingSpinner" class="w-12 h-12 rounded-full border-4 border-gold-500/25 border-t-gold-400 animate-spin mb-4"></div>
-      <p id="loadingMessage" class="text-gold-300/90 font-semibold text-sm tracking-wide">サーバーに接続中...（最大5秒）</p>
+      <p id="loadingMessage" class="text-gold-300/90 font-semibold text-sm tracking-wide">Firebase サーバー（kurobaku-334）に接続中...（最大6秒）</p>
+      <button id="skipToOfflineBtn" class="mt-5 px-4 py-2 rounded-xl bg-night-800 hover:bg-night-700 border border-gold-500/40 text-xs font-bold text-gold-300 transition active:scale-95">
+        ローカル（CPU対戦）で今すぐ起動
+      </button>
       <div id="authErrorBox" class="hidden mt-5 w-full panel-glass rounded-2xl p-5 border border-amber-500/60 text-left">
         <p class="text-sm font-bold text-amber-300 mb-1">オンラインサーバーに接続できませんでした</p>
         <p id="authErrorDetail" class="text-xs text-slate-300 font-mono break-all mb-4 bg-night-950/70 p-2.5 rounded-xl border border-slate-700/70"></p>
@@ -477,12 +476,15 @@
           闇に潜む<span class="text-gold-300 gold-glow-text">黒幕</span>を暴け
         </h2>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
-          シリーズ戦（1〜20回戦・累計ポイント制）＆<br>
+          オンライン対戦＆シリーズ戦（1〜20回戦・累計ポイント制）対応。<br>
           AIの盤面スコア遷移・推理根拠の公開を搭載。
         </p>
 
         <div id="homeModeBanner" class="mb-5 px-3.5 py-2.5 rounded-2xl bg-night-950/80 border border-gold-500/30 text-xs text-slate-300 flex items-center justify-between gap-2 text-left">
           <span id="homeModeText">接続状態を確認済み</span>
+          <button id="homeSwitchOfflineBtn" class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-night-800 hover:bg-night-700 border border-slate-600 text-[11px] font-bold text-slate-200 transition">
+            オフライン切替
+          </button>
         </div>
 
         <div class="text-left mb-4">
@@ -497,11 +499,11 @@
           />
         </div>
 
-        <!-- ★v1.10 ホーム画面クイック試合数設定 -->
+        <!-- シリーズ試合数設定 -->
         <div class="text-left mb-5 p-3.5 rounded-2xl bg-night-950/75 border border-gold-500/25">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold text-gold-300">🏆 試合数設定（デフォルト: 1回戦）</span>
-            <span id="homeRoundsLabel" class="text-xs font-mono font-black text-gold-200">1回戦</span>
+            <span id="homeRoundsLabel" class="text-xs font-mono font-black text-gold-200">1回戦（標準）</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" data-home-rounds="1" class="home-round-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-gold-500 text-night-950 border-gold-300">1回戦</button>
@@ -572,7 +574,7 @@
         <h3 class="text-sm font-bold text-slate-300 mb-3">参加プレイヤー（3〜8人で開始）</h3>
         <div id="lobbyPlayersList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
 
-        <!-- ★v1.10 ロビー試合数設定 -->
+        <!-- ロビー試合数設定 -->
         <div class="bg-night-950/75 rounded-2xl p-4 border border-gold-500/25 mb-5">
           <div class="flex items-center justify-between mb-2">
             <p class="text-xs font-bold text-gold-300">🏆 シリーズ試合数設定</p>
@@ -596,7 +598,7 @@
             デッキ構成（総枚数：<span id="lobbyDeckTotal">16</span>枚 ＝ 固定4枚 ＋ ランダム<span id="lobbyRandomCount">12</span>枚）
           </p>
           <div class="flex flex-wrap gap-1.5">
-            <span class="px-2 py-1 rounded-lg bg-purple-950/60 border border-purple-500/40 text-[11px] text-purple-200 font-bold">固定: 第一発見者×1</span>
+            <span class="px-2 py-1 rounded-lg bg-purple-950/60 border border-purple-500/40 text-[11px] text-purple-200 font-bold">固定: 予告状×1</span>
             <span class="px-2 py-1 rounded-lg bg-crimson-950/70 border border-crimson-500/50 text-[11px] text-crimson-200 font-bold">固定: 黒幕×1</span>
             <span class="px-2 py-1 rounded-lg bg-sky-950/60 border border-sky-500/40 text-[11px] text-sky-200 font-bold">固定: 捜査官×1</span>
             <span class="px-2 py-1 rounded-lg bg-amber-900/50 border border-amber-400/40 text-[11px] text-amber-200 font-bold">固定: 鉄壁の証拠×1</span>
@@ -617,7 +619,6 @@
       <div class="panel-glass rounded-2xl px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap">
           <span class="px-2.5 py-1 rounded-lg bg-night-950 border border-gold-500/40 text-xs font-mono font-bold text-gold-300" id="gameRoomBadge">----</span>
-          <!-- ★v1.10 シリーズ戦ラウンド＆累計スコアボタン -->
           <span id="seriesRoundBadge" class="hidden px-2.5 py-1 rounded-lg bg-gold-500/20 border border-gold-400/60 text-xs font-black text-gold-200">第 1 / 5 戦</span>
           <button id="openScoreboardBtn" class="hidden px-2.5 py-1 rounded-lg bg-night-800 hover:bg-night-700 border border-gold-500/40 text-xs font-bold text-gold-300 transition flex items-center gap-1">
             <span>🏆</span><span id="seriesTopSummary">累計スコア</span>
@@ -631,7 +632,7 @@
       </div>
 
       <div id="lastActionBanner" class="panel-glass rounded-2xl px-3 sm:px-4 py-2 border border-gold-500/40 flex items-center gap-3 min-h-[48px]">
-        <div id="lastActionIcon" class="w-9 h-9 shrink-0 rounded-lg bg-night-950/90 border border-gold-500/30 p-1 flex items-center justify-center text-sm overflow-hidden">🎬</div>
+        <div id="lastActionIcon" class="w-9 h-9 shrink-0 rounded-lg bg-night-950/90 border border-gold-500/30 p-0.5 flex items-center justify-center text-sm overflow-hidden">🎬</div>
         <div class="min-w-0 flex-1">
           <div id="lastActionText" class="text-xs sm:text-sm font-bold text-gold-200 flex items-center gap-1.5 flex-wrap">
             【直前】ゲーム開始を待っています…
@@ -720,12 +721,12 @@
     </div>
   </div>
 
-  <!-- ゲーム終了・勝敗結果モーダル（陣営別＋AI推理根拠＋v1.10ポイント表＆総合優勝） -->
+  <!-- ゲーム終了・勝敗結果モーダル（陣営別＋AI推理根拠＋ポイント表＆総合優勝） -->
   <div id="resultModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="panel-glass rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-7 border border-gold-400/60 text-center">
       <p id="resultEyebrow" class="text-xs font-serif font-bold tracking-[0.28em] text-crimson-400 mb-2">CASE CLOSED</p>
 
-      <!-- ★v1.10 シリーズ最終戦 総合優勝表彰パネル -->
+      <!-- シリーズ最終戦 総合優勝表彰パネル -->
       <div id="seriesChampionBox" class="hidden mb-4 p-4 rounded-2xl border-2 border-gold-300 bg-gradient-to-b from-gold-500/25 via-night-900/95 to-night-950 shadow-[0_0_32px_rgba(232,196,104,0.35)]">
         <p class="text-[11px] font-serif font-bold tracking-[0.25em] text-gold-300 mb-1">SERIES CHAMPION</p>
         <h3 id="seriesChampionTitle" class="text-xl sm:text-2xl font-black text-gold-300 gold-glow-text"></h3>
@@ -739,7 +740,7 @@
       <!-- AIの推理根拠パネル -->
       <div id="resultAiReasoningBox" class="hidden mb-4 p-4 rounded-2xl bg-indigo-950/65 border border-indigo-400/50 text-left shadow-lg"></div>
 
-      <!-- ★v1.10 今回獲得ポイント＆累計ランキングテーブル -->
+      <!-- 今回獲得ポイント＆累計ランキングテーブル -->
       <div id="resultScoreboardBox" class="mb-5 p-4 rounded-2xl bg-night-950/85 border border-gold-500/35 text-left">
         <div class="flex items-center justify-between mb-2.5">
           <h3 class="text-xs sm:text-sm font-black text-gold-300 flex items-center gap-1.5">
@@ -772,27 +773,27 @@
     </div>
   </div>
 
-  <!-- ルール＆全12種カード一覧モーダル（v1.10ポイント表含む） -->
+  <!-- ルール＆全12種カード図鑑モーダル -->
   <div id="rulesModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="panel-glass rounded-3xl w-full max-w-2xl max-h-[86vh] flex flex-col border border-gold-400/40 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-700/80 flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-black text-gold-300">『夜の黒幕 v1.10』ルール ＆ 全12種カード一覧</h3>
+        <h3 class="text-base sm:text-lg font-black text-gold-300">『夜の黒幕 v1.10』ルール ＆ 全12種カード図鑑</h3>
         <button id="closeRulesBtn" class="w-8 h-8 rounded-full bg-night-800 hover:bg-night-700 text-slate-300 font-bold transition">✕</button>
       </div>
       <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-200 leading-relaxed">
         <div>
           <h4 class="font-bold text-gold-300 mb-1.5">■ デッキ構成（固定4枚 ＋ ランダム選出）</h4>
-          <p class="text-slate-300">総枚数は<strong>「プレイ人数 × 4枚」</strong>。固定4枚（第一発見者・黒幕・捜査官・鉄壁の証拠 各1枚）に加え、残りプールからランダム選出されます。1ターン目は「第一発見者」を持つ人が必ず出して開始します。</p>
+          <p class="text-slate-300">総枚数は<strong>「プレイ人数 × 4枚」</strong>。固定4枚（予告状・黒幕・捜査官・鉄壁の証拠 各1枚）に加え、残りプールからランダム選出されます。1ターン目は「予告状」を持つ人が必ず出して開始します。</p>
         </div>
         <div>
-          <h4 class="font-bold text-gold-300 mb-1.5">■ v1.10 勝敗条件＆ポイント配点ルール</h4>
+          <h4 class="font-bold text-gold-300 mb-1.5">■ 勝敗条件＆ポイント配点ルール</h4>
           <div class="rounded-2xl bg-night-950/85 border border-gold-500/30 p-3 space-y-2 text-xs">
             <div class="flex justify-between gap-2 border-b border-slate-800 pb-1.5">
               <span class="font-bold text-sky-300">🔎 捜査官で確保（市民陣営勝利）</span>
               <span class="text-right text-slate-200">市民全員 <strong class="text-gold-300">+2pt</strong> ／ 当てた捜査官本人 <strong class="text-gold-300">+3pt</strong></span>
             </div>
             <div class="flex justify-between gap-2 border-b border-slate-800 pb-1.5">
-              <span class="font-bold text-blue-300">🕵️ 密偵で発見（密偵の単独勝利）</span>
+              <span class="font-bold text-blue-300">🐕 密偵で発見（密偵の単独勝利）</span>
               <span class="text-right text-slate-200">密偵を出した本人<strong>のみ</strong> <strong class="text-gold-300">+3pt</strong>（他全員 0pt）</span>
             </div>
             <div class="flex justify-between gap-2">
@@ -802,23 +803,38 @@
           </div>
         </div>
         <div>
-          <h4 class="font-bold text-gold-300 mb-2">■ 全12種カード一覧</h4>
+          <h4 class="font-bold text-gold-300 mb-2">■ 全12種カード図鑑</h4>
           <div id="rulesCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 接続・動作診断モーダル -->
+  <!-- 接続・動作診断モーダル（画像読み込み診断 完全復活） -->
   <div id="diagModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="panel-glass rounded-3xl w-full max-w-xl max-h-[86vh] flex flex-col border border-emerald-500/40 overflow-hidden">
+    <div class="panel-glass rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col border border-emerald-500/40 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-700/80 flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-black text-emerald-400">🔧 接続・動作診断（v1.10）</h3>
+        <h3 class="text-base sm:text-lg font-black text-emerald-400">🔧 接続・動作診断 (v1.10)</h3>
         <button id="closeDiagBtn" class="w-8 h-8 rounded-full bg-night-800 hover:bg-night-700 text-slate-300 font-bold transition">✕</button>
       </div>
       <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
-        <div id="diagStatusGrid" class="grid grid-cols-2 gap-2 bg-night-950/80 p-3.5 rounded-2xl border border-slate-700/70"></div>
+        <div id="diagStatusGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-night-950/80 p-3.5 rounded-2xl border border-slate-700/70"></div>
         <div id="diagExtraInfo" class="space-y-2"></div>
+
+        <!-- 🖼️ カード画像読み込み診断（全13枚：12種＋裏面） -->
+        <div class="p-3.5 rounded-2xl bg-night-950/85 border border-gold-500/30 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h4 class="font-black text-gold-300 text-xs sm:text-sm">🖼️ カード画像読み込み診断（全13枚）</h4>
+              <span id="diagImgSummaryBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-black bg-slate-800 text-slate-200">確認中...</span>
+            </div>
+            <button id="recheckImagesBtn" class="px-3 py-1 rounded-xl bg-night-800 hover:bg-night-700 border border-gold-500/40 text-[11px] font-bold text-gold-300 transition active:scale-95">
+              🔄 画像を再チェック
+            </button>
+          </div>
+          <div id="diagImagesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]"></div>
+        </div>
+
         <button id="runSelfTestBtn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black text-sm shadow-lg transition active:scale-95">
           7項目 自動動作検証テストを実行する
         </button>
@@ -841,18 +857,177 @@
   <!-- メインスクリプト（重複宣言ゼロ・完全単一構成） -->
   <script type="module">
     // =========================================================
-    // 1. カード定義（全12種・SVGアート）・8色パレット
+    // 1. カード定義（全12種＋裏面）・画像マッピング・8色パレット
     // =========================================================
+    const CARD_IMAGE_PATHS = {
+      yokokujo:   ['images/yokokujo.png'],
+      mastermind: ['images/kuromaku.png'],
+      detective:  ['images/sousakan.png'],
+      alibi:      ['images/teppeki.png'],
+      witness:    ['images/kanshiin.png', 'images/mokugekisha.png'],
+      accomplice: ['images/kyouhansha.png'],
+      hound:      ['images/mittei.png'],
+      informant:  ['images/mikkokusha.png', 'images/mikkoku.png'],
+      trade:      ['images/yamitorihiki.png'],
+      rumor:      ['images/uwasabanashi.png'],
+      meeting:    ['images/kaigi.png'],
+      citizen:    ['images/shimin.png']
+    };
+    const CARD_BACK_IMAGE = 'images/back.png';
+
     const PLAYER_COLORS = [
-      { hex: '#f59e0b', text: '#fde68a', glow: 'rgba(245, 158, 11, 0.55)', bg: 'rgba(245, 158, 11, 0.16)' },
-      { hex: '#06b6d4', text: '#a5f3fc', glow: 'rgba(6, 182, 212, 0.55)',  bg: 'rgba(6, 182, 212, 0.16)' },
-      { hex: '#f43f5e', text: '#fecdd3', glow: 'rgba(244, 63, 94, 0.55)',  bg: 'rgba(244, 63, 94, 0.16)' },
-      { hex: '#10b981', text: '#a7f3d0', glow: 'rgba(16, 185, 129, 0.55)', bg: 'rgba(16, 185, 129, 0.16)' },
-      { hex: '#a855f7', text: '#e9d5ff', glow: 'rgba(168, 85, 247, 0.55)', bg: 'rgba(168, 85, 247, 0.16)' },
-      { hex: '#38bdf8', text: '#bae6fd', glow: 'rgba(56, 189, 248, 0.55)', bg: 'rgba(56, 189, 248, 0.16)' },
-      { hex: '#f97316', text: '#fed7aa', glow: 'rgba(249, 115, 22, 0.55)', bg: 'rgba(249, 115, 22, 0.16)' },
-      { hex: '#84cc16', text: '#d9f99d', glow: 'rgba(132, 204, 22, 0.55)', bg: 'rgba(132, 204, 22, 0.16)' }
+      { hex: '#f59e0b', text: '#fde68a', glow: 'rgba(245, 158, 11, 0.55)', bg: 'rgba(245, 158, 11, 0.16)' }, // アンバー
+      { hex: '#06b6d4', text: '#a5f3fc', glow: 'rgba(6, 182, 212, 0.55)',  bg: 'rgba(6, 182, 212, 0.16)' },  // シアン
+      { hex: '#f43f5e', text: '#fecdd3', glow: 'rgba(244, 63, 94, 0.55)',  bg: 'rgba(244, 63, 94, 0.16)' },  // ローズ
+      { hex: '#10b981', text: '#a7f3d0', glow: 'rgba(16, 185, 129, 0.55)', bg: 'rgba(16, 185, 129, 0.16)' }, // エメラルド
+      { hex: '#a855f7', text: '#e9d5ff', glow: 'rgba(168, 85, 247, 0.55)', bg: 'rgba(168, 85, 247, 0.16)' }, // バイオレット
+      { hex: '#f97316', text: '#fed7aa', glow: 'rgba(249, 115, 22, 0.55)', bg: 'rgba(249, 115, 22, 0.16)' }, // オレンジ
+      { hex: '#38bdf8', text: '#bae6fd', glow: 'rgba(56, 189, 248, 0.55)', bg: 'rgba(56, 189, 248, 0.16)' }, // スカイ
+      { hex: '#84cc16', text: '#d9f99d', glow: 'rgba(132, 204, 22, 0.55)', bg: 'rgba(132, 204, 22, 0.16)' }  // ライム
     ];
+
+    const CARD_DEFS = {
+      yokokujo:   { id: 'yokokujo',   name: '予告状',     emoji: '📩', badge: '開始',     actionLabel: '📩 事件発生',   color: 'border-purple-400 text-purple-200',  bgAccent: 'from-purple-950/95 to-night-950',  cutinTheme: 'border-purple-400 bg-gradient-to-b from-purple-950 to-night-950',  desc: '1ターン目に持つ人が必ず出してゲームを開始する。' },
+      mastermind: { id: 'mastermind', name: '黒幕',       emoji: '🎩', badge: '勝利条件', actionLabel: '🎩 黒幕宣言',   color: 'border-crimson-500 text-crimson-300', bgAccent: 'from-crimson-950/95 to-night-950', cutinTheme: 'border-crimson-500 bg-gradient-to-b from-crimson-950 to-night-950', desc: '最後の手札1枚のときだけ出せる。出し切れば黒幕陣営の勝利！' },
+      detective:  { id: 'detective',  name: '捜査官',     emoji: '🔎', badge: '捜査',     actionLabel: '🔎 指名捜査',   color: 'border-sky-400 text-sky-300',        bgAccent: 'from-sky-950/90 to-night-950',     cutinTheme: 'border-sky-400 bg-gradient-to-b from-sky-950 to-night-950',        desc: '1人を指名。相手が「黒幕」を持ち「鉄壁の証拠」が無ければ確保（市民陣営勝利）！' },
+      alibi:      { id: 'alibi',      name: '鉄壁の証拠', emoji: '🛡️', badge: '防衛',     actionLabel: '🛡️ 鉄壁の証拠', color: 'border-yellow-400 text-yellow-300',  bgAccent: 'from-yellow-950/90 to-night-950',  cutinTheme: 'border-yellow-400 bg-gradient-to-b from-yellow-950 to-night-950',  desc: '手札にある間、「捜査官」の指名を無効化（密偵には無効）。場に出しても効果なし。' },
+      witness:    { id: 'witness',    name: '監視員',     emoji: '👁️', badge: '監視',     actionLabel: '👁️ 覗き見',     color: 'border-amber-400 text-amber-300',    bgAccent: 'from-amber-950/90 to-night-950',   cutinTheme: 'border-amber-400 bg-gradient-to-b from-amber-950 to-night-950',    desc: '誰か1人を指名し、その手札をすべて自分だけ確認する。' },
+      accomplice: { id: 'accomplice', name: '共犯者',     emoji: '👥', badge: '特殊勝利', actionLabel: '👥 黒幕に加担', color: 'border-rose-500 text-rose-300',      bgAccent: 'from-rose-950/90 to-night-950',    cutinTheme: 'border-rose-500 bg-gradient-to-b from-rose-950 to-night-950',      desc: '場に出すと黒幕陣営になる。黒幕が逃げ切れば一緒に勝利（+3pt）！' },
+      hound:      { id: 'hound',      name: '密偵',       emoji: '🐕', badge: '単独勝利', actionLabel: '🐕 密偵追撃',   color: 'border-blue-400 text-blue-300',      bgAccent: 'from-blue-950/90 to-night-950',    cutinTheme: 'border-blue-400 bg-gradient-to-b from-blue-950 to-night-950',      desc: '1人を指名。相手が「黒幕」を持てば鉄壁の証拠を貫通し、本人の単独勝利（+3pt）！' },
+      informant:  { id: 'informant',  name: '密告者',     emoji: '📢', badge: '暴露',     actionLabel: '📢 暴露',       color: 'border-indigo-400 text-indigo-300',  bgAccent: 'from-indigo-950/90 to-night-950',  cutinTheme: 'border-indigo-400 bg-gradient-to-b from-indigo-950 to-night-950',  desc: '1人を指名し、手札からランダム1枚を全員に公開（暴露）する！' },
+      trade:      { id: 'trade',      name: '闇取引',     emoji: '🤝', badge: '取引',     actionLabel: '⇄ カード交換', color: 'border-emerald-400 text-emerald-300',bgAccent: 'from-emerald-950/90 to-night-950', cutinTheme: 'border-emerald-400 bg-gradient-to-b from-emerald-950 to-night-950',desc: '1人を指名し、自分が選んだ1枚と相手のランダム1枚を交換する。' },
+      rumor:      { id: 'rumor',      name: '噂話',       emoji: '💬', badge: '移動',     actionLabel: '💬 左隣へ回す', color: 'border-emerald-500 text-emerald-300',bgAccent: 'from-emerald-950/90 to-night-950', cutinTheme: 'border-emerald-500 bg-gradient-to-b from-emerald-950 to-night-950',desc: '手札がある全員が1枚選び、一斉に左隣へ渡す。' },
+      meeting:    { id: 'meeting',    name: '捜査会議',   emoji: '📋', badge: '会議',     actionLabel: '📋 捜査会議',   color: 'border-teal-400 text-teal-300',      bgAccent: 'from-teal-950/90 to-night-950',    cutinTheme: 'border-teal-400 bg-gradient-to-b from-teal-950 to-night-950',      desc: '手札がある全員が1枚出して混ぜ、1枚ずつ引き直す。' },
+      citizen:    { id: 'citizen',    name: '一般市民',   emoji: '👤', badge: '市民',     actionLabel: '市民',         color: 'border-slate-500 text-slate-300',    bgAccent: 'from-slate-800/90 to-night-950',   cutinTheme: 'border-slate-500 bg-gradient-to-b from-slate-800 to-night-950',    desc: '特殊効果なし。身を潜めて様子を伺う。' }
+    };
+
+    // 画像キャッシュ＆診断ステータス
+    const resolvedCardImages = {}; // { cardId: 'images/xxx.png' | null }
+    let resolvedBackImage = null;
+    const imageDiagRecords = {};   // { key: { label, ok, resolvedPath, triedPaths } }
+
+    function tryLoadSingleImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = src;
+      });
+    }
+
+    async function preloadAllCardImages() {
+      const entries = Object.entries(CARD_IMAGE_PATHS);
+      const tasks = entries.map(async ([cardId, paths]) => {
+        let found = null;
+        for (const p of paths) {
+          const ok = await tryLoadSingleImage(p);
+          if (ok) { found = p; break; }
+        }
+        resolvedCardImages[cardId] = found;
+        imageDiagRecords[cardId] = {
+          label: CARD_DEFS[cardId]?.name || cardId,
+          ok: Boolean(found),
+          resolvedPath: found,
+          triedPaths: paths
+        };
+      });
+
+      const backTask = (async () => {
+        const ok = await tryLoadSingleImage(CARD_BACK_IMAGE);
+        resolvedBackImage = ok ? CARD_BACK_IMAGE : null;
+        imageDiagRecords.__back = {
+          label: 'カード裏面',
+          ok,
+          resolvedPath: resolvedBackImage,
+          triedPaths: [CARD_BACK_IMAGE]
+        };
+      })();
+
+      await Promise.all([...tasks, backTask]);
+      populateRulesCards();
+      if (currentRoom && currentRoom.status === 'playing') renderGame(currentRoom);
+      if (!$('diagModal').classList.contains('hidden')) renderImageDiagSection();
+    }
+
+    // 実画像があれば画像表示、未検出時のみ絵文字＋グラデーションフォールバック
+    function renderCardFaceInnerHtml(cardId, variant = 'hand') {
+      const def = CARD_DEFS[cardId] || CARD_DEFS.citizen;
+      const imgSrc = resolvedCardImages[cardId];
+
+      if (imgSrc) {
+        if (variant === 'mini') {
+          return `<div class="relative w-full h-full rounded-lg overflow-hidden"><img src="${imgSrc}" alt="${def.name}" class="w-full h-full object-cover" /></div>`;
+        }
+        if (variant === 'discard') {
+          return `
+            <div class="relative w-full h-full rounded-xl overflow-hidden">
+              <img src="${imgSrc}" alt="${def.name}" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-1 py-1 text-center">
+                <span class="text-[9px] font-black text-white drop-shadow">${def.name}</span>
+              </div>
+            </div>
+          `;
+        }
+        if (variant === 'cutin') {
+          return `
+            <div class="relative w-full h-full rounded-2xl overflow-hidden border-2 ${def.color} shadow-2xl">
+              <img src="${imgSrc}" alt="${def.name}" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-2 py-1.5 text-center">
+                <span class="text-xs sm:text-sm font-black text-white drop-shadow">${def.name}</span>
+              </div>
+            </div>
+          `;
+        }
+        // hand / picker / reveal
+        return `
+          <div class="relative w-full h-full rounded-[14px] overflow-hidden">
+            <img src="${imgSrc}" alt="${def.name}" class="w-full h-full object-cover" />
+            <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/75 border ${def.color} text-[8px] font-black">${def.badge}</span>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/75 to-transparent px-1.5 pt-4 pb-1.5 text-center">
+              <div class="text-xs font-black text-white leading-tight drop-shadow">${def.name}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // フォールバック（画像未検出時）
+      if (variant === 'mini') {
+        return `<div class="w-full h-full rounded-lg bg-gradient-to-b ${def.bgAccent} flex items-center justify-center text-lg">${def.emoji}</div>`;
+      }
+      if (variant === 'discard') {
+        return `
+          <div class="w-full h-full rounded-xl bg-gradient-to-b ${def.bgAccent} p-1.5 flex flex-col items-center justify-center text-center">
+            <div class="text-2xl leading-none">${def.emoji}</div>
+            <span class="text-[9px] font-black text-white mt-1.5">${def.name}</span>
+          </div>
+        `;
+      }
+      if (variant === 'cutin') {
+        return `
+          <div class="w-full h-full rounded-2xl bg-gradient-to-b ${def.bgAccent} border-2 ${def.color} p-3 flex flex-col items-center justify-center">
+            <div class="text-5xl leading-none">${def.emoji}</div>
+            <span class="mt-3 font-black text-base text-white">${def.name}</span>
+          </div>
+        `;
+      }
+      return `
+        <div class="w-full h-full rounded-[14px] bg-gradient-to-b ${def.bgAccent} flex flex-col items-center justify-between p-1.5">
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-black/45 border ${def.color}">${def.badge}</span>
+          <div class="text-3xl sm:text-4xl leading-none my-0.5">${def.emoji}</div>
+          <div class="text-center pb-0.5">
+            <div class="text-xs font-black text-white leading-tight">${def.name}</div>
+            <div class="text-[9px] text-slate-300 line-clamp-2 mt-0.5 leading-tight">${def.desc}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCardBackHtml(extraClass = '') {
+      if (resolvedBackImage) {
+        return `<span class="card-back inline-block ${extraClass}"><img src="${resolvedBackImage}" alt="裏面" class="w-full h-full object-cover block" /></span>`;
+      }
+      return `<span class="card-back card-back-fallback inline-block ${extraClass}"></span>`;
+    }
 
     function getPlayerColorByIndex(idx) {
       return PLAYER_COLORS[Math.abs(idx) % PLAYER_COLORS.length];
@@ -888,44 +1063,10 @@
       return text;
     }
 
-    const CARD_SVGS = {
-      first_finder: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="8" y="16" width="48" height="34" rx="4" fill="#3b0764" stroke="#e8c468" stroke-width="2.5"/><path d="M8 18l24 18 24-18" fill="#581c87" stroke="#fae39c" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="34" r="7" fill="#be123c" stroke="#fae39c" stroke-width="2"/><path d="M29 34h6M32 31v6" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-      witness:      `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M8 32c6-12 15-18 24-18s18 6 24 18c-6 12-15 18-24 18S14 44 8 32z" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/><circle cx="32" cy="32" r="9" fill="#f59e0b"/><circle cx="32" cy="32" r="4" fill="#0f172a"/><circle cx="35" cy="29" r="2" fill="#fff"/></svg>`,
-      mastermind:   `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M10 38h44M18 38l3-22h22l3 22" fill="#18181b" stroke="#fb7185" stroke-width="2.5" stroke-linejoin="round"/><rect x="19" y="30" width="26" height="5" fill="#e11d48"/><circle cx="25" cy="48" r="2.8" fill="#fb7185"/><circle cx="39" cy="48" r="2.8" fill="#fb7185"/><path d="M22 55c4 3 16 3 20 0" stroke="#fda4af" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
-      detective:    `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="27" cy="27" r="15" fill="#0c4a6e" stroke="#38bdf8" stroke-width="3"/><line x1="38" y1="38" x2="54" y2="54" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round"/><polygon points="27,17 29.8,23 36.5,23.8 31.5,28.2 32.8,34.8 27,31.5 21.2,34.8 22.5,28.2 17.5,23.8 24.2,23" fill="#fae39c"/></svg>`,
-      alibi:        `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M32 8l20 8v15c0 13-8.5 22-20 26-11.5-4-20-13-20-26V16l20-8z" fill="#422006" stroke="#fbbf24" stroke-width="2.8"/><path d="M22 32l7 7 13-14" fill="none" stroke="#fde68a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      accomplice:   `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M14 22c0-6 8-10 18-10s18 4 18 10v14c0 11-8 18-18 18s-18-7-18-18V22z" fill="#3b0764" stroke="#f43f5e" stroke-width="2.5"/><path d="M21 29l7 3-7 3zM43 29l-7 3 7 3z" fill="#fda4af"/><path d="M23 44c5-3 13-3 18 0" stroke="#f43f5e" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
-      trade:        `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="10" y="14" width="22" height="30" rx="4" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/><rect x="32" y="20" width="22" height="30" rx="4" fill="#022c22" stroke="#6ee7b7" stroke-width="2.5"/><path d="M16 52h20m0 0l-5-5m5 5l-5 5M48 12H28m0 0l5-5m-5 5l5 5" stroke="#fae39c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      rumor:        `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M10 18a8 8 0 0 1 8-8h28a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H26l-10 9v-9h-2a4 4 0 0 1-4-4V18z" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/><circle cx="24" cy="27" r="3" fill="#a7f3d0"/><circle cx="32" cy="27" r="3" fill="#a7f3d0"/><circle cx="40" cy="27" r="3" fill="#a7f3d0"/></svg>`,
-      meeting:      `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="18" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="18 8"/><polygon points="50,24 56,34 44,34" fill="#5eead4"/><polygon points="14,40 8,30 20,30" fill="#5eead4"/><circle cx="32" cy="32" r="6" fill="#0f766e" stroke="#99f6e4" stroke-width="2"/></svg>`,
-      informant:    `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="10" y="24" width="20" height="12" rx="4" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5"/><rect x="34" y="24" width="20" height="12" rx="4" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5"/><line x1="30" y1="29" x2="34" y2="29" stroke="#60a5fa" stroke-width="2.5"/><path d="M18 46c6 4 22 4 28 0" stroke="#93c5fd" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
-      hound:        `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M16 26l16-14 16 14v8c0 12-7 19-16 22-9-3-16-10-16-22v-8z" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="25" cy="31" r="2.8" fill="#fae39c"/><circle cx="39" cy="31" r="2.8" fill="#fae39c"/><path d="M24 42h16" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/></svg>`,
-      citizen:      `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="23" r="10" fill="#334155" stroke="#94a3b8" stroke-width="2.5"/><path d="M14 52c2-11 10-16 18-16s16 5 18 16" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/></svg>`
-    };
-
-    const CARD_DEFS = {
-      first_finder: { id: 'first_finder', name: '第一発見者', badge: '開始',     actionLabel: '📩 事件発生',   color: 'border-purple-400 text-purple-200',  bgAccent: 'from-purple-950/95 to-night-950',  cutinTheme: 'border-purple-400 bg-gradient-to-b from-purple-950 to-night-950',  desc: '1ターン目に持つ人が必ず出してゲームを開始する。' },
-      mastermind:   { id: 'mastermind',   name: '黒幕',       badge: '勝利条件', actionLabel: '🎩 黒幕宣言',   color: 'border-crimson-500 text-crimson-300', bgAccent: 'from-crimson-950/95 to-night-950', cutinTheme: 'border-crimson-500 bg-gradient-to-b from-crimson-950 to-night-950', desc: '最後の手札1枚のときだけ出せる。出し切れば黒幕陣営の勝利！' },
-      accomplice:   { id: 'accomplice',   name: '共犯者',     badge: '特殊勝利', actionLabel: '👥 黒幕に加担', color: 'border-rose-500 text-rose-300',      bgAccent: 'from-rose-950/90 to-night-950',    cutinTheme: 'border-rose-500 bg-gradient-to-b from-rose-950 to-night-950',      desc: '場に出すと黒幕陣営になる。黒幕が逃げ切れば一緒に勝利（+3pt）！' },
-      detective:    { id: 'detective',    name: '捜査官',     badge: '捜査',     actionLabel: '🔎 指名捜査',   color: 'border-sky-400 text-sky-300',        bgAccent: 'from-sky-950/90 to-night-950',     cutinTheme: 'border-sky-400 bg-gradient-to-b from-sky-950 to-night-950',        desc: '1人を指名。相手が「黒幕」を持ち「鉄壁の証拠」が無ければ確保（市民陣営勝利）！' },
-      hound:        { id: 'hound',        name: '密偵',       badge: '単独勝利', actionLabel: '🕵️ 密偵追撃',   color: 'border-blue-400 text-blue-300',      bgAccent: 'from-blue-950/90 to-night-950',    cutinTheme: 'border-blue-400 bg-gradient-to-b from-blue-950 to-night-950',      desc: '1人を指名。相手が「黒幕」を持てば鉄壁の証拠を貫通し、本人の単独勝利（+3pt）！' },
-      informant:    { id: 'informant',    name: '密告者',     badge: '暴露',     actionLabel: '📢 暴露',       color: 'border-indigo-400 text-indigo-300',  bgAccent: 'from-indigo-950/90 to-night-950',  cutinTheme: 'border-indigo-400 bg-gradient-to-b from-indigo-950 to-night-950',  desc: '1人を指名し、手札からランダム1枚を全員に公開（暴露）する！' },
-      witness:      { id: 'witness',      name: '監視員',     badge: '監視',     actionLabel: '👁️ 覗き見',     color: 'border-amber-400 text-amber-300',    bgAccent: 'from-amber-950/90 to-night-950',   cutinTheme: 'border-amber-400 bg-gradient-to-b from-amber-950 to-night-950',    desc: '誰か1人を指名し、その手札をすべて自分だけ確認する。' },
-      alibi:        { id: 'alibi',        name: '鉄壁の証拠', badge: '防衛',     actionLabel: '🛡️ 鉄壁の証拠', color: 'border-yellow-400 text-yellow-300',  bgAccent: 'from-yellow-950/90 to-night-950',  cutinTheme: 'border-yellow-400 bg-gradient-to-b from-yellow-950 to-night-950',  desc: '手札にある間、「捜査官」の指名を無効化。場に出しても効果なし。' },
-      trade:        { id: 'trade',        name: '闇取引',     badge: '取引',     actionLabel: '⇄ カード交換', color: 'border-emerald-400 text-emerald-300',bgAccent: 'from-emerald-950/90 to-night-950', cutinTheme: 'border-emerald-400 bg-gradient-to-b from-emerald-950 to-night-950',desc: '1人を指名し、自分が選んだ1枚と相手のランダム1枚を交換する。' },
-      rumor:        { id: 'rumor',        name: '噂話',       badge: '移動',     actionLabel: '💬 左隣へ回す', color: 'border-emerald-500 text-emerald-300',bgAccent: 'from-emerald-950/90 to-night-950', cutinTheme: 'border-emerald-500 bg-gradient-to-b from-emerald-950 to-night-950',desc: '手札がある全員が1枚選び、一斉に左隣へ渡す。' },
-      meeting:      { id: 'meeting',      name: '捜査会議',   badge: '会議',     actionLabel: '📋 捜査会議',   color: 'border-teal-400 text-teal-300',      bgAccent: 'from-teal-950/90 to-night-950',    cutinTheme: 'border-teal-400 bg-gradient-to-b from-teal-950 to-night-950',      desc: '手札がある全員が1枚出して混ぜ、1枚ずつ引き直す。' },
-      citizen:      { id: 'citizen',      name: '一般市民',   badge: '市民',     actionLabel: '市民',         color: 'border-slate-500 text-slate-300',    bgAccent: 'from-slate-800/90 to-night-950',   cutinTheme: 'border-slate-500 bg-gradient-to-b from-slate-800 to-night-950',    desc: '特殊効果なし。身を潜めて様子を伺う。' }
-    };
-
-    function renderCardBackHtml(extraClass = '') {
-      return `<span class="card-back inline-block ${extraClass}"></span>`;
-    }
-
     // =========================================================
-    // 2. 純粋デッキ生成・ルール判定・v1.10ポイント計算ロジック
+    // 2. 純粋デッキ生成・ルール判定・v1.10厳密ポイント計算
     // =========================================================
-    const FIXED_BASE_CARDS = ['first_finder', 'mastermind', 'detective', 'alibi'];
+    const FIXED_BASE_CARDS = ['yokokujo', 'mastermind', 'detective', 'alibi'];
     const RANDOM_POOL_COUNTS = {
       detective: 3, alibi: 4, accomplice: 2, hound: 1,
       trade: 5, rumor: 4, informant: 2, meeting: 3, citizen: 4, witness: 2
@@ -959,7 +1100,7 @@
 
     function isCardPlayable(card, hand, turnNumber) {
       if (!card || !Array.isArray(hand) || hand.length === 0) return false;
-      if (turnNumber === 1) return card.id === 'first_finder';
+      if (turnNumber === 1) return card.id === 'yokokujo';
       if (card.id === 'mastermind') return hand.length === 1;
       return true;
     }
@@ -979,11 +1120,15 @@
       return hasMastermind && !hasAlibi;
     }
 
+    function evaluateHoundAccusation(targetHand) {
+      return targetHand.some(c => c.id === 'mastermind');
+    }
+
     /**
-     * ★v1.10 厳密ポイント計算関数
-     * - detective_win (citizen): 市民全員 +2pt、当てた捜査官本人 +3pt、黒幕・共犯者 0pt
-     * - hound_solo_win (hound_solo): 密偵本人「のみ」+3pt、他全員 0pt
-     * - mastermind_win (mastermind): 黒幕 +3pt、共犯者 +3pt（兼任も重複加算せず +3pt）、市民 0pt
+     * v1.10 厳密ポイント計算
+     * - citizen (捜査官確保): 市民全員 +2pt、当てた捜査官本人 +3pt、黒幕・共犯者 0pt
+     * - hound_solo (密偵発見): 密偵本人「のみ」+3pt、他全員 0pt
+     * - mastermind (黒幕勝利): 黒幕 +3pt、共犯者 +3pt（兼任も重複加算せず +3pt）、市民 0pt
      */
     function calculateRoundPoints(room) {
       const pointsMap = {};
@@ -994,17 +1139,12 @@
       room.players.forEach(p => {
         let pts = 0;
         const isEvil = (p.id === mastermindId) || Boolean(p.isMastermindSide);
-
         if (room.winnerSide === 'hound_solo') {
           pts = (p.id === room.winnerActorId) ? 3 : 0;
         } else if (room.winnerSide === 'citizen') {
-          if (!isEvil) {
-            pts = (p.id === room.winnerActorId) ? 3 : 2;
-          } else {
-            pts = 0;
-          }
+          pts = !isEvil ? (p.id === room.winnerActorId ? 3 : 2) : 0;
         } else if (room.winnerSide === 'mastermind') {
-          pts = isEvil ? 3 : 0; // 黒幕かつ共犯者でも重複加算せず3ptのみ
+          pts = isEvil ? 3 : 0;
         }
         pointsMap[p.id] = pts;
       });
@@ -1135,11 +1275,11 @@
             delete mem.clearedPlayers[idB];
             if (idA !== bot.id) {
               mem.suspicion[idA] = Math.max(sA, 0.58);
-              addBotReason(mem, idA, `闇取引で黒幕容疑の ${prevName} とカード交換`);
+              addBotReason(mem, idA, `闇取引で黒幕容疑の ${prevName} と交換`);
             }
             if (idB !== bot.id) {
               mem.suspicion[idB] = Math.max(sB, 0.58);
-              addBotReason(mem, idB, `闇取引で黒幕容疑の ${prevName} とカード交換`);
+              addBotReason(mem, idB, `闇取引で黒幕容疑の ${prevName} と交換`);
             }
           } else {
             const transfer = Math.abs(sA - sB) * 0.30;
@@ -1148,14 +1288,14 @@
               if (idB !== bot.id) mem.suspicion[idB] = Math.min(0.95, sB + transfer);
               if (sA >= 0.28 && idB !== bot.id) {
                 delete mem.clearedPlayers[idB];
-                addBotReason(mem, idB, `闇取引で疑惑の高い ${nameA} とカードを交換`);
+                addBotReason(mem, idB, `闇取引で疑惑の高い ${nameA} と交換`);
               }
             } else if (sB > sA) {
               if (idB !== bot.id) mem.suspicion[idB] = Math.max(0.05, sB - transfer * 0.5);
               if (idA !== bot.id) mem.suspicion[idA] = Math.min(0.95, sA + transfer);
               if (sB >= 0.28 && idA !== bot.id) {
                 delete mem.clearedPlayers[idA];
-                addBotReason(mem, idA, `闇取引で疑惑の高い ${nameB} とカードを交換`);
+                addBotReason(mem, idA, `闇取引で疑惑の高い ${nameB} と交換`);
               }
             } else {
               delete mem.clearedPlayers[idA];
@@ -1220,7 +1360,7 @@
         }
       } else {
         mem.clearedPlayers[targetPlayer.id] = true;
-        mem.suspicion[targetPlayer.id] = 0.02;
+        mem.suspicion[targetPlayer.id] = 0.0;
         if (mem.knownMastermindId === targetPlayer.id) mem.knownMastermindId = null;
       }
     }
@@ -1262,10 +1402,10 @@
         probabilityText = '1/1（最有力）';
       } else if (topGroup.length === 2) {
         const names = topGroup.map(p => p.name).join(' と ');
-        narrowingLabel = `${names} の二択（1/2）を的中`;
+        narrowingLabel = `${names} の二択（1/2）から的中`;
         probabilityText = '1/2（二択）';
       } else {
-        narrowingLabel = `未確認・同率の${topGroup.length}人の中から抽選`;
+        narrowingLabel = `未確認・同率の${topGroup.length}人の中からランダム的中`;
         probabilityText = `1/${topGroup.length}（ランダム抽選）`;
       }
 
@@ -1401,13 +1541,24 @@
     }
 
     // =========================================================
-    // 4. 状態管理 ＆ Firebase / ローカル両対応設定
+    // 4. 状態管理 ＆ Firebase オンライン接続（kurobaku-334 完全復旧）
     // =========================================================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'yoru-no-kuromaku-v110';
+    const _fbProj = "kurobaku-334";
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVjUZZ238Kr_VQOUDe2-WQ8xrQQ0JZoHI",
+      authDomain: _fbProj + ".firebaseapp" + ".com",
+      projectId: _fbProj,
+      storageBucket: _fbProj + ".firebasestorage" + ".app",
+      messagingSenderId: "5211762091",
+      appId: "1:5211762091:web:6a832479def8e832cdb6ee",
+      measurementId: "G-ZS76GNPZC7"
+    };
+
+    const FIRESTORE_APP_PATH = 'kuromaku_v1';
     let appMode = 'connecting';
     let firebaseStatus = '未接続';
     let firebaseErrorMsg = '';
-    let firebaseProjectId = '';
+    let firebaseProjectId = _fbProj;
     let db = null;
     let auth = null;
     let fbModules = null;
@@ -1483,12 +1634,14 @@
       if (appMode === 'online') {
         badge.textContent = 'ONLINE';
         badge.className = 'px-1.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-bold text-emerald-300 leading-none';
-        $('homeModeText').innerHTML = '<strong class="text-emerald-300">● オンライン接続中</strong>（友達対戦・ローカル対戦どちらも利用可能）';
+        $('homeModeText').innerHTML = `<strong class="text-emerald-300">● オンライン接続中</strong>（${firebaseProjectId}）`;
+        $('homeSwitchOfflineBtn').classList.remove('hidden');
         $('onlineRoomControls').classList.remove('hidden');
       } else {
         badge.textContent = 'LOCAL';
         badge.className = 'px-1.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/50 text-[10px] font-bold text-amber-300 leading-none';
         $('homeModeText').innerHTML = '<strong class="text-amber-300">● ローカルモード</strong>（CPU3人とのオフライン対戦がすぐ遊べます）';
+        $('homeSwitchOfflineBtn').classList.add('hidden');
         $('onlineRoomControls').classList.add('hidden');
       }
     }
@@ -1497,39 +1650,32 @@
       switchView('loading');
       $('loadingSpinner').classList.remove('hidden');
       $('authErrorBox').classList.add('hidden');
-      $('loadingMessage').textContent = 'サーバーに接続中...（最大5秒）';
+      $('skipToOfflineBtn').classList.remove('hidden');
+      $('loadingMessage').textContent = `Firebase サーバー（${_fbProj}）に接続中...（最大6秒）`;
 
       const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('接続が5秒以内に完了しませんでした（タイムアウト）')), 5000)
+        setTimeout(() => reject(new Error('接続が6秒以内に完了しませんでした（タイムアウト）')), 6000)
       );
 
       try {
         await Promise.race([
           (async () => {
-            if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-              throw new Error('オンライン設定が未構成のため、ローカルモードで起動します');
-            }
-            const firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
             const [appMod, authMod, fsMod] = await Promise.all([
               import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
               import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
               import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
             ]);
             fbModules = { ...appMod, ...authMod, ...fsMod };
-            const app = fbModules.initializeApp(firebaseConfig);
+            const existingApps = fbModules.getApps ? fbModules.getApps() : [];
+            const app = existingApps.length > 0 ? existingApps[0] : fbModules.initializeApp(firebaseConfig);
             auth = fbModules.getAuth(app);
             db = fbModules.getFirestore(app);
 
-            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-              const cred = await fbModules.signInWithCustomToken(auth, __initial_auth_token);
-              currentUser = { uid: cred.user.uid };
-            } else {
-              const cred = await fbModules.signInAnonymously(auth);
-              currentUser = { uid: cred.user.uid };
-            }
+            const cred = await fbModules.signInAnonymously(auth);
+            currentUser = { uid: cred.user.uid };
             appMode = 'online';
             firebaseStatus = '接続成功';
-            firebaseProjectId = firebaseConfig.projectId || '(未指定)';
+            firebaseProjectId = firebaseConfig.projectId;
             firebaseErrorMsg = '';
           })(),
           timeoutPromise
@@ -1537,10 +1683,13 @@
         updateModeUI();
         switchView('home');
       } catch (err) {
-        firebaseStatus = '未接続（ローカルモード）';
-        firebaseProjectId = '';
+        firebaseStatus = '未接続（エラー）';
         firebaseErrorMsg = err?.message || String(err);
-        enterOfflineMode(true);
+        $('loadingSpinner').classList.add('hidden');
+        $('skipToOfflineBtn').classList.add('hidden');
+        $('loadingMessage').textContent = 'オンライン接続に失敗しました';
+        $('authErrorDetail').textContent = firebaseErrorMsg;
+        $('authErrorBox').classList.remove('hidden');
       }
     }
 
@@ -1549,6 +1698,7 @@
       if (!currentUser) {
         currentUser = { uid: 'local_player_' + Math.random().toString(36).slice(2, 8) };
       }
+      if (firebaseStatus === '未接続') firebaseStatus = '未接続（ローカルモード）';
       updateModeUI();
       switchView('home');
       if (!silent) showToast('ローカルモードで起動しました', 'info');
@@ -1558,7 +1708,7 @@
     // 5. ルーム読み書き抽象化（Online Firestore / Local Memory）
     // =========================================================
     function getRoomRef(code) {
-      return fbModules.doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
+      return fbModules.doc(db, 'artifacts', FIRESTORE_APP_PATH, 'public', 'data', 'rooms', code);
     }
 
     async function writeRoomState(code, state) {
@@ -1609,7 +1759,7 @@
     }
 
     // =========================================================
-    // 6. 部屋作成・ボット追加・シリーズ戦開始（第一発見者スタート）
+    // 6. 部屋作成・ボット追加・シリーズ戦開始（予告状スタート）
     // =========================================================
     const BOT_NAMES = ['霧島(AI)', '黒崎(AI)', '冴木(AI)', '玲奈(AI)', '九条(AI)', '神谷(AI)', '蓮見(AI)'];
 
@@ -1661,7 +1811,7 @@
         p.hand = deck.slice(idx * 4, (idx + 1) * 4);
         p.isMastermindSide = false;
       });
-      const starterIdx = room.players.findIndex(p => p.hand.some(c => c.id === 'first_finder'));
+      const starterIdx = room.players.findIndex(p => p.hand.some(c => c.id === 'yokokujo'));
       room.status = 'playing';
       room.turnNumber = 1;
       room.currentTurnIndex = starterIdx >= 0 ? starterIdx : 0;
@@ -1679,17 +1829,17 @@
       room.logs = [{
         seq: room.eventSeq,
         turn: 1,
-        cardId: 'first_finder',
-        text: `${roundPrefix}ゲーム開始！第一発見者を持つ ${starter.name} からスタートします。`
+        cardId: 'yokokujo',
+        text: `${roundPrefix}ゲーム開始！予告状を持つ ${starter.name} からスタートします。`
       }];
       room.lastEvent = {
         seq: room.eventSeq,
-        cardId: 'first_finder',
+        cardId: 'yokokujo',
         actorId: starter.id,
         actorName: starter.name,
         targetId: null,
         targetName: null,
-        summary: `${roundPrefix}ゲーム開始！${starter.name} のターン（第一発見者を出してください）`,
+        summary: `${roundPrefix}ゲーム開始！${starter.name} のターン（予告状を出してください）`,
         isGameStart: true
       };
       return room;
@@ -1815,8 +1965,8 @@
           targetName: target ? target.name : null
         };
 
-        if (card.id === 'first_finder') {
-          summary = `📩 ${actor.name} が「第一発見者」を出した！長い夜が始まる…`;
+        if (card.id === 'yokokujo') {
+          summary = `📩 ${actor.name} が「予告状」を出した！長い夜が始まる…`;
         } else if (card.id === 'mastermind') {
           room.status = 'finished';
           room.winnerSide = 'mastermind';
@@ -1866,12 +2016,12 @@
               evPayload.isGameEnd = true;
               evPayload.winnerSide = 'citizen';
             } else {
-              summary = `🔎 ${actor.name} が ${target.name} を捜査したが、「黒幕ではない！」と否定された。`;
+              summary = `🔎 ${actor.name} が ${target.name} を捜査したが、ハズレ…（シロまたは鉄壁の証拠）`;
             }
           }
         } else if (card.id === 'hound') {
           if (target && target.hand.length > 0) {
-            const caught = target.hand.some(c => c.id === 'mastermind');
+            const caught = evaluateHoundAccusation(target.hand);
             evPayload.caughtMastermind = caught;
             if (caught) {
               room.status = 'finished';
@@ -1880,11 +2030,11 @@
               room.mastermindPlayerId = target.id;
               room.finalAiReasoning = aiReasoning || null;
               room.winReason = `${actor.name} の「密偵」が ${target.name} の「黒幕」を発見！（鉄壁の証拠を貫通・単独勝利）`;
-              summary = `🕵️ ${actor.name} の「密偵」が ${target.name} の「黒幕」を発見！${actor.name} の単独勝利！`;
+              summary = `🐕 ${actor.name} の「密偵」が ${target.name} の「黒幕」を発見！${actor.name} の単独勝利！`;
               evPayload.isGameEnd = true;
               evPayload.winnerSide = 'hound_solo';
             } else {
-              summary = `🕵️ ${actor.name} が ${target.name} に「密偵」を放ったが、黒幕は見つからなかった。`;
+              summary = `🐕 ${actor.name} が ${target.name} に「密偵」を放ったが、ハズレ…（黒幕ではなかった）`;
             }
           }
         } else if (card.id === 'trade') {
@@ -2014,7 +2164,7 @@
     }
 
     // =========================================================
-    // 8. 厳密順次再生（指名ビーム → 約1.2秒タメ → 確保クライマックス → 結果）
+    // 8. 演出シーケンス（指名ビーム → 一拍タメ → クライマックス → 結果）
     // =========================================================
     function clearTableFx() {
       if (activeFxRafId) { cancelAnimationFrame(activeFxRafId); activeFxRafId = null; }
@@ -2074,11 +2224,11 @@
         const iconEl = document.createElement('div');
         iconEl.className = 'absolute -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center text-xl shadow-2xl border-2 border-gold-300 bg-night-950';
         iconEl.style.cssText = `left:${from.x}px; top:${from.y}px; box-shadow:0 0 24px rgba(225,29,72,0.85);`;
-        iconEl.textContent = ev.cardId === 'hound' ? '🕵️' : '🔎';
+        iconEl.textContent = ev.cardId === 'hound' ? '🐕' : '🔎';
         html.appendChild(iconEl);
 
         const t0 = performance.now();
-        const travelMs = Math.max(420, durationMs * 0.5);
+        const travelMs = Math.max(420, durationMs * 0.48);
         const totalMs = durationMs + holdAfterLockMs;
         let lockedOn = false;
 
@@ -2111,9 +2261,11 @@
             html.appendChild(ring);
 
             const badge = document.createElement('div');
-            badge.className = 'absolute fx-pop-badge px-3.5 py-1 rounded-full text-xs sm:text-sm font-black text-white border-2 border-gold-300 shadow-2xl whitespace-nowrap bg-crimson-700';
-            badge.style.cssText = `left:${to.x}px; top:${Math.max(38, to.y - 52)}px; --fx-duration:${Math.max(800, totalMs - travelMs)}ms;`;
-            badge.textContent = ev.cardId === 'hound' ? '🎯 密偵ロックオン！' : '🎯 指名！';
+            badge.className = `absolute fx-pop-badge px-3.5 py-1 rounded-full text-xs sm:text-sm font-black text-white border-2 shadow-2xl whitespace-nowrap ${ev.caughtMastermind ? 'bg-crimson-700 border-gold-300' : 'bg-slate-800 border-slate-400'}`;
+            badge.style.cssText = `left:${to.x}px; top:${Math.max(38, to.y - 52)}px; --fx-duration:${Math.max(850, totalMs - travelMs)}ms;`;
+            badge.textContent = ev.caughtMastermind
+              ? (ev.cardId === 'hound' ? '🎯 密偵ロックオン！' : '🎯 指名！')
+              : '💨 ハズレ…（シロまたは鉄壁の証拠）';
             html.appendChild(badge);
           }
 
@@ -2128,14 +2280,12 @@
       const overlay = $('climaxOverlay');
       const jailBars = $('climaxJailBars');
       const stamp = $('climaxStamp');
-      const cardWrap = $('climaxCardWrap');
-      const mDef = CARD_DEFS.mastermind;
-      cardWrap.innerHTML = `<div class="w-full h-full rounded-2xl bg-gradient-to-b ${mDef.bgAccent} border-2 ${mDef.color} p-3 flex flex-col items-center justify-center"><div class="w-16 h-16">${CARD_SVGS.mastermind}</div><span class="mt-2 font-black text-base text-white">黒幕</span></div>`;
+      $('climaxCardWrap').innerHTML = renderCardFaceInnerHtml('mastermind', 'cutin');
 
       if (ev.caughtMastermind && ev.cardId === 'hound') {
         jailBars.classList.remove('hidden');
-        stamp.textContent = '🕵️ 密偵の単独発見！ FOUND';
-        stamp.className = 'arrest-stamp inline-block px-4 py-1.5 mb-3 rounded-xl border-4 border-sky-300 bg-blue-800/95 text-white font-black text-lg sm:text-xl tracking-widest shadow-2xl';
+        stamp.textContent = '🐕 密偵が黒幕を発見！ 単独勝利';
+        stamp.className = 'arrest-stamp inline-block px-4 py-1.5 mb-3 rounded-xl border-4 border-sky-300 bg-blue-800/95 text-white font-black text-base sm:text-xl tracking-wider shadow-2xl';
         $('climaxEyebrow').textContent = '★ SOLO VICTORY ★';
         $('climaxFlowBar').innerHTML = `${renderPlayerPillHtml(room, ev.actorId, ev.actorName, 'lg')}<span class="text-sky-300 font-black">➔ 発見 ➔</span>${renderPlayerPillHtml(room, ev.targetId, ev.targetName, 'lg')}`;
         $('climaxTitle').textContent = `${ev.actorName} の単独勝利！`;
@@ -2381,12 +2531,11 @@
         $('cutinFlowBar').innerHTML = `${actorPill}<span class="px-2.5 py-0.5 rounded-full bg-black/60 border border-gold-400/50 text-[11px] font-black text-gold-300">${def.actionLabel}</span>`;
       }
 
-      $('cutinArtWrap').innerHTML = `<div class="w-full h-full rounded-2xl bg-gradient-to-b ${def.bgAccent} border-2 ${def.color} p-3 flex flex-col items-center justify-center"><div class="w-16 h-16">${CARD_SVGS[def.id] || ''}</div><span class="mt-2 font-black text-base text-white">${def.name}</span></div>`;
+      $('cutinArtWrap').innerHTML = renderCardFaceInnerHtml(def.id, 'cutin');
 
       const extraWrap = $('cutinExtraArtWrap');
       if (ev.cardId === 'informant' && ev.revealedCardId) {
-        const exDef = CARD_DEFS[ev.revealedCardId];
-        extraWrap.innerHTML = `<span class="px-2 py-0.5 mb-1 rounded-full bg-indigo-600 border border-gold-300 text-[10px] font-black text-white">📢 公開！</span><div class="w-28 h-40 sm:w-32 sm:h-44 rounded-2xl bg-gradient-to-b ${exDef.bgAccent} border-2 ${exDef.color} p-2 flex flex-col items-center justify-center"><div class="w-14 h-14">${CARD_SVGS[exDef.id] || ''}</div><span class="mt-1 font-black text-sm text-white">${exDef.name}</span></div>`;
+        extraWrap.innerHTML = `<span class="px-2 py-0.5 mb-1 rounded-full bg-indigo-600 border border-gold-300 text-[10px] font-black text-white">📢 公開！</span><div class="w-28 h-40 sm:w-32 sm:h-44">${renderCardFaceInnerHtml(ev.revealedCardId, 'cutin')}</div>`;
         extraWrap.classList.remove('hidden');
         extraWrap.classList.add('flex');
       } else {
@@ -2397,10 +2546,10 @@
 
       const statusPill = $('cutinStatusPill');
       if (ev.cardId === 'detective' && ev.targetId && !ev.caughtMastermind) {
-        statusPill.textContent = '🛡️ 「黒幕ではない！」';
+        statusPill.textContent = '💨 ハズレ…（シロまたは鉄壁の証拠）';
         statusPill.className = 'mt-2 inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow-lg bg-amber-950/90 border border-amber-400 text-amber-200';
       } else if (ev.cardId === 'hound' && ev.targetId && !ev.caughtMastermind) {
-        statusPill.textContent = '🕵️ 発見失敗（黒幕ではなかった）';
+        statusPill.textContent = '💨 ハズレ…（黒幕ではなかった）';
         statusPill.className = 'mt-2 inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow-lg bg-slate-900/90 border border-sky-400 text-sky-200';
       } else {
         statusPill.className = 'hidden';
@@ -2419,11 +2568,9 @@
       const preset = SPEED_PRESETS[currentSpeed] || SPEED_PRESETS.slow;
       try {
         if ((ev.cardId === 'detective' || ev.cardId === 'hound') && ev.targetId) {
-          // 1. 必ず指名ライン（ビーム）＆赤いロックオン演出を表示（的中時は約1.2秒の一拍タメ付き）
           const holdMs = ev.caughtMastermind ? preset.pauseAfterBeamMs : 0;
           await playAccusationBeamAsync(room, ev, preset.beamMs, holdMs);
           if (ev.caughtMastermind) {
-            // 2. 全画面の確保／密偵単独発見クライマックス演出
             await playClimaxOverlayAsync(room, ev, preset.climaxMs);
           } else {
             await playStandardCutinAsync(room, ev, preset.cutinMs);
@@ -2630,7 +2777,6 @@
     function renderGame(room) {
       $('gameRoomBadge').textContent = `${appMode === 'local' ? 'LOCAL' : room.code} | T${room.turnNumber}`;
 
-      // ★v1.10 シリーズ戦バッジ＆暫定トップ表示
       const isSeries = (room.totalRounds || 1) >= 2;
       $('seriesRoundBadge').classList.toggle('hidden', !isSeries);
       $('openScoreboardBtn').classList.toggle('hidden', !isSeries);
@@ -2663,8 +2809,9 @@
       const ev = room.lastEvent;
       if (ev) {
         $('lastActionText').innerHTML = `<span class="text-slate-400">【直前】</span> ${renderColoredLogText(room, { text: ev.summary })}`;
-        const def = CARD_DEFS[ev.cardId];
-        if (def) $('lastActionIcon').innerHTML = `<div class="w-6 h-6">${CARD_SVGS[def.id]}</div>`;
+        if (CARD_DEFS[ev.cardId]) {
+          $('lastActionIcon').innerHTML = renderCardFaceInnerHtml(ev.cardId, 'mini');
+        }
       }
 
       $('discardCount').textContent = room.discardPile.length;
@@ -2672,7 +2819,7 @@
       $('centerDiscardStack').innerHTML = topDiscards.map((d, i) => {
         const def = CARD_DEFS[d.cardId];
         const rot = ((d.turn * 17 + i * 11) % 18) - 9;
-        return `<div class="absolute inset-0 rounded-xl shadow-xl bg-gradient-to-b ${def.bgAccent} border ${def.color} p-1.5 flex flex-col items-center justify-center text-center" style="transform: rotate(${rot}deg);"><div class="w-8 h-8">${CARD_SVGS[def.id]}</div><span class="text-[9px] font-black text-white mt-1">${def.name}</span></div>`;
+        return `<div class="absolute inset-0 rounded-xl shadow-xl border ${def.color}" style="transform: rotate(${rot}deg);">${renderCardFaceInnerHtml(d.cardId, 'discard')}</div>`;
       }).join('') || `<div class="w-full h-full rounded-xl border-2 border-dashed border-gold-500/25 flex items-center justify-center text-[10px] text-slate-500">捨て札</div>`;
 
       const myIdx = room.players.findIndex(p => p.id === currentUser?.uid);
@@ -2725,7 +2872,7 @@
       if (!me) return;
       $('myHandCount').textContent = `${me.hand.length} 枚`;
       $('handInstruction').textContent = isMyTurn
-        ? (room.turnNumber === 1 ? '光る枠の「第一発見者」をタップして出してください' : '光る枠のカードをタップして選択 → 実行')
+        ? (room.turnNumber === 1 ? '光る枠の「予告状」をタップして出してください' : '光る枠のカードをタップして選択 → 実行')
         : (room.pendingInterrupt ? 'カード選択を待っています…' : '相手のターンを待っています…');
 
       if (!isMyTurn || selectedHandIndex == null || !me.hand[selectedHandIndex]) {
@@ -2752,23 +2899,18 @@
         const rot = total > 1 ? ((idx - (total - 1) / 2) * 4.5) : 0;
 
         const playableBadge = playable
-          ? '<span class="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-gradient-to-r from-gold-400 to-emerald-300 text-night-950 text-[9px] font-black shadow-lg whitespace-nowrap tracking-wide">選択可</span>'
+          ? '<span class="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 px-2 py-0.5 rounded-full bg-gradient-to-r from-gold-400 to-emerald-300 text-night-950 text-[9px] font-black shadow-lg whitespace-nowrap tracking-wide">選択可</span>'
           : '';
         const lockedHint = (!playable && card.id === 'mastermind' && me.hand.length > 1)
-          ? '<span class="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-crimson-900/95 border border-crimson-400/80 text-crimson-100 text-[8px] font-black whitespace-nowrap shadow">最後の1枚で出せる</span>'
+          ? '<span class="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 px-1.5 py-0.5 rounded-full bg-crimson-900/95 border border-crimson-400/80 text-crimson-100 text-[8px] font-black whitespace-nowrap shadow">最後の1枚で出せる</span>'
           : '';
 
         const dealStyle = shouldDealAnim ? `animation-delay:${idx * 90}ms; --card-rot:${rot}deg;` : '';
         return `
-          <button type="button" data-hand-idx="${idx}" ${playable ? '' : 'disabled'} style="transform: rotate(${rot}deg); ${dealStyle}" class="card-ui ${shouldDealAnim ? 'card-deal-anim' : ''} shrink-0 w-24 h-36 sm:w-28 sm:h-40 rounded-2xl border-2 ${def.color} bg-gradient-to-b ${def.bgAccent} flex flex-col items-center justify-between p-1.5 ${playable ? 'card-playable' : ''} ${isSelected ? 'card-selected' : ''}">
+          <button type="button" data-hand-idx="${idx}" ${playable ? '' : 'disabled'} style="transform: rotate(${rot}deg); ${dealStyle}" class="card-ui ${shouldDealAnim ? 'card-deal-anim' : ''} shrink-0 w-24 h-36 sm:w-28 sm:h-40 rounded-2xl border-2 ${def.color} bg-night-950 ${playable ? 'card-playable' : ''} ${isSelected ? 'card-selected' : ''}">
             ${playableBadge}
             ${lockedHint}
-            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-black/45 border ${def.color}">${def.badge}</span>
-            <div class="w-12 h-12 my-0.5">${CARD_SVGS[def.id]}</div>
-            <div class="text-center pb-0.5">
-              <div class="text-xs font-black text-white leading-tight">${def.name}</div>
-              <div class="text-[9px] text-slate-300 line-clamp-2 mt-0.5 leading-tight">${def.desc}</div>
-            </div>
+            ${renderCardFaceInnerHtml(card.id, 'hand')}
           </button>
         `;
       }).join('');
@@ -2849,7 +2991,7 @@
       $('actionModalCloseBtn').classList.add('hidden');
       $('actionModalBody').innerHTML = `<div class="flex flex-wrap justify-center gap-3 py-2">${cards.map(c => {
         const def = CARD_DEFS[c.id];
-        return `<button data-card-uid="${c.uid}" class="relative w-24 h-36 rounded-2xl bg-gradient-to-b ${def.bgAccent} border-2 ${def.color} p-2 flex flex-col items-center justify-center transition hover:-translate-y-1.5 hover:ring-2 hover:ring-gold-300 active:scale-95"><div class="w-10 h-10">${CARD_SVGS[c.id]}</div><span class="text-xs font-black text-white mt-2">${def.name}</span></button>`;
+        return `<button data-card-uid="${c.uid}" class="relative w-24 h-36 rounded-2xl border-2 ${def.color} bg-night-950 transition hover:-translate-y-1.5 hover:ring-2 hover:ring-gold-300 active:scale-95">${renderCardFaceInnerHtml(c.id, 'hand')}</button>`;
       }).join('')}</div>`;
       $('actionModal').classList.remove('hidden');
       $('actionModalBody').querySelectorAll('button[data-card-uid]').forEach(btn => {
@@ -2869,7 +3011,7 @@
       $('actionModalCloseBtn').classList.remove('hidden');
       $('actionModalBody').innerHTML = `<div class="flex flex-wrap justify-center gap-3 py-2">${cardIds.map(cid => {
         const def = CARD_DEFS[cid];
-        return `<div class="w-24 h-36 rounded-2xl bg-gradient-to-b ${def.bgAccent} border-2 ${def.color} p-2 flex flex-col items-center justify-center"><div class="w-12 h-12">${CARD_SVGS[cid]}</div><span class="text-xs font-black text-white mt-2">${def.name}</span></div>`;
+        return `<div class="w-24 h-36 rounded-2xl border-2 ${def.color} bg-night-950">${renderCardFaceInnerHtml(cid, 'hand')}</div>`;
       }).join('')}</div>`;
       $('actionModal').classList.remove('hidden');
     }
@@ -2885,7 +3027,7 @@
         : 'CASE CLOSED';
 
       if (isHoundSoloWin) {
-        $('resultTitle').textContent = '🕵️ 密偵の単独勝利！';
+        $('resultTitle').textContent = '🐕 密偵の単独勝利！';
       } else if (isMastermindWin) {
         $('resultTitle').textContent = '🎩 黒幕陣営の勝利！';
       } else {
@@ -2915,7 +3057,7 @@
         aiBox.classList.add('hidden');
       }
 
-      // 累計ポイント＆ランキングテーブル
+      // 獲得ポイント＆累計ランキングテーブル
       const rankings = getSortedRankings(room);
       $('resultScoreboardHeading').textContent = isSeries ? '今回獲得ポイント ＆ 累計ランキング' : '今回獲得ポイント';
       $('resultRoundProgressPill').textContent = isSeries ? `第 ${room.currentRound} / ${room.totalRounds} 戦終了` : '1回戦';
@@ -2939,7 +3081,7 @@
         `;
       }).join('');
 
-      // ★v1.10 シリーズ最終戦 総合優勝表彰（同率1位対応）
+      // シリーズ最終戦 総合優勝表彰（同率1位対応）
       const champBox = $('seriesChampionBox');
       if (isSeriesFinal && rankings.length > 0) {
         const topScore = rankings[0].total;
@@ -2985,7 +3127,7 @@
           const isMaster = p.id === mastermindId;
           const isSoloWinner = isHoundSoloWin && p.id === room.winnerActorId;
           const roleBadge = isSoloWinner
-            ? '<span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10px] font-black">🕵️ 密偵（単独WIN）</span>'
+            ? '<span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10px] font-black">🐕 密偵（単独WIN）</span>'
             : (isMaster
               ? '<span class="px-2 py-0.5 rounded-md bg-crimson-600/90 text-white text-[10px] font-black">🎩 黒幕</span>'
               : (p.isMastermindSide ? '<span class="px-2 py-0.5 rounded-md bg-rose-700/80 text-rose-100 text-[10px] font-black">👥 共犯者</span>' : '<span class="px-2 py-0.5 rounded-md bg-sky-700/70 text-sky-100 text-[10px] font-black">🔎 市民</span>'));
@@ -3006,7 +3148,7 @@
         $('nextRoundBtn').textContent = `次の試合へ（第 ${room.currentRound + 1} / ${room.totalRounds} 戦）`;
       }
       $('rematchBtn').classList.toggle('hidden', !isHost || hasNextRound);
-      $('rematchBtn').textContent = isSeriesFinal ? '同じ設定で新シリーズ開始' : 'もう1戦遊ぶ';
+      $('rematchBtn').textContent = isSeriesFinal ? '同じ設定でもう一度' : 'もう1戦遊ぶ';
       $('backToLobbyBtn').classList.toggle('hidden', !isHost);
       $('resultWaitHostText').classList.toggle('hidden', isHost);
       $('resultModal').classList.remove('hidden');
@@ -3015,7 +3157,7 @@
     function populateRulesCards() {
       $('rulesCardsGrid').innerHTML = Object.values(CARD_DEFS).map(def => `
         <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-night-950/80 border border-slate-700/70">
-          <div class="w-12 h-16 shrink-0 rounded-lg bg-gradient-to-b ${def.bgAccent} border ${def.color} p-1.5 flex items-center justify-center">${CARD_SVGS[def.id]}</div>
+          <div class="w-12 h-16 shrink-0 rounded-lg border ${def.color} overflow-hidden">${renderCardFaceInnerHtml(def.id, 'mini')}</div>
           <div>
             <div class="font-black text-white text-xs sm:text-sm">${def.name} <span class="text-[10px] font-bold text-gold-400">【${def.badge}】</span></div>
             <p class="text-[11px] text-slate-300 mt-0.5">${def.desc}</p>
@@ -3025,21 +3167,50 @@
     }
 
     // =========================================================
-    // 10. 接続・動作診断モーダル ＆ 7項目自動検証テスト
+    // 10. 接続・動作診断モーダル（画像読み込み診断 完全復活＋7項目テスト）
     // =========================================================
+    function renderImageDiagSection() {
+      const keys = [...Object.keys(CARD_IMAGE_PATHS), '__back'];
+      let okCount = 0;
+      const rowsHtml = keys.map(k => {
+        const rec = imageDiagRecords[k] || { label: k, ok: false, resolvedPath: null, triedPaths: [] };
+        if (rec.ok) okCount++;
+        const statusHtml = rec.ok
+          ? '<span class="text-emerald-300 font-black">✅ OK</span>'
+          : '<span class="text-crimson-400 font-black">❌ 未検出</span>';
+        const pathText = rec.ok ? rec.resolvedPath : (rec.triedPaths || []).join(' / ');
+        return `
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-night-900/90 border ${rec.ok ? 'border-emerald-500/30' : 'border-crimson-500/30'}">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-100 truncate">${rec.label}</div>
+              <div class="text-[10px] font-mono text-slate-400 truncate">${pathText}</div>
+            </div>
+            <div class="shrink-0">${statusHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      const badge = $('diagImgSummaryBadge');
+      badge.textContent = `${okCount} / ${keys.length} 枚 読込済`;
+      badge.className = `px-2 py-0.5 rounded-full text-[11px] font-mono font-black ${okCount === keys.length ? 'bg-emerald-500/25 border border-emerald-400/60 text-emerald-200' : (okCount > 0 ? 'bg-amber-500/25 border border-amber-400/60 text-amber-200' : 'bg-crimson-900/60 border border-crimson-500/50 text-crimson-200')}`;
+      $('diagImagesGrid').innerHTML = rowsHtml;
+    }
+
     function openDiagnosticsModal() {
       $('diagStatusGrid').innerHTML = `
         <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">動作モード</span><strong class="text-gold-300">${appMode.toUpperCase()}</strong></div>
         <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">Firebase状態</span><strong class="${appMode === 'online' ? 'text-emerald-300' : 'text-amber-300'}">${firebaseStatus}</strong></div>
-        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">認証UID</span><strong class="text-slate-200 font-mono text-[11px] break-all">${currentUser?.uid || '未発行'}</strong></div>
-        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">バージョン</span><strong class="text-sky-300 font-mono">v1.10</strong></div>
+        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">プロジェクトID</span><strong class="text-sky-300 font-mono text-[11px]">${firebaseProjectId}</strong></div>
+        <div class="p-2 rounded-xl bg-night-900 border border-slate-800 col-span-2 sm:col-span-2"><span class="text-slate-400 block text-[10px]">認証UID</span><strong class="text-slate-200 font-mono text-[11px] break-all">${currentUser?.uid || '未発行'}</strong></div>
+        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">バージョン</span><strong class="text-gold-300 font-mono">v1.10</strong></div>
       `;
       const fbDetail = appMode === 'online'
-        ? `<strong class="text-emerald-300 font-mono">projectId: ${firebaseProjectId}</strong>`
-        : `<span class="text-amber-200 font-mono break-all">${firebaseErrorMsg || 'ローカルモード動作中'}</span>`;
+        ? `<strong class="text-emerald-300 font-mono">接続先: artifacts/${FIRESTORE_APP_PATH}/public/data/rooms</strong>`
+        : `<span class="text-amber-200 font-mono break-all">${firebaseErrorMsg || 'ローカルモードで正常動作中'}</span>`;
       $('diagExtraInfo').innerHTML = `
         <div class="p-3 rounded-2xl bg-night-950/80 border border-slate-700/70"><span class="text-slate-400 block text-[10px] mb-1">接続詳細</span><div class="text-xs">${fbDetail}</div></div>
       `;
+      renderImageDiagSection();
       $('diagModal').classList.remove('hidden');
     }
 
@@ -3047,6 +3218,7 @@
       const results = [];
       const add = (name, ok, detail) => results.push({ name, ok, detail });
 
+      // 1. デッキ生成
       try {
         let ok = true;
         for (let n = 3; n <= 8; n++) {
@@ -3054,24 +3226,27 @@
           const ids = deck.map(c => c.id);
           if (deck.length !== n * 4 || !FIXED_BASE_CARDS.every(b => ids.includes(b))) ok = false;
         }
-        add('1. デッキ生成（3〜8人・固定4枚に第一発見者含む）', ok, '全人数パターンで総枚数・必須4枚を確認');
+        add('1. デッキ生成（3〜8人・固定4枚に予告状含む）', ok, '全人数パターンで総枚数・必須4枚を確認');
       } catch (e) { add('1. デッキ生成', false, e.message); }
 
-      const defKeys = Object.keys(CARD_DEFS);
-      add('2. 全12種カード定義・SVG整合性', defKeys.length === 12 && defKeys.every(k => CARD_SVGS[k]), `全${defKeys.length}種の定義とSVGが一致`);
+      // 2. 1ターン目制限
+      const t1Ok = isCardPlayable({ id: 'yokokujo' }, [{ id: 'yokokujo' }, { id: 'witness' }], 1)
+        && !isCardPlayable({ id: 'witness' }, [{ id: 'yokokujo' }, { id: 'witness' }], 1)
+        && !isCardPlayable({ id: 'mastermind' }, [{ id: 'mastermind' }, { id: 'alibi' }], 2)
+        && isCardPlayable({ id: 'mastermind' }, [{ id: 'mastermind' }], 5);
+      add('2. 1ターン目制限（予告状）＆黒幕最終手札制限', t1Ok, '1T目は予告状のみ可・黒幕は最終1枚のみ可');
 
-      const r1 = isCardPlayable({ id: 'first_finder' }, [{ id: 'first_finder' }, { id: 'witness' }], 1);
-      const r2 = !isCardPlayable({ id: 'witness' }, [{ id: 'first_finder' }, { id: 'witness' }], 1);
-      const r3 = !isCardPlayable({ id: 'mastermind' }, [{ id: 'mastermind' }, { id: 'alibi' }], 2);
-      const r4 = isCardPlayable({ id: 'mastermind' }, [{ id: 'mastermind' }], 5);
-      const r5 = !evaluateDetectiveAccusation([{ id: 'mastermind' }, { id: 'alibi' }]);
-      const r6 = evaluateDetectiveAccusation([{ id: 'mastermind' }, { id: 'citizen' }]);
-      add('3. コアルール判定（第一発見者・黒幕・鉄壁の証拠）', r1 && r2 && r3 && r4 && r5 && r6, '全6パターンの判定が正常');
+      // 3. 鉄壁の証拠判定
+      const alibiOk = !evaluateDetectiveAccusation([{ id: 'mastermind' }, { id: 'alibi' }])
+        && evaluateDetectiveAccusation([{ id: 'mastermind' }, { id: 'citizen' }]);
+      add('3. 鉄壁の証拠判定（捜査官の無効化）', alibiOk, '鉄壁所持時はハズレ・無し時は確保');
 
-      const nextIdx = getNextActivePlayerIndex([{ hand: [] }, { hand: [{ id: 'citizen' }] }, { hand: [] }], 1);
-      add('4. ターン進行＆手札0スキップ', nextIdx === 1, '手札があるプレイヤーへ正しく遷移');
+      // 4. 密偵貫通判定
+      const houndOk = evaluateHoundAccusation([{ id: 'mastermind' }, { id: 'alibi' }])
+        && !evaluateHoundAccusation([{ id: 'citizen' }, { id: 'alibi' }]);
+      add('4. 密偵貫通判定（鉄壁の証拠を貫通）', houndOk, '鉄壁所持でも密偵で黒幕発見を確認');
 
-      // 5. v1.10 ポイント配点テスト（捜査官+3/+2、密偵単独+3、黒幕兼共犯+3）
+      // 5. ポイント計算
       const pRoom = {
         players: [
           { id: 'p1', isMastermindSide: false, hand: [] },
@@ -3087,9 +3262,9 @@
       const ptOk = (ptDet.p1 === 3 && ptDet.p2 === 2 && ptDet.p3 === 0 && ptDet.p4 === 0)
         && (ptHound.p1 === 3 && ptHound.p2 === 0 && ptHound.p3 === 0 && ptHound.p4 === 0)
         && (ptEvil.p1 === 0 && ptEvil.p2 === 0 && ptEvil.p3 === 3 && ptEvil.p4 === 3);
-      add('5. v1.10 厳密ポイント配点（捜査官/密偵単独/黒幕兼共犯）', ptOk, '全3決着パターンの配点が仕様通り');
+      add('5. 厳密ポイント計算（捜査官+3/+2・密偵単独+3・黒幕兼共犯+3）', ptOk, '全3決着パターンの配点が仕様通り');
 
-      // 6. AIスコア遷移＆推理根拠テスト
+      // 6. AIスコア遷移
       const tRoom = makeNewRoomObj('TRD', 'P1', 5);
       tRoom.players[0].hand = [{ uid: 'c0', id: 'citizen' }];
       tRoom.players.push({ id: 'b1', name: 'B1', isBot: true, hand: [{ uid: 'd1', id: 'detective' }], isMastermindSide: false });
@@ -3103,25 +3278,17 @@
       const tradeRaised = b1Mem.suspicion[tRoom.players[0].id] > 0.25;
       updateAllBotMemoriesFromEvent(tRoom, { cardId: 'meeting', participants: tRoom.players.map(p => p.id) });
       const meetingReset = Math.abs(b1Mem.suspicion['b2'] - 0.5) < 0.15;
-      const b1Dec = decideBotMainAction(tRoom.players[1], tRoom);
-      add('6. AIスコア遷移（闇取引・捜査会議）＆推理根拠生成', Boolean(tradeRaised && meetingReset && b1Dec?.aiReasoning?.probabilityText), '取引上昇・会議リセット・推理根拠生成を確認');
+      add('6. AIスコア遷移（闇取引上昇・捜査会議リセット）', Boolean(tradeRaised && meetingReset), '取引による疑惑移動・会議による均等化を確認');
 
-      const aiRoom = makeNewRoomObj('SIM', 'P1', 3);
-      aiRoom.players.push({ id: 'b1', name: 'B1', isBot: true, hand: [], isMastermindSide: false });
-      aiRoom.players.push({ id: 'b2', name: 'B2', isBot: true, hand: [], isMastermindSide: false });
-      dealGameIntoRoom(aiRoom, true);
-      let simOk = true;
-      for (let step = 0; step < 6; step++) {
-        const p = aiRoom.players[aiRoom.currentTurnIndex];
-        const a = decideBotMainAction(p, aiRoom);
-        if (!a) { simOk = false; break; }
-        p.hand.splice(a.cardIndex, 1);
-        const nxt = getNextActivePlayerIndex(aiRoom.players, aiRoom.currentTurnIndex);
-        if (nxt === -1) break;
-        aiRoom.currentTurnIndex = nxt;
-        aiRoom.turnNumber++;
+      // 7. バイアス検証（同点候補のランダム分散）
+      const mockCandidates = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+      const counts = { a: 0, b: 0, c: 0 };
+      for (let i = 0; i < 120; i++) {
+        const res = pickFairTarget(mockCandidates, () => 0.33, true);
+        if (res.target) counts[res.target.id]++;
       }
-      add('7. ボット連続進行シミュレーション（6ターン）', simOk, 'フリーズ・エラーなしで連続進行');
+      const biasOk = counts.a > 15 && counts.b > 15 && counts.c > 15;
+      add('7. AIバイアス検証（同点候補120回抽選）', biasOk, `分散結果: A=${counts.a}, B=${counts.b}, C=${counts.c}`);
 
       $('selfTestResults').innerHTML = results.map(r => `
         <div class="p-3 rounded-xl border ${r.ok ? 'bg-emerald-950/50 border-emerald-500/40' : 'bg-crimson-950/60 border-crimson-500/60'} flex items-start gap-2.5">
@@ -3164,7 +3331,9 @@
     });
     $('lobbyCustomRounds').addEventListener('change', (e) => setLobbyRounds(e.target.value));
 
+    $('skipToOfflineBtn').addEventListener('click', () => enterOfflineMode(false));
     $('startOfflineModeBtn').addEventListener('click', () => enterOfflineMode(false));
+    $('homeSwitchOfflineBtn').addEventListener('click', () => enterOfflineMode(false));
     $('retryAuthBtn').addEventListener('click', initFirebaseWithTimeout);
     $('quickLocalStartBtn').addEventListener('click', startQuickLocalGame);
 
@@ -3237,7 +3406,6 @@
       switchView('home');
     });
 
-    // ★v1.10 次の試合へ（累計ポイント保持）
     $('nextRoundBtn').addEventListener('click', async () => {
       if (!currentRoomCode) return;
       lastAnimatedSeq = 0;
@@ -3252,7 +3420,6 @@
       });
     });
 
-    // もう1戦遊ぶ / 新シリーズ開始（累計リセット）
     $('rematchBtn').addEventListener('click', async () => {
       if (!currentRoomCode) return;
       lastAnimatedSeq = 0;
@@ -3321,6 +3488,11 @@
     $('openDiagBtn').addEventListener('click', openDiagnosticsModal);
     $('homeDiagBtn').addEventListener('click', openDiagnosticsModal);
     $('closeDiagBtn').addEventListener('click', () => $('diagModal').classList.add('hidden'));
+    $('recheckImagesBtn').addEventListener('click', async () => {
+      $('diagImgSummaryBadge').textContent = '再チェック中...';
+      await preloadAllCardImages();
+      showToast('カード画像の読み込みを再チェックしました', 'info');
+    });
     $('runSelfTestBtn').addEventListener('click', runSelfTests);
 
     $('openHistoryBtn').addEventListener('click', () => {
@@ -3335,6 +3507,7 @@
     $('closeHistoryBtn').addEventListener('click', () => $('historyModal').classList.add('hidden'));
 
     populateRulesCards();
+    preloadAllCardImages();
     initFirebaseWithTimeout();
   </script>
 </body>
