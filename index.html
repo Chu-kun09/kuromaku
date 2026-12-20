@@ -1053,10 +1053,7 @@
       return best;
     }
 
-    // =========================================================
-    // 4. 状態管理 ＆ Firebase / ローカル両対応エンジン
-    // =========================================================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'yoru-no-kuromaku-v108';
+
     function shuffleArray(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -1105,129 +1102,6 @@
       return hasMastermind && !hasAlibi;
     }
 
-    // =========================================================
-    // 3. ガチ推理AIエンジン（独立メモリ・公開暴露学習対応）
-    // =========================================================
-    const botMemories = {};
-
-    function createBotMemory(botId, players) {
-      const others = players.filter(p => p.id !== botId);
-      const initProb = others.length > 0 ? 1 / others.length : 0;
-      const suspicion = {};
-      players.forEach(p => { suspicion[p.id] = p.id === botId ? 0 : initProb; });
-      return { botId, suspicion, lastShuffleTurn: -99 };
-    }
-
-    function getBotMemory(botId, players) {
-      if (!botMemories[botId]) botMemories[botId] = createBotMemory(botId, players);
-      return botMemories[botId];
-    }
-
-    // 密告者の全員公開から全ボットが学習
-    function updateAllBotMemoriesOnPublicExpose(room, targetId, exposedCardId) {
-      if (!room || !Array.isArray(room.players)) return;
-      room.players.filter(p => p.isBot).forEach(bot => {
-        const mem = getBotMemory(bot.id, room.players);
-        if (exposedCardId === 'mastermind') {
-          room.players.forEach(p => { mem.suspicion[p.id] = (p.id === targetId) ? 0.98 : 0.01; });
-        } else if (exposedCardId === 'alibi') {
-          mem.suspicion[targetId] = Math.min(0.9, (mem.suspicion[targetId] || 0.25) + 0.15);
-        }
-      });
-    }
-
-    // ボットが闇取引や捜査会議で手放すカードを戦略的に選ぶ
-    function botPickCardToGive(botPlayer, excludeIndex = -1) {
-      const candidates = botPlayer.hand
-        .map((c, idx) => ({ card: c, idx }))
-        .filter(x => x.idx !== excludeIndex);
-      if (candidates.length === 0) return null;
-
-      const hasAlibi = candidates.some(x => x.card.id === 'alibi');
-      let best = candidates[0];
-      let bestScore = -999;
-
-      for (const item of candidates) {
-        let s = 10 + Math.random() * 5;
-        const cid = item.card.id;
-        if (cid === 'mastermind') {
-          // 鉄壁の証拠が無ければ黒幕を押し付けたい
-          s = hasAlibi ? -30 : 85;
-        } else if (cid === 'citizen') s = 70;
-        else if (cid === 'rumor' || cid === 'meeting') s = 45;
-        else if (cid === 'alibi') s = -20;
-        else if (cid === 'detective' || cid === 'hound') s = 5;
-        if (s > bestScore) { bestScore = s; best = item; }
-      }
-      return best.card;
-    }
-
-    function decideBotMainAction(botPlayer, roomState) {
-      const hand = botPlayer.hand || [];
-      const turn = roomState.turnNumber || 1;
-      const playable = hand.map((c, idx) => ({ card: c, idx })).filter(item => isCardPlayable(item.card, hand, turn));
-      if (playable.length === 0) return null;
-
-      const mem = getBotMemory(botPlayer.id, roomState.players);
-      const targets = roomState.players.filter(p => p.id !== botPlayer.id && p.hand.length > 0);
-      const sortedBySusp = [...targets].sort((a, b) => (mem.suspicion[b.id] || 0) - (mem.suspicion[a.id] || 0));
-      const mostSusp = sortedBySusp[0] || null;
-      const leastSusp = sortedBySusp[sortedBySusp.length - 1] || null;
-
-      if (playable.length === 1) {
-        const cid = playable[0].card.id;
-        const needsTarget = ['witness', 'detective', 'hound', 'informant', 'trade'].includes(cid);
-        const giveCard = cid === 'trade' ? botPickCardToGive(botPlayer, playable[0].idx) : null;
-        return {
-          cardIndex: playable[0].idx,
-          targetId: needsTarget ? (mostSusp?.id || null) : null,
-          actorGiveCardUid: giveCard ? giveCard.uid : null
-        };
-      }
-
-      const hasMastermind = hand.some(c => c.id === 'mastermind');
-      const hasAlibi = hand.some(c => c.id === 'alibi');
-      let best = null;
-      let bestScore = -999;
-
-      for (const item of playable) {
-        const cid = item.card.id;
-        let score = 20 + Math.random() * 6;
-        let target = mostSusp;
-
-        if (botPlayer.isMastermindSide) {
-          if (cid === 'detective' || cid === 'hound') { score = 60; target = leastSusp; }
-          else if (cid === 'witness') { score = 70; target = mostSusp; }
-          else if (cid === 'rumor' || cid === 'meeting') score = 55;
-          else if (cid === 'citizen') score = 45;
-        } else if (hasMastermind) {
-          if (cid === 'alibi') score = -40;
-          else if (!hasAlibi && (cid === 'trade' || cid === 'rumor' || cid === 'meeting')) { score = 80; target = leastSusp; }
-          else if (cid === 'witness') { score = 72; target = mostSusp; }
-          else if (cid === 'citizen') score = 70;
-          else if (cid === 'detective' || cid === 'hound') { score = 50; target = leastSusp; }
-        } else {
-          if (cid === 'hound' || cid === 'detective') score = (turn >= 4 || targets.some(t => t.hand.length <= 2) || (mostSusp && (mem.suspicion[mostSusp.id] || 0) > 0.7)) ? 92 : 25;
-          else if (cid === 'witness') { score = 88; target = mostSusp; }
-          else if (cid === 'informant') { score = 82; target = mostSusp; }
-          else if (cid === 'citizen') score = 60;
-          else if (cid === 'accomplice') score = turn >= 5 ? 78 : 10;
-          else if (cid === 'trade' || cid === 'rumor' || cid === 'meeting') score = 45;
-        }
-
-        if (score > bestScore) {
-          bestScore = score;
-          const needsTarget = ['witness', 'detective', 'hound', 'informant', 'trade'].includes(cid);
-          const giveCard = cid === 'trade' ? botPickCardToGive(botPlayer, item.idx) : null;
-          best = {
-            cardIndex: item.idx,
-            targetId: needsTarget ? (target?.id || null) : null,
-            actorGiveCardUid: giveCard ? giveCard.uid : null
-          };
-        }
-      }
-      return best;
-    }
 
     // =========================================================
     // 4. 状態管理 ＆ Firebase / ローカル両対応エンジン
