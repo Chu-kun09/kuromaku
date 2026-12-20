@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>夜の黒幕 v1.7 - 正体隠匿・推理カードゲーム</title>
+  <title>夜の黒幕 v1.08 - 正体隠匿・推理カードゲーム</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -396,14 +396,13 @@
         <div>
           <div class="flex items-center gap-1.5">
             <h1 class="text-base sm:text-xl font-black tracking-wider text-gold-300 gold-glow-text leading-none">夜の黒幕</h1>
-            <span class="px-1.5 py-0.5 rounded-md bg-gold-500/20 border border-gold-400/50 text-[10px] font-mono font-bold text-gold-300 leading-none">v1.7</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-gold-500/20 border border-gold-400/50 text-[10px] font-mono font-bold text-gold-300 leading-none">v1.08</span>
             <span id="headerModeBadge" class="hidden px-1.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-bold text-emerald-300 leading-none">ONLINE</span>
           </div>
           <p class="text-[10px] text-slate-400 tracking-wide mt-0.5">正体隠匿・推理カードゲーム</p>
         </div>
       </div>
-
-      <!-- コントロール群 -->
+  <!-- コントロール群 -->
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
         <div class="flex items-center bg-night-950/80 border border-gold-500/30 rounded-xl p-0.5 text-[10px] sm:text-xs font-bold" title="演出とボット思考の速度">
           <button data-speed="slow" class="speed-btn px-2 py-1 rounded-lg transition bg-gold-500 text-night-950">ゆっくり</button>
@@ -450,7 +449,7 @@
         <div id="cutinExtraArtWrap" class="hidden flex-col items-center justify-center"></div>
       </div>
       <h2 id="cutinCardName" class="text-2xl sm:text-3xl font-black tracking-wider text-white mt-1.5"></h2>
-      <div id="cutinStatusPill" class="hidden mt-2 inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow-lg"></div>
+         <div id="cutinStatusPill" class="hidden mt-2 inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow-lg"></div>
       <div id="cutinBanner" class="mt-2.5 px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm font-bold tracking-wide text-slate-100"></div>
     </div>
   </div>
@@ -487,7 +486,7 @@
             3〜8人用 正体隠匿・推理カードゲーム
           </span>
           <span class="inline-block px-2.5 py-1 rounded-full bg-gold-500/20 border border-gold-400/60 text-gold-300 text-xs font-mono font-black tracking-wider">
-            v1.7
+            v1.08
           </span>
         </div>
 
@@ -645,6 +644,7 @@
           <div id="fxHtmlLayer" class="absolute inset-0"></div>
         </div>
 
+
         <!-- テーブル下部：自分の手札エリア -->
         <div id="mySeatAnchor" class="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 w-[98%] max-w-4xl z-20 flex flex-col items-center">
           <div id="mySeatHeaderPill" class="flex flex-wrap items-center justify-center gap-2 mb-0.5 px-3 py-1 rounded-full bg-night-950/90 border-2 border-gold-500/50 shadow-lg">
@@ -716,19 +716,19 @@
         </button>
       </div>
     </div>
-  </div>
-
-  <!-- ゲーム終了・勝敗結果モーダル -->
+  <!-- ゲーム終了・勝敗結果モーダル（陣営別・勝敗明確化） -->
   <div id="resultModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="panel-glass rounded-3xl w-full max-w-lg p-6 sm:p-8 border border-gold-400/60 text-center">
+    <div class="panel-glass rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-7 border border-gold-400/60 text-center">
       <p class="text-xs font-serif font-bold tracking-[0.28em] text-crimson-400 mb-2">CASE CLOSED</p>
-      <h2 id="resultTitle" class="text-2xl sm:text-3xl font-black text-gold-300 gold-glow-text mb-3"></h2>
-      <p id="resultReason" class="text-sm text-slate-200 leading-relaxed mb-6"></p>
 
-      <div class="bg-night-950/85 rounded-2xl p-4 border border-gold-500/25 text-left mb-6">
-        <p class="text-xs font-bold text-gold-400 mb-2">最終結果（全員の残り手札）</p>
-        <div id="resultPlayersSummary" class="space-y-2 max-h-48 overflow-y-auto text-xs sm:text-sm"></div>
-      </div>
+      <!-- 個人勝敗バナー -->
+      <div id="resultPersonalBanner" class="mb-3 py-2.5 px-4 rounded-2xl border-2 font-black text-lg sm:text-xl tracking-wider shadow-lg"></div>
+
+      <h2 id="resultTitle" class="text-xl sm:text-2xl font-black text-gold-300 gold-glow-text mb-2"></h2>
+      <p id="resultReason" class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-5"></p>
+
+      <!-- 2陣営セパレート表示 -->
+      <div id="resultFactionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left mb-6"></div>
 
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
         <button id="rematchBtn" class="hidden px-6 py-3 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-300 hover:brightness-110 text-night-950 font-black transition active:scale-95">
@@ -776,7 +776,7 @@
   <div id="diagModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="panel-glass rounded-3xl w-full max-w-xl max-h-[86vh] flex flex-col border border-emerald-500/40 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-700/80 flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-black text-emerald-400">🔧 接続・動作診断（v1.7）</h3>
+        <h3 class="text-base sm:text-lg font-black text-emerald-400">🔧 接続・動作診断（v1.08）</h3>
         <button id="closeDiagBtn" class="w-8 h-8 rounded-full bg-night-800 hover:bg-night-700 text-slate-300 font-bold transition">✕</button>
       </div>
       <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
@@ -804,259 +804,259 @@
   <!-- メインスクリプト -->
   <script type="module">
     // =========================================================
-    // ★オンライン対戦用 Firebase設定（GitHub Pages用）
+    // 3. ガチ推理AIエンジン（バイアス解消・イベント記憶・容疑除外）
     // =========================================================
-    const GITHUB_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCVjUZZ238Kr_VQOUDe2-WQ8xrQQ0JZoHI",
-      authDomain: "kurobaku-334" + ".firebaseapp.com",
-      projectId: "kurobaku-334",
-      storageBucket: "kurobaku-334" + ".firebasestorage.app",
-      messagingSenderId: "5211762091",
-      appId: "1:5211762091:web:6a832479def8e832cdb6ee",
-      measurementId: "G-ZS76GNPZC7"
-    };
+    const botMemories = {};
 
-    // =========================================================
-    // 0. 8色プレイヤーカラーパレット
-    // =========================================================
-    const PLAYER_PALETTE = [
-      { hex: '#f59e0b', glow: 'rgba(245, 158, 11, 0.65)', bg: 'rgba(245, 158, 11, 0.16)', text: '#fde68a', name: 'Gold' },
-      { hex: '#06b6d4', glow: 'rgba(6, 182, 212, 0.65)',  bg: 'rgba(6, 182, 212, 0.16)',  text: '#a5f3fc', name: 'Cyan' },
-      { hex: '#f43f5e', glow: 'rgba(244, 63, 94, 0.65)',  bg: 'rgba(244, 63, 94, 0.16)',  text: '#fecdd3', name: 'Rose' },
-      { hex: '#10b981', glow: 'rgba(16, 185, 129, 0.65)', bg: 'rgba(16, 185, 129, 0.16)', text: '#a7f3d0', name: 'Emerald' },
-      { hex: '#a855f7', glow: 'rgba(168, 85, 247, 0.65)', bg: 'rgba(168, 85, 247, 0.16)', text: '#e9d5ff', name: 'Violet' },
-      { hex: '#38bdf8', glow: 'rgba(56, 189, 248, 0.65)', bg: 'rgba(56, 189, 248, 0.16)', text: '#bae6fd', name: 'Sky' },
-      { hex: '#f97316', glow: 'rgba(249, 115, 22, 0.65)', bg: 'rgba(249, 115, 22, 0.16)', text: '#fed7aa', name: 'Orange' },
-      { hex: '#84cc16', glow: 'rgba(132, 204, 22, 0.65)', bg: 'rgba(132, 204, 22, 0.16)', text: '#d9f99d', name: 'Lime' }
-    ];
-
-    function getPlayerColorByIndex(idx) {
-      const safeIdx = ((idx % PLAYER_PALETTE.length) + PLAYER_PALETTE.length) % PLAYER_PALETTE.length;
-      return PLAYER_PALETTE[safeIdx];
+    function createBotMemory(botId, players) {
+      const others = players.filter(p => p.id !== botId);
+      const initProb = others.length > 0 ? 1 / others.length : 0;
+      const suspicion = {};
+      players.forEach(p => { suspicion[p.id] = p.id === botId ? 0 : initProb; });
+      return {
+        botId,
+        suspicion,
+        clearedPlayers: {},   // 捜査官ハズレ等で「現時点で黒幕でない」とみなされたID
+        knownAlibi: {},       // 監視員・密告者で鉄壁の証拠を確認したID
+        knownMastermindId: null
+      };
     }
 
-    function getPlayerColor(room, playerId) {
-      if (!room || !Array.isArray(room.players)) return PLAYER_PALETTE[0];
-      const idx = room.players.findIndex(p => p.id === playerId);
-      return getPlayerColorByIndex(idx >= 0 ? idx : 0);
+    function getBotMemory(botId, players) {
+      if (!botMemories[botId]) botMemories[botId] = createBotMemory(botId, players);
+      return botMemories[botId];
     }
 
-    function renderPlayerPillHtml(room, playerId, playerName, size = 'sm') {
-      const c = getPlayerColor(room, playerId);
-      const pad = size === 'lg' ? 'px-3 py-1 text-xs sm:text-sm' : 'px-2 py-0.5 text-[11px] sm:text-xs';
-      return `
-        <span class="inline-flex items-center gap-1.5 rounded-full font-black border shadow-sm whitespace-nowrap ${pad}"
-              style="background:${c.bg}; border-color:${c.hex}; color:${c.text};">
-          <span class="w-2 h-2 rounded-full shrink-0" style="background:${c.hex}; box-shadow: 0 0 6px ${c.hex};"></span>
-          <span>${playerName || '不明'}</span>
-        </span>
-      `;
+    // 公開イベントから全ボットの記憶を更新（チートなし・公開情報のみ）
+    function updateAllBotMemoriesFromEvent(room, ev) {
+      if (!room || !Array.isArray(room.players) || !ev) return;
+      const bots = room.players.filter(p => p.isBot);
+      const activeIds = room.players.filter(p => p.hand.length > 0).map(p => p.id);
+
+      bots.forEach(bot => {
+        const mem = getBotMemory(bot.id, room.players);
+
+        if (ev.cardId === 'detective' && ev.targetId && !ev.caughtMastermind) {
+          // 捜査官ハズレ：状況が変わるまで再指名を避ける
+          mem.clearedPlayers[ev.targetId] = true;
+          mem.suspicion[ev.targetId] = Math.min(0.05, (mem.suspicion[ev.targetId] || 0.2) * 0.08);
+          if (mem.knownMastermindId === ev.targetId) {
+            mem.knownAlibi[ev.targetId] = true;
+          }
+        } else if (ev.cardId === 'trade' && ev.actorId && ev.targetId) {
+          // 闇取引：2人の手札が変わったのでクリア解除＆疑惑をブレンド
+          delete mem.clearedPlayers[ev.actorId];
+          delete mem.clearedPlayers[ev.targetId];
+          delete mem.knownAlibi[ev.actorId];
+          delete mem.knownAlibi[ev.targetId];
+          if (mem.knownMastermindId === ev.actorId || mem.knownMastermindId === ev.targetId) {
+            mem.knownMastermindId = null;
+          }
+          const avg = ((mem.suspicion[ev.actorId] || 0.25) + (mem.suspicion[ev.targetId] || 0.25)) / 2;
+          if (ev.actorId !== bot.id) mem.suspicion[ev.actorId] = Math.max(0.22, avg);
+          if (ev.targetId !== bot.id) mem.suspicion[ev.targetId] = Math.max(0.22, avg);
+        } else if (ev.cardId === 'rumor' || ev.cardId === 'meeting') {
+          // 噂話・捜査会議：全参加者の手札が動いたのでクリア全リセット＆疑惑を平準化
+          const participants = ev.participants || activeIds;
+          participants.forEach(pid => {
+            delete mem.clearedPlayers[pid];
+            delete mem.knownAlibi[pid];
+            if (pid !== bot.id) {
+              mem.suspicion[pid] = ((mem.suspicion[pid] || 0.25) * 0.35) + (0.25 * 0.65);
+            }
+          });
+          mem.knownMastermindId = null;
+        } else if (ev.cardId === 'informant' && ev.targetId && ev.exposedCardId) {
+          // 密告者の全員公開
+          if (ev.exposedCardId === 'mastermind') {
+            mem.knownMastermindId = ev.targetId;
+            delete mem.clearedPlayers[ev.targetId];
+            room.players.forEach(p => {
+              mem.suspicion[p.id] = (p.id === ev.targetId) ? 1.0 : 0.02;
+            });
+          } else if (ev.exposedCardId === 'alibi') {
+            mem.knownAlibi[ev.targetId] = true;
+            mem.suspicion[ev.targetId] = Math.min(0.85, (mem.suspicion[ev.targetId] || 0.25) + 0.12);
+          } else {
+            const targetPlayer = room.players.find(p => p.id === ev.targetId);
+            if (targetPlayer && targetPlayer.hand.length === 1) {
+              // 残り1枚が非黒幕と確定した
+              mem.clearedPlayers[ev.targetId] = true;
+              mem.suspicion[ev.targetId] = 0.01;
+            }
+          }
+        } else if (ev.cardId === 'accomplice' && ev.actorId) {
+          // 共犯者を出したプレイヤーは黒幕陣営だが、必ずしも黒幕本人ではない
+          if (ev.actorId !== bot.id) {
+            mem.suspicion[ev.actorId] = Math.max(0.15, (mem.suspicion[ev.actorId] || 0.25) * 0.85);
+          }
+        }
+      });
     }
 
-    function renderColoredLogText(room, logItem) {
-      let html = logItem.text || '';
-      if (!room || !Array.isArray(room.players)) return html;
-      const sorted = [...room.players].sort((a, b) => (b.name?.length || 0) - (a.name?.length || 0));
-      for (const p of sorted) {
-        if (!p.name) continue;
-        const escaped = p.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const pill = renderPlayerPillHtml(room, p.id, p.name, 'sm');
-        html = html.replace(new RegExp(escaped, 'g'), pill);
+   // 監視員（本人のみ）のプライベート記憶更新（他ボットには漏らさない）
+    function updateBotPrivateWitnessMemory(room, actorId, targetPlayer) {
+      if (!room || !targetPlayer) return;
+      const actor = room.players.find(p => p.id === actorId);
+      if (!actor || !actor.isBot) return;
+      const mem = getBotMemory(actorId, room.players);
+      const hasMastermind = targetPlayer.hand.some(c => c.id === 'mastermind');
+      const hasAlibi = targetPlayer.hand.some(c => c.id === 'alibi');
+
+      if (hasMastermind) {
+        mem.knownMastermindId = targetPlayer.id;
+        delete mem.clearedPlayers[targetPlayer.id];
+        mem.suspicion[targetPlayer.id] = 1.0;
+        if (hasAlibi) mem.knownAlibi[targetPlayer.id] = true;
+        else delete mem.knownAlibi[targetPlayer.id];
+      } else {
+        mem.clearedPlayers[targetPlayer.id] = true;
+        mem.suspicion[targetPlayer.id] = 0.02;
+        if (mem.knownMastermindId === targetPlayer.id) mem.knownMastermindId = null;
       }
-      return html;
+    }
+
+    // 同点・僅差の候補からランダムに1人選ぶ（配列インデックス0＝人間へのバイアス完全排除）
+    function pickFairTarget(candidates, scoreFn, pickHighest = true, epsilon = 0.06) {
+      if (!candidates || candidates.length === 0) return null;
+      const shuffled = shuffleArray(candidates);
+      const scored = shuffled.map(p => ({ p, s: scoreFn(p) }));
+      scored.sort((a, b) => pickHighest ? (b.s - a.s) : (a.s - b.s));
+      const topScore = scored[0].s;
+      const topGroup = scored.filter(x => Math.abs(x.s - topScore) <= epsilon);
+      return topGroup[Math.floor(Math.random() * topGroup.length)].p;
+    }
+
+    // ボットが闇取引や捜査会議で手放すカードを戦略的に選ぶ
+    function botPickCardToGive(botPlayer, excludeIndex = -1) {
+      const candidates = botPlayer.hand
+        .map((c, idx) => ({ card: c, idx }))
+        .filter(x => x.idx !== excludeIndex);
+      if (candidates.length === 0) return null;
+
+      const hasAlibi = candidates.some(x => x.card.id === 'alibi');
+      let best = candidates[0];
+      let bestScore = -999;
+
+      for (const item of shuffleArray(candidates)) {
+        let s = 10 + Math.random() * 5;
+        const cid = item.card.id;
+        if (cid === 'mastermind') {
+          s = hasAlibi ? -30 : 85;
+        } else if (cid === 'citizen') s = 70;
+        else if (cid === 'rumor' || cid === 'meeting') s = 45;
+        else if (cid === 'alibi') s = -20;
+        else if (cid === 'detective' || cid === 'hound') s = 5;
+        if (s > bestScore) { bestScore = s; best = item; }
+      }
+      return best.card;
+    }
+
+    function decideBotMainAction(botPlayer, roomState) {
+      const hand = botPlayer.hand || [];
+      const turn = roomState.turnNumber || 1;
+      const playable = hand.map((c, idx) => ({ card: c, idx })).filter(item => isCardPlayable(item.card, hand, turn));
+      if (playable.length === 0) return null;
+
+      const mem = getBotMemory(botPlayer.id, roomState.players);
+      const allTargets = shuffleArray(roomState.players.filter(p => p.id !== botPlayer.id && p.hand.length > 0));
+      const nonClearedTargets = allTargets.filter(p => !mem.clearedPlayers[p.id]);
+      const detectivePool = nonClearedTargets.length > 0 ? nonClearedTargets : allTargets;
+
+      const suspScore = (p) => (mem.suspicion[p.id] ?? 0.25);
+      const mostSuspDetective = pickFairTarget(detectivePool, suspScore, true);
+      const mostSuspGeneral = pickFairTarget(allTargets, suspScore, true);
+      const randomBluffTarget = (() => {
+        const safe = allTargets.filter(p => p.id !== mem.knownMastermindId);
+        const pool = safe.length > 0 ? safe : allTargets;
+        return pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : null;
+      })();
+
+      const chooseTargetForCard = (cid, isEvilSide) => {
+        if (!['witness', 'detective', 'hound', 'informant', 'trade'].includes(cid)) return null;
+        if (allTargets.length === 0) return null;
+        if (isEvilSide) {
+          if (cid === 'detective' || cid === 'hound') return randomBluffTarget;
+          return allTargets[Math.floor(Math.random() * allTargets.length)];
+        }
+        if (cid === 'detective') {
+          // 鉄壁の証拠持ちと分かっている相手は捜査官で避ける
+          const noAlibiPool = detectivePool.filter(p => !mem.knownAlibi[p.id]);
+          return pickFairTarget(noAlibiPool.length > 0 ? noAlibiPool : detectivePool, suspScore, true);
+        }
+        if (cid === 'hound') {
+          // 密偵は鉄壁の証拠を貫通するので黒幕確定相手を最優先
+          return mostSuspGeneral;
+        }
+        if (cid === 'witness' || cid === 'informant') {
+          return pickFairTarget(nonClearedTargets.length > 0 ? nonClearedTargets : allTargets, suspScore, true);
+        }
+        return allTargets[Math.floor(Math.random() * allTargets.length)];
+      };
+
+      const hasMastermind = hand.some(c => c.id === 'mastermind');
+      const hasAlibi = hand.some(c => c.id === 'alibi');
+      const isEvilSide = Boolean(botPlayer.isMastermindSide || hasMastermind);
+
+      if (playable.length === 1) {
+        const cid = playable[0].card.id;
+        const giveCard = cid === 'trade' ? botPickCardToGive(botPlayer, playable[0].idx) : null;
+        return {
+          cardIndex: playable[0].idx,
+          targetId: chooseTargetForCard(cid, isEvilSide)?.id || null,
+          actorGiveCardUid: giveCard ? giveCard.uid : null
+        };
+      }
+
+      let best = null;
+      let bestScore = -999;
+
+      for (const item of shuffleArray(playable)) {
+        const cid = item.card.id;
+        let score = 20 + Math.random() * 6;
+
+        if (botPlayer.isMastermindSide) {
+          if (cid === 'detective' || cid === 'hound') score = 58;
+          else if (cid === 'witness') score = 68;
+          else if (cid === 'rumor' || cid === 'meeting') score = 55;
+          else if (cid === 'citizen') score = 48;
+        } else if (hasMastermind) {
+          if (cid === 'alibi') score = -40;
+          else if (!hasAlibi && (cid === 'trade' || cid === 'rumor' || cid === 'meeting')) score = 80;
+          else if (cid === 'witness') score = 70;
+          else if (cid === 'citizen') score = 72;
+          else if (cid === 'detective' || cid === 'hound') score = 50;
+        } else {
+          const topSusp = mostSuspGeneral ? suspScore(mostSuspGeneral) : 0.25;
+          const knowsMastermindWithAlibi = mem.knownMastermindId && mem.knownAlibi[mem.knownMastermindId];
+          if (cid === 'hound') {
+            score = (knowsMastermindWithAlibi || topSusp >= 0.85) ? 98 : ((turn >= 4 || allTargets.some(t => t.hand.length <= 2)) ? 82 : 25);
+          } else if (cid === 'detective') {
+            score = (mem.knownMastermindId && !mem.knownAlibi[mem.knownMastermindId]) ? 96 : ((turn >= 4 || allTargets.some(t => t.hand.length <= 2) || topSusp > 0.7) ? 84 : 25);
+          } else if (cid === 'witness') score = 86;
+          else if (cid === 'informant') score = 80;
+          else if (cid === 'citizen') score = 60;
+          else if (cid === 'accomplice') score = turn >= 5 ? 76 : 10;
+          else if (cid === 'trade' || cid === 'rumor' || cid === 'meeting') score = 45;
+        }
+
+        if (score > bestScore) {
+          bestScore = score;
+          const giveCard = cid === 'trade' ? botPickCardToGive(botPlayer, item.idx) : null;
+          best = {
+            cardIndex: item.idx,
+            targetId: chooseTargetForCard(cid, isEvilSide)?.id || null,
+            actorGiveCardUid: giveCard ? giveCard.uid : null
+          };
+        }
+      }
+      return best;
     }
 
     // =========================================================
-    // 1. 全12種カード定義・外部画像マッピング ＆ SVGフォールバック
+    // 4. 状態管理 ＆ Firebase / ローカル両対応エンジン
     // =========================================================
-    const CARD_IMAGE_PATHS = {
-      yokokujo:   ['images/yokokujo.png'],
-      mastermind: ['images/kuromaku.png'],
-      accomplice: ['images/kyouhansha.png'],
-      detective:  ['images/sousakan.png'],
-      hound:      ['images/mittei.png'],
-      informant:  ['images/mikkokusha.png', 'images/missokusha.png'],
-      witness:    ['images/kanshiin.png', 'images/kanshiiin.png'],
-      alibi:      ['images/teppeki.png'],
-      trade:      ['images/yamitorihiki.png'],
-      rumor:      ['images/uwasabanashi.png'],
-      meeting:    ['images/kaigi.png'],
-      citizen:    ['images/shimin.png']
-    };
-    const CARD_BACK_IMAGE = 'images/back.png';
-
-    const imageStats = { pngLoaded: new Set(), svgFallback: new Set() };
-
-    window.__onCardImgLoad = function(imgEl) {
-      const cid = imgEl.dataset.cardId || '';
-      if (cid) {
-        imageStats.pngLoaded.add(cid);
-        imageStats.svgFallback.delete(cid);
-      }
-      const wrap = imgEl.parentElement;
-      if (wrap) {
-        wrap.classList.add('card-img-mode');
-        const fb = wrap.querySelector('.card-fallback-layer');
-        if (fb) fb.classList.add('hidden');
-      }
-    };
-
-    window.__onCardImgError = function(imgEl) {
-      const alt = imgEl.dataset.altSrc;
-      if (alt) {
-        imgEl.dataset.altSrc = '';
-        imgEl.src = alt;
-        return;
-      }
-      const cid = imgEl.dataset.cardId || '';
-      if (cid && !imageStats.pngLoaded.has(cid)) {
-        imageStats.svgFallback.add(cid);
-      }
-      imgEl.classList.add('hidden');
-      const wrap = imgEl.parentElement;
-      if (wrap) {
-        wrap.classList.remove('card-img-mode');
-        const fb = wrap.querySelector('.card-fallback-layer');
-        if (fb) fb.classList.remove('hidden');
-      }
-    };
-
-    window.__onBackImgError = function(imgEl) {
-      imgEl.classList.add('hidden');
-      if (imgEl.parentElement) imgEl.parentElement.classList.add('card-back-fallback');
-    };
-
-    const CARD_SVGS = {
-      yokokujo: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="8" y="16" width="48" height="32" rx="4" fill="#2e1065" stroke="#c084fc" stroke-width="2.5"/><path d="M8 18l24 18 24-18" fill="none" stroke="#e9d5ff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="35" r="7" fill="#be123c" stroke="#fae39c" stroke-width="2"/><path d="M29 35l2 2 4-4" fill="none" stroke="#fae39c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      witness: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M8 32c6-12 15-18 24-18s18 6 24 18c-6 12-15 18-24 18S14 44 8 32z" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/><circle cx="32" cy="32" r="9" fill="#f59e0b"/><circle cx="32" cy="32" r="4" fill="#0f172a"/><circle cx="35" cy="29" r="2" fill="#fff"/></svg>`,
-      mastermind: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M10 38h44M18 38l3-22h22l3 22" fill="#18181b" stroke="#fb7185" stroke-width="2.5" stroke-linejoin="round"/><rect x="19" y="30" width="26" height="5" fill="#e11d48"/><circle cx="25" cy="48" r="2.8" fill="#fb7185"/><circle cx="39" cy="48" r="2.8" fill="#fb7185"/><path d="M22 55c4 3 16 3 20 0" stroke="#fda4af" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
-      detective: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="27" cy="27" r="15" fill="#0c4a6e" stroke="#38bdf8" stroke-width="3"/><line x1="38" y1="38" x2="54" y2="54" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round"/><polygon points="27,17 29.8,23 36.5,23.8 31.5,28.2 32.8,34.8 27,31.5 21.2,34.8 22.5,28.2 17.5,23.8 24.2,23" fill="#fae39c"/></svg>`,
-      alibi: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M32 8l20 8v15c0 13-8.5 22-20 26-11.5-4-20-13-20-26V16l20-8z" fill="#422006" stroke="#fbbf24" stroke-width="2.8"/><path d="M22 32l7 7 13-14" fill="none" stroke="#fde68a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      accomplice: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M14 22c0-6 8-10 18-10s18 4 18 10v14c0 11-8 18-18 18s-18-7-18-18V22z" fill="#3b0764" stroke="#f43f5e" stroke-width="2.5"/><path d="M21 29l7 3-7 3zM43 29l-7 3 7 3z" fill="#fda4af"/><path d="M23 44c5-3 13-3 18 0" stroke="#f43f5e" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
-      trade: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="10" y="14" width="22" height="30" rx="4" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/><rect x="32" y="20" width="22" height="30" rx="4" fill="#022c22" stroke="#6ee7b7" stroke-width="2.5"/><path d="M16 52h20m0 0l-5-5m5 5l-5 5M48 12H28m0 0l5-5m-5 5l5 5" stroke="#fae39c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      rumor: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M10 18a8 8 0 0 1 8-8h28a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H26l-10 9v-9h-2a4 4 0 0 1-4-4V18z" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/><circle cx="24" cy="27" r="3" fill="#a7f3d0"/><circle cx="32" cy="27" r="3" fill="#a7f3d0"/><circle cx="40" cy="27" r="3" fill="#a7f3d0"/></svg>`,
-      meeting: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="18" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="18 8"/><polygon points="50,24 56,34 44,34" fill="#5eead4"/><polygon points="14,40 8,30 20,30" fill="#5eead4"/><circle cx="32" cy="32" r="6" fill="#0f766e" stroke="#99f6e4" stroke-width="2"/></svg>`,
-      informant: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="10" y="24" width="20" height="12" rx="4" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5"/><rect x="34" y="24" width="20" height="12" rx="4" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5"/><line x1="30" y1="29" x2="34" y2="29" stroke="#60a5fa" stroke-width="2.5"/><path d="M18 46c6 4 22 4 28 0" stroke="#93c5fd" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
-      hound: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M16 26l16-14 16 14v8c0 12-7 19-16 22-9-3-16-10-16-22v-8z" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="25" cy="31" r="2.8" fill="#fae39c"/><circle cx="39" cy="31" r="2.8" fill="#fae39c"/><path d="M24 42h16" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/></svg>`,
-      citizen: `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="23" r="10" fill="#334155" stroke="#94a3b8" stroke-width="2.5"/><path d="M14 52c2-11 10-16 18-16s16 5 18 16" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/></svg>`
-    };
-
-    const CARD_DEFS = {
-      yokokujo: {
-        id: 'yokokujo', name: '予告状', badge: '開始', actionLabel: '📩 開始',
-        color: 'border-purple-400 text-purple-300', bgAccent: 'from-purple-950/90 to-night-950',
-        cutinTheme: 'border-purple-400 bg-gradient-to-b from-purple-950 to-night-950',
-        desc: '1ターン目は必ずこのカードから始める。黒幕の宣戦布告が、長い夜の始まりを告げる。'
-      },
-      mastermind: {
-        id: 'mastermind', name: '黒幕', badge: '勝利条件', actionLabel: '🎩 完全犯罪',
-        color: 'border-crimson-500 text-crimson-300', bgAccent: 'from-crimson-950/95 to-night-950',
-        cutinTheme: 'border-crimson-500 bg-gradient-to-b from-crimson-950 to-night-950',
-        desc: '最後の手札1枚のときだけ出せる。出し切れば黒幕陣営の勝利！'
-      },
-      accomplice: {
-        id: 'accomplice', name: '共犯者', badge: '特殊勝利', actionLabel: '👥 闇へ加担',
-        color: 'border-rose-500 text-rose-300', bgAccent: 'from-rose-950/90 to-night-950',
-        cutinTheme: 'border-rose-500 bg-gradient-to-b from-rose-950 to-night-950',
-        desc: '場に出すと黒幕陣営になる。黒幕が勝利した時、一緒に勝利！'
-      },
-      detective: {
-        id: 'detective', name: '捜査官', badge: '捜査', actionLabel: '🔎 指名！',
-        color: 'border-sky-400 text-sky-300', bgAccent: 'from-sky-950/90 to-night-950',
-        cutinTheme: 'border-sky-400 bg-gradient-to-b from-sky-950 to-night-950',
-        desc: '1人を指名。相手が「黒幕」を持ち「鉄壁の証拠」が無ければ即勝利！'
-      },
-      hound: {
-        id: 'hound', name: '密偵', badge: '追撃', actionLabel: '🎯 追撃',
-        color: 'border-blue-400 text-blue-300', bgAccent: 'from-blue-950/90 to-night-950',
-        cutinTheme: 'border-blue-400 bg-gradient-to-b from-blue-950 to-night-950',
-        desc: '1人を指名し手札から1枚選ぶ。黒幕なら鉄壁の証拠を貫通して即勝利！'
-      },
-      informant: {
-        id: 'informant', name: '密告者', badge: '暴露', actionLabel: '📢 暴露',
-        color: 'border-indigo-400 text-indigo-300', bgAccent: 'from-indigo-950/90 to-night-950',
-        cutinTheme: 'border-indigo-400 bg-gradient-to-b from-indigo-950 to-night-950',
-        desc: '誰か1人を指名し、手札から1枚選んで全員に公開（暴露）する。'
-      },
-      witness: {
-        id: 'witness', name: '監視員', badge: '監視', actionLabel: '👁️ 全て覗き見',
-        color: 'border-amber-400 text-amber-300', bgAccent: 'from-amber-950/90 to-night-950',
-        cutinTheme: 'border-amber-400 bg-gradient-to-b from-amber-950 to-night-950',
-        desc: '誰か1人を指名し、手札をすべて自分だけ確認する。'
-      },
-      alibi: {
-        id: 'alibi', name: '鉄壁の証拠', badge: '防衛', actionLabel: '🛡️ アリバイ',
-        color: 'border-yellow-400 text-yellow-300', bgAccent: 'from-yellow-950/90 to-night-950',
-        cutinTheme: 'border-yellow-400 bg-gradient-to-b from-yellow-950 to-night-950',
-        desc: '手札にある間、「捜査官」に指名されても「黒幕ではない」と答えられる。'
-      },
-      trade: {
-        id: 'trade', name: '闇取引', badge: '取引', actionLabel: '⇄ カード交換',
-        color: 'border-emerald-400 text-emerald-300', bgAccent: 'from-emerald-950/90 to-night-950',
-        cutinTheme: 'border-emerald-400 bg-gradient-to-b from-emerald-950 to-night-950',
-        desc: '1人を指名し、お互いに手札から1枚選んで裏向きで交換する。'
-      },
-      rumor: {
-        id: 'rumor', name: '噂話', badge: '移動', actionLabel: '🔄 左隣へ回し',
-        color: 'border-emerald-500 text-emerald-300', bgAccent: 'from-emerald-950/90 to-night-950',
-        cutinTheme: 'border-emerald-500 bg-gradient-to-b from-emerald-950 to-night-950',
-        desc: '手札がある全員が、ランダムに1枚を左隣へ同時に渡す。'
-      },
-      meeting: {
-        id: 'meeting', name: '捜査会議', badge: '会議', actionLabel: '📋 全員シャッフル',
-        color: 'border-teal-400 text-teal-300', bgAccent: 'from-teal-950/90 to-night-950',
-        cutinTheme: 'border-teal-400 bg-gradient-to-b from-teal-950 to-night-950',
-        desc: '手札がある全員が1枚選んで場に出し、混ぜて1枚ずつ引き直す。'
-      },
-      citizen: {
-        id: 'citizen', name: '一般市民', badge: '市民', actionLabel: '👤 様子見',
-        color: 'border-slate-500 text-slate-300', bgAccent: 'from-slate-800/90 to-night-950',
-        cutinTheme: 'border-slate-500 bg-gradient-to-b from-slate-800 to-night-950',
-        desc: '何の能力も持たない。身を潜めて様子を伺う。'
-      }
-    };
-
-    function renderCardImageOrSvg(cardId, fallbackHtml, imgClass = 'w-full h-full object-contain rounded-xl') {
-      const paths = CARD_IMAGE_PATHS[cardId] || [];
-      const primary = paths[0] || '';
-      const alt = paths[1] || '';
-      if (!primary) return fallbackHtml;
-      return `
-        <img
-          src="${primary}"
-          data-card-id="${cardId}"
-          ${alt ? `data-alt-src="${alt}"` : ''}
-          alt="${CARD_DEFS[cardId]?.name || cardId}"
-          class="${imgClass}"
-          onload="window.__onCardImgLoad(this)"
-          onerror="window.__onCardImgError(this)"
-        />
-        <div class="card-fallback-layer hidden w-full h-full flex flex-col items-center justify-between p-2">${fallbackHtml}</div>
-      `;
-    }
-
-    function renderCardBackHtml(extraClass = '', styleAttr = '') {
-      return `
-        <span class="card-back inline-block ${extraClass}" ${styleAttr ? `style="${styleAttr}"` : ''}>
-          <img
-            src="${CARD_BACK_IMAGE}"
-            alt="card back"
-            class="w-full h-full object-cover rounded-[inherit]"
-            onerror="window.__onBackImgError(this)"
-          />
-        </span>
-      `;
-    }
-
-    // =========================================================
-    // 2. デッキ生成・純粋ルールロジック
-    // =========================================================
-    const FIXED_BASE_CARDS = ['yokokujo', 'mastermind', 'detective', 'alibi'];
-    const RANDOM_POOL_COUNTS = {
-      detective: 3, alibi: 4, accomplice: 2, hound: 1,
-      witness: 2, informant: 2, trade: 5, rumor: 4, meeting: 3, citizen: 4
-    };
-
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'yoru-no-kuromaku-v108';
     function shuffleArray(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -1481,6 +1481,7 @@
       room.pendingInterrupt = null;
       room.winnerSide = null;
       room.winReason = '';
+      room.mastermindPlayerId = null;
       room.eventSeq = (room.eventSeq || 0) + 1;
       const starter = room.players[room.currentTurnIndex];
       room.logs = [{
@@ -1525,8 +1526,7 @@
       currentRoomCode = 'LOCL';
       await writeRoomState('LOCL', room);
     }
-
-    // =========================================================
+  // =========================================================
     // 7. カード実行トランザクション（全12種＋割り込み解決）
     // =========================================================
     function advanceTurnAndFinalize(room, actorIdx, eventPayload, logText) {
@@ -1580,6 +1580,7 @@
         } else if (card.id === 'mastermind') {
           room.status = 'finished';
           room.winnerSide = 'mastermind';
+          room.mastermindPlayerId = actor.id;
           room.winReason = `${actor.name} が最後の手札「黒幕」を出し切り、完全犯罪を成し遂げた！`;
           summary = `🎩 ${actor.name} が「黒幕」を出し切った！黒幕陣営の勝利！`;
           evPayload.isGameEnd = true;
@@ -1590,6 +1591,7 @@
         } else if (card.id === 'witness') {
           if (target) {
             summary = `${actor.name} が「監視員」を発動！${target.name} の手札をすべて確認した。`;
+            updateBotPrivateWitnessMemory(room, actor.id, target);
             if (actor.id === currentUser.uid) {
               privateReveal = {
                 title: `👁️ 監視員：${target.name} の手札`,
@@ -1608,7 +1610,6 @@
             const exposedDef = CARD_DEFS[exposedCard.id];
             evPayload.exposedCardId = exposedCard.id;
             summary = `📢 ${actor.name} が ${target.name} の手札から「${exposedDef.name}」を全員に暴露した！`;
-            updateAllBotMemoriesOnPublicExpose(room, target.id, exposedCard.id);
           } else {
             summary = `📢 ${actor.name} が「密告者」を出したが、対象の手札がなかった。`;
           }
@@ -1619,6 +1620,7 @@
             if (caught) {
               room.status = 'finished';
               room.winnerSide = 'citizen';
+              room.mastermindPlayerId = target.id;
               room.winReason = `${actor.name} の「捜査官」が ${target.name} の「黒幕」を見事に暴いた！`;
               summary = `🚨 ${actor.name} が ${target.name} を指名…「黒幕」を逮捕！市民陣営の勝利！`;
               evPayload.isGameEnd = true;
@@ -1638,6 +1640,7 @@
             if (caught) {
               room.status = 'finished';
               room.winnerSide = 'citizen';
+              room.mastermindPlayerId = target.id;
               room.winReason = `${actor.name} の「密偵」が ${target.name} の手札から「黒幕」を直接引き抜いた！（鉄壁の証拠を貫通）`;
               summary = `🚨 ${actor.name} の「密偵」が ${target.name} の「黒幕」を捕捉！市民陣営の即勝利！`;
               evPayload.isGameEnd = true;
@@ -1728,7 +1731,7 @@
             summary = `📋 ${actor.name} が「捜査会議」を出したが、参加人数が足りなかった。`;
           }
         }
-
+        updateAllBotMemoriesFromEvent(room, evPayload);
         advanceTurnAndFinalize(room, actorIdx, evPayload, summary);
         return room;
       });
@@ -1777,13 +1780,15 @@
 
         const summary = `🤝 ${actor.name} と ${target.name} が「闇取引」で手札を1枚交換した。`;
         room.pendingInterrupt = null;
-        advanceTurnAndFinalize(room, intr.actorIdx, {
+        const evPayload = {
           cardId: 'trade',
           actorId: actor.id,
           actorName: actor.name,
           targetId: target.id,
           targetName: target.name
-        }, summary);
+        };
+        updateAllBotMemoriesFromEvent(room, evPayload);
+        advanceTurnAndFinalize(room, intr.actorIdx, evPayload, summary);
         return room;
       });
     }
@@ -1806,14 +1811,16 @@
           const actorName = intr.actorName;
           const actorIdx = intr.actorIdx;
           room.pendingInterrupt = null;
-          advanceTurnAndFinalize(room, actorIdx, {
+          const evPayload = {
             cardId: 'meeting',
             actorId,
             actorName,
             targetId: null,
             targetName: null,
             participants
-          }, summary);
+          };
+          updateAllBotMemoriesFromEvent(room, evPayload);
+          advanceTurnAndFinalize(room, actorIdx, evPayload, summary);
         }
         return room;
       });
@@ -2766,7 +2773,6 @@
         });
       });
     }
-
     // 自分の手札から1枚選ぶモーダル（闇取引・捜査会議用）
     function openHandCardPickerModal(title, desc, cards, onSelect, allowCancel = true) {
       $('actionModalTitle').textContent = title;
@@ -2823,18 +2829,82 @@
       $('resultTitle').textContent = isMastermindWin ? '🎩 黒幕陣営の勝利！' : '🔎 市民陣営の勝利！';
       $('resultReason').textContent = room.winReason;
 
-      $('resultPlayersSummary').innerHTML = room.players.map(p => {
-        const cardsText = p.hand.length > 0 ? p.hand.map(c => CARD_DEFS[c.id].name).join(' / ') : '（手札なし）';
-        return `
-          <div class="flex items-center justify-between py-1.5 border-b border-slate-800/70 gap-2">
-            <div class="flex items-center gap-1.5">
-              ${renderPlayerPillHtml(room, p.id, p.name, 'sm')}
-              ${p.isMastermindSide ? '<span class="text-rose-400 text-[10px] font-bold">[共犯者]</span>' : ''}
+      // 最終的な黒幕プレイヤーを特定（場に出した人 or 手札に残っている人）
+      const mastermindHolder = room.players.find(p => p.id === room.mastermindPlayerId)
+        || room.players.find(p => p.hand.some(c => c.id === 'mastermind'));
+      const mastermindId = mastermindHolder ? mastermindHolder.id : null;
+
+      const mastermindTeam = [];
+      const citizenTeam = [];
+      room.players.forEach(p => {
+        if (p.id === mastermindId || p.isMastermindSide) {
+          mastermindTeam.push(p);
+        } else {
+          citizenTeam.push(p);
+        }
+      });
+
+      // 自分の勝敗バナー
+      const amIMastermindSide = mastermindTeam.some(p => p.id === currentUser?.uid);
+      const didIWin = (isMastermindWin && amIMastermindSide) || (!isMastermindWin && !amIMastermindSide);
+      const banner = $('resultPersonalBanner');
+      if (didIWin) {
+        banner.textContent = '🎉 あなたの勝利！';
+        banner.className = 'mb-3 py-2.5 px-4 rounded-2xl border-2 border-gold-400 bg-gradient-to-r from-emerald-950/90 via-gold-500/20 to-emerald-950/90 text-gold-300 font-black text-lg sm:text-xl tracking-wider shadow-lg';
+      } else {
+        banner.textContent = '💀 あなたの敗北…';
+        banner.className = 'mb-3 py-2.5 px-4 rounded-2xl border-2 border-crimson-500/70 bg-gradient-to-r from-crimson-950/90 via-night-900 to-crimson-950/90 text-crimson-300 font-black text-lg sm:text-xl tracking-wider shadow-lg';
+      }
+
+      const buildTeamCard = (title, members, isWin, isEvilTeam) => {
+        const borderCls = isWin
+          ? 'border-2 border-gold-400 shadow-[0_0_24px_rgba(232,196,104,0.28)]'
+          : 'border border-slate-700/80 opacity-85';
+        const bgCls = isEvilTeam
+          ? 'bg-gradient-to-b from-crimson-950/80 to-night-950/95'
+          : 'bg-gradient-to-b from-sky-950/75 to-night-950/95';
+        const statusBadge = isWin
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-gold-400 text-night-950 text-xs font-black tracking-wider">🏆 WIN</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-400 text-xs font-black tracking-wider">💀 LOSE</span>';
+
+        const memberRows = members.map(p => {
+          const isMe = p.id === currentUser?.uid;
+          const isMaster = p.id === mastermindId;
+          const roleBadge = isMaster
+            ? '<span class="px-2 py-0.5 rounded-md bg-crimson-600/90 text-white text-[10px] font-black">🎩 黒幕</span>'
+            : (p.isMastermindSide
+              ? '<span class="px-2 py-0.5 rounded-md bg-rose-700/80 text-rose-100 text-[10px] font-black">👥 共犯者</span>'
+              : '<span class="px-2 py-0.5 rounded-md bg-sky-700/70 text-sky-100 text-[10px] font-black">🔎 市民</span>');
+          const cardsText = p.hand.length > 0 ? p.hand.map(c => CARD_DEFS[c.id].name).join(' / ') : '（手札なし）';
+          return `
+            <div class="p-2.5 rounded-xl bg-black/40 border ${isMe ? 'border-gold-400/70' : 'border-white/10'}">
+              <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${renderPlayerPillHtml(room, p.id, p.name, 'sm')}
+                  ${isMe ? '<span class="px-1.5 py-0.5 rounded bg-gold-500/25 border border-gold-400/60 text-[10px] font-black text-gold-300">あなた</span>' : ''}
+                </div>
+                ${roleBadge}
+              </div>
+              <div class="text-[11px] text-slate-300 mt-1.5 pl-1">残り手札: <span class="text-gold-200 font-semibold">${cardsText}</span></div>
             </div>
-            <span class="text-gold-300 text-xs text-right">${cardsText}</span>
+          `;
+        }).join('') || '<p class="text-xs text-slate-400 text-center py-2">該当なし</p>';
+
+        return `
+          <div class="rounded-2xl p-4 ${bgCls} ${borderCls}">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/15">
+              <h3 class="text-sm sm:text-base font-black text-white">${title}</h3>
+              ${statusBadge}
+            </div>
+            <div class="space-y-2">${memberRows}</div>
           </div>
         `;
-      }).join('');
+      };
+
+      const evilCard = buildTeamCard('🎩 黒幕陣営', mastermindTeam, isMastermindWin, true);
+      const citizenCard = buildTeamCard('🔎 市民陣営', citizenTeam, !isMastermindWin, false);
+      // 勝利陣営を必ず先頭（左側／上側）に配置
+      $('resultFactionsGrid').innerHTML = isMastermindWin ? (evilCard + citizenCard) : (citizenCard + evilCard);
 
       const isHost = room.hostId === currentUser?.uid || appMode === 'local';
       $('rematchBtn').classList.toggle('hidden', !isHost);
@@ -2931,19 +3001,19 @@
         aiRoom.currentTurnIndex = nxt;
         aiRoom.turnNumber++;
       }
-      add('6. ボット連続進行テスト（6ターン）', simOk, 'フリーズ・未定義エラーなしで連続進行');
 
-      $('selfTestResults').innerHTML = results.map(r => `
-        <div class="p-3 rounded-xl border ${r.ok ? 'bg-emerald-950/50 border-emerald-500/40' : 'bg-crimson-950/60 border-crimson-500/60'} flex items-start gap-2.5">
-          <span class="text-base">${r.ok ? '✅' : '❌'}</span>
-          <div>
-            <p class="font-bold text-white">${r.name}</p>
-            <p class="text-xs text-slate-300 mt-0.5">${r.detail}</p>
-          </div>
-        </div>
-      `).join('');
-    }
+      // クリア済み対象への再指名回避テスト
+      const clearTestRoom = makeNewRoomObj('CLR', 'P1');
+      clearTestRoom.players.push({ id: 'b1', name: 'B1', isBot: true, hand: [{ uid: 'd1', id: 'detective' }], isMastermindSide: false });
+      clearTestRoom.players.push({ id: 'b2', name: 'B2', isBot: true, hand: [{ uid: 'c1', id: 'citizen' }], isMastermindSide: false });
+      clearTestRoom.players[0].hand = [{ uid: 'c0', id: 'citizen' }];
+      clearTestRoom.turnNumber = 4;
+      delete botMemories['b1'];
+      updateAllBotMemoriesFromEvent(clearTestRoom, { cardId: 'detective', actorId: 'b2', targetId: clearTestRoom.players[0].id, caughtMastermind: false });
+      const b1Act = decideBotMainAction(clearTestRoom.players[1], clearTestRoom);
+      const avoidedCleared = Boolean(b1Act && b1Act.targetId === 'b2');
 
+      add('6. AI連続進行＆容疑除外（再指名防止）', simOk && avoidedCleared, avoidedCleared ? '6ターン連続進行＋容疑が晴れた相手の再指名回避を確認' : '容疑除外ロジックに不備あり');
     function populateRulesCards() {
       $('rulesCardsGrid').innerHTML = Object.values(CARD_DEFS).map(def => `
         <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-night-950/80 border border-slate-700/70">
