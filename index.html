@@ -43,7 +43,7 @@
           }
         }
       }
-    }
+    };
   </script>
   <style>
     body {
@@ -58,12 +58,9 @@
     }
 
     .panel-glass {
-      background:
-        radial-gradient(circle at center, rgba(19, 38, 34, 0.84) 0%, rgba(8, 18, 16, 0.95) 100%);
-      border: 1px solid rgba(201, 158, 50, 0.30);
-      box-shadow:
-        0 12px 40px rgba(0, 0, 0, 0.68),
-        inset 0 1px 0 rgba(250, 227, 156, 0.14);
+      background: radial-gradient(circle at center, rgba(19, 38, 34, 0.86) 0%, rgba(8, 18, 16, 0.96) 100%);
+      border: 1px solid rgba(201, 158, 50, 0.32);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(250, 227, 156, 0.14);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -72,7 +69,6 @@
       text-shadow: 0 0 18px rgba(232, 196, 104, 0.55), 0 2px 4px rgba(0, 0, 0, 0.85);
     }
 
-    /* カード本体＆光沢アニメーション */
     .card-ui {
       position: relative;
       overflow: hidden;
@@ -87,21 +83,14 @@
       left: -120%;
       width: 65%;
       height: 300%;
-      background: linear-gradient(
-        115deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.04) 40%,
-        rgba(250, 227, 156, 0.22) 50%,
-        rgba(255, 255, 255, 0.04) 60%,
-        transparent 100%
-      );
+      background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.04) 40%, rgba(250,227,156,0.22) 50%, rgba(255,255,255,0.04) 60%, transparent 100%);
       transform: rotate(15deg);
       transition: left 0.55s ease;
       pointer-events: none;
     }
     .card-ui:hover:not(:disabled) {
       transform: translateY(-10px) scale(1.03);
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.72), 0 0 20px rgba(232, 196, 104, 0.32);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.72), 0 0 20px rgba(232,196,104,0.32);
       border-color: #fae39c;
       z-index: 10;
     }
@@ -114,7 +103,6 @@
       cursor: not-allowed;
     }
 
-    /* 画像カード（背景透過・ドロップシャドウ） */
     .card-img-mode {
       background: transparent !important;
       border-color: transparent !important;
@@ -127,10 +115,9 @@
     .card-selected {
       transform: translateY(-28px) scale(1.12) rotate(0deg) !important;
       z-index: 35 !important;
-      filter: drop-shadow(0 0 18px rgba(250, 227, 156, 0.8));
+      filter: drop-shadow(0 0 18px rgba(250, 227, 156, 0.85));
     }
 
-    /* カード裏面 */
     .card-back {
       background: radial-gradient(circle at center, #1b342e 0%, #091412 100%);
       border: 1px solid rgba(201, 158, 50, 0.55);
@@ -146,54 +133,35 @@
       align-items: center;
       justify-content: center;
       font-size: 9px;
-      color: rgba(232, 196, 104, 0.72);
+      color: rgba(232, 196, 104, 0.75);
     }
 
-    /* ターゲット発光ハイライト */
     @keyframes targetPulse {
-      0%, 100% {
-        box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.9), 0 0 24px rgba(225, 29, 72, 0.65);
-        border-color: #fb7185;
-      }
-      50% {
-        box-shadow: 0 0 0 4px rgba(250, 227, 156, 0.95), 0 0 36px rgba(232, 196, 104, 0.8);
-        border-color: #fae39c;
-      }
+      0%, 100% { box-shadow: 0 0 0 2px rgba(225,29,72,0.9), 0 0 24px rgba(225,29,72,0.65); border-color: #fb7185; }
+      50% { box-shadow: 0 0 0 4px rgba(250,227,156,0.95), 0 0 36px rgba(232,196,104,0.8); border-color: #fae39c; }
     }
-    .target-highlight {
-      animation: targetPulse 0.85s ease-in-out infinite;
-    }
+    .target-highlight { animation: targetPulse 0.85s ease-in-out infinite; }
 
-    /* ボット思考中パルス */
     @keyframes thinkingPulse {
       0%, 100% { opacity: 0.55; transform: scale(0.98); }
       50% { opacity: 1; transform: scale(1.03); }
     }
-    .thinking-badge {
-      animation: thinkingPulse 1.1s ease-in-out infinite;
-    }
+    .thinking-badge { animation: thinkingPulse 1.1s ease-in-out infinite; }
 
-    /* カットイン演出アニメーション */
     @keyframes cutinEnter {
       0% { opacity: 0; transform: scale(0.84) translateY(18px); }
-      12% { opacity: 1; transform: scale(1.03) translateY(0); }
-      88% { opacity: 1; transform: scale(1) translateY(0); }
+      14% { opacity: 1; transform: scale(1.03) translateY(0); }
+      86% { opacity: 1; transform: scale(1) translateY(0); }
       100% { opacity: 0; transform: scale(1.05) translateY(-8px); }
     }
-    .cutin-animate {
-      animation: cutinEnter var(--cutin-duration, 2.5s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .cutin-animate { animation: cutinEnter var(--cutin-duration, 2.5s) cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* クライマックスフラッシュ */
     @keyframes climaxFlash {
-      0%, 100% { box-shadow: 0 0 30px rgba(225, 29, 72, 0.7), inset 0 0 25px rgba(250, 227, 156, 0.25); }
-      50% { box-shadow: 0 0 65px rgba(250, 227, 156, 0.95), inset 0 0 45px rgba(225, 29, 72, 0.5); }
+      0%, 100% { box-shadow: 0 0 30px rgba(225,29,72,0.75), inset 0 0 25px rgba(250,227,156,0.25); }
+      50% { box-shadow: 0 0 70px rgba(250,227,156,0.95), inset 0 0 48px rgba(225,29,72,0.55); }
     }
-    .climax-glow {
-      animation: climaxFlash 0.65s ease-in-out infinite;
-    }
+    .climax-glow { animation: climaxFlash 0.6s ease-in-out infinite; }
 
-    /* 立体楕円テーブル */
     .table-stage {
       perspective: 1100px;
       position: relative;
@@ -218,15 +186,9 @@
       border-radius: 50%;
       transform: rotateX(46deg);
       transform-style: preserve-3d;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(28, 86, 68, 0.94) 0%, rgba(11, 42, 34, 0.97) 56%, rgba(4, 16, 13, 0.99) 100%);
-      border: 4px solid rgba(201, 158, 50, 0.60);
-      box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.88),
-        0 10px 0 #3f2f0d,
-        0 16px 26px rgba(0, 0, 0, 0.92),
-        inset 0 0 65px rgba(0, 0, 0, 0.80),
-        inset 0 0 0 3px rgba(250, 227, 156, 0.18);
+      background: radial-gradient(circle at 50% 42%, rgba(28,86,68,0.94) 0%, rgba(11,42,34,0.97) 56%, rgba(4,16,13,0.99) 100%);
+      border: 4px solid rgba(201, 158, 50, 0.62);
+      box-shadow: 0 28px 60px rgba(0,0,0,0.88), 0 10px 0 #3f2f0d, 0 16px 26px rgba(0,0,0,0.92), inset 0 0 65px rgba(0,0,0,0.8), inset 0 0 0 3px rgba(250,227,156,0.18);
       position: relative;
     }
     .table-ellipse::before {
@@ -254,10 +216,7 @@
       height: 114px;
     }
     @media (min-width: 640px) {
-      .discard-stack-zone {
-        width: 96px;
-        height: 132px;
-      }
+      .discard-stack-zone { width: 96px; height: 132px; }
     }
 
     .seat-node {
@@ -267,19 +226,19 @@
       transition: transform 0.25s ease;
     }
     .seat-badge {
-      background: linear-gradient(180deg, rgba(19, 38, 34, 0.95) 0%, rgba(6, 14, 12, 0.97) 100%);
-      border: 2px solid var(--player-color, rgba(148, 163, 184, 0.45));
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.70);
+      background: linear-gradient(180deg, rgba(19,38,34,0.95) 0%, rgba(6,14,12,0.97) 100%);
+      border: 2px solid var(--player-color, rgba(148,163,184,0.45));
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
     }
     .seat-active .seat-badge {
-      box-shadow: 0 0 0 2px var(--player-color, #fae39c), 0 0 26px var(--player-glow, rgba(232, 196, 104, 0.65));
+      box-shadow: 0 0 0 2px var(--player-color, #fae39c), 0 0 26px var(--player-glow, rgba(232,196,104,0.65));
     }
     .seat-fan {
       display: flex;
       align-items: center;
       justify-content: center;
       margin-top: 2px;
-      filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.75));
+      filter: drop-shadow(0 6px 6px rgba(0,0,0,0.75));
     }
     .seat-fan-card {
       width: 19px;
@@ -289,7 +248,6 @@
     }
     .seat-fan-card:first-child { margin-left: 0; }
 
-    /* 自分の手札ファン状レイアウト */
     .my-hand-fan {
       display: flex;
       justify-content: center;
@@ -299,10 +257,7 @@
       overflow-x: auto;
       overflow-y: visible;
     }
-    .my-hand-fan .card-ui {
-      margin-left: -12px;
-      transform-origin: bottom center;
-    }
+    .my-hand-fan .card-ui { margin-left: -12px; transform-origin: bottom center; }
     .my-hand-fan .card-ui:first-child { margin-left: 0; }
     @media (min-width: 640px) {
       .my-hand-fan .card-ui { margin-left: -8px; }
@@ -312,7 +267,6 @@
       z-index: 30;
     }
 
-    /* テーブル上 FX オーバーレイ */
     @keyframes fxDashFlow {
       from { stroke-dashoffset: 48; }
       to { stroke-dashoffset: 0; }
@@ -327,16 +281,12 @@
       85% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
       100% { opacity: 0; transform: translate(-50%, -50%) scale(0.92); }
     }
-    .fx-pop-badge {
-      animation: fxPopFade var(--fx-duration, 1.5s) ease-out forwards;
-    }
+    .fx-pop-badge { animation: fxPopFade var(--fx-duration, 1.5s) ease-out forwards; }
     @keyframes fxArrivalRing {
       0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.5); }
       100% { opacity: 0; transform: translate(-50%, -50%) scale(1.95); }
     }
-    .fx-arrival-ring {
-      animation: fxArrivalRing 0.75s ease-out forwards;
-    }
+    .fx-arrival-ring { animation: fxArrivalRing 0.75s ease-out forwards; }
 
     @keyframes tableShake {
       0%, 100% { transform: translate(0, 0); }
@@ -345,9 +295,7 @@
       55% { transform: translate(-2px, 1px); }
       75% { transform: translate(2px, -1px); }
     }
-    .shake-impact {
-      animation: tableShake 0.35s ease-out;
-    }
+    .shake-impact { animation: tableShake 0.35s ease-out; }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #081210; }
@@ -355,11 +303,11 @@
     ::-webkit-scrollbar-thumb:hover { background: #c99e32; }
   </style>
 
-  <!-- 最優先グローバルエラーハンドラ -->
+  <!-- 同期グローバルエラーハンドラ（起動・構文エラー捕捉） -->
   <script>
     window.__bootErrors = [];
     window.__showFatalBootError = function(title, detail) {
-      window.__bootErrors.push({ title, detail, time: new Date().toLocaleTimeString() });
+      window.__bootErrors.push({ title: title, detail: detail, time: new Date().toLocaleTimeString() });
       var spinner = document.getElementById('loadingSpinner');
       var msg = document.getElementById('loadingMessage');
       var box = document.getElementById('authErrorBox');
@@ -384,7 +332,6 @@
   <!-- トップヘッダー -->
   <header class="w-full sticky top-0 z-30 panel-glass border-t-0 border-x-0 px-3 sm:px-5 py-2.5">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <!-- ロゴ -->
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-crimson-700 via-night-800 to-night-950 border border-gold-400/60 flex items-center justify-center shadow-lg">
           <svg class="w-5 h-5 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -402,30 +349,25 @@
           <p class="text-[10px] text-slate-400 tracking-wide mt-0.5">正体隠匿・推理カードゲーム</p>
         </div>
       </div>
-  <!-- コントロール群 -->
+
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
         <div class="flex items-center bg-night-950/80 border border-gold-500/30 rounded-xl p-0.5 text-[10px] sm:text-xs font-bold" title="演出とボット思考の速度">
           <button data-speed="slow" class="speed-btn px-2 py-1 rounded-lg transition bg-gold-500 text-night-950">ゆっくり</button>
           <button data-speed="normal" class="speed-btn px-2 py-1 rounded-lg transition text-slate-400 hover:text-white">ふつう</button>
           <button data-speed="fast" class="speed-btn px-2 py-1 rounded-lg transition text-slate-400 hover:text-white">はやい</button>
         </div>
-
         <button id="togglePauseBtn" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 border border-amber-500/50 text-xs font-bold text-amber-300 transition flex items-center gap-1">
           <span id="pauseIcon">⏸</span><span id="pauseLabel" class="hidden sm:inline">一時停止</span>
         </button>
-
         <button id="openHistoryBtn" class="hidden px-2.5 py-1.5 rounded-xl bg-night-800 hover:bg-night-700 border border-slate-600/60 text-xs font-bold text-slate-200 transition flex items-center gap-1">
           <span>📜</span><span class="hidden sm:inline">履歴</span>
         </button>
-
         <button id="openDiagBtn" class="px-2.5 py-1.5 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition flex items-center gap-1">
           <span>🔧</span><span class="hidden sm:inline">診断</span>
         </button>
-
         <button id="openRulesBtn" class="px-2.5 py-1.5 rounded-xl bg-night-800 hover:bg-night-700 border border-slate-600/60 text-xs font-bold text-slate-200 transition flex items-center gap-1">
           <span>📖</span><span class="hidden sm:inline">ルール</span>
         </button>
-
         <button id="leaveRoomBtn" class="hidden px-3 py-1.5 rounded-xl bg-crimson-700/85 hover:bg-crimson-600 border border-crimson-400/50 text-xs font-bold text-white transition">
           退出
         </button>
@@ -436,7 +378,7 @@
   <!-- トースト通知 -->
   <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 items-center pointer-events-none w-[92%] max-w-md"></div>
 
-  <!-- カットイン演出オーバーレイ（公開カード＆クライマックス対応） -->
+  <!-- カットイン演出オーバーレイ -->
   <div id="cutinOverlay" class="hidden fixed inset-0 z-40 pointer-events-none flex items-center justify-center p-4">
     <div id="cutinBackdrop" class="absolute inset-0 bg-night-950/75 backdrop-blur-[3px]"></div>
     <div id="cutinCardBox" class="relative z-10 w-full max-w-md rounded-3xl p-5 sm:p-6 border-2 text-center shadow-2xl overflow-hidden">
@@ -445,11 +387,10 @@
       <div id="cutinFlowBar" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-3"></div>
       <div id="cutinArtRow" class="flex items-center justify-center gap-3 my-1.5">
         <div id="cutinArtWrap" class="w-32 h-44 sm:w-36 sm:h-52 rounded-2xl flex items-center justify-center"></div>
-        <!-- 密告者公開カード / 逮捕された黒幕カード用の追加スロット -->
         <div id="cutinExtraArtWrap" class="hidden flex-col items-center justify-center"></div>
       </div>
       <h2 id="cutinCardName" class="text-2xl sm:text-3xl font-black tracking-wider text-white mt-1.5"></h2>
-         <div id="cutinStatusPill" class="hidden mt-2 inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow-lg"></div>
+      <div id="cutinStatusPill" class="hidden mt-2 inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow-lg"></div>
       <div id="cutinBanner" class="mt-2.5 px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm font-bold tracking-wide text-slate-100"></div>
     </div>
   </div>
@@ -593,8 +534,6 @@
 
     <!-- 3. ゲームプレイ画面 -->
     <section id="gameView" class="hidden flex flex-col gap-3">
-
-      <!-- 上部：テーブルステータスバー -->
       <div class="panel-glass rounded-2xl px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 flex-wrap">
           <span class="px-2.5 py-1 rounded-lg bg-night-950 border border-gold-500/40 text-xs font-mono font-bold text-gold-300" id="gameRoomBadge">----</span>
@@ -606,11 +545,8 @@
         </div>
       </div>
 
-      <!-- 常設：直前の行動バナー -->
       <div id="lastActionBanner" class="panel-glass rounded-2xl px-3 sm:px-4 py-2 border border-gold-500/40 flex items-center gap-3 min-h-[48px]">
-        <div id="lastActionIcon" class="w-9 h-9 shrink-0 rounded-lg bg-night-950/90 border border-gold-500/30 p-1 flex items-center justify-center text-sm overflow-hidden">
-          🎬
-        </div>
+        <div id="lastActionIcon" class="w-9 h-9 shrink-0 rounded-lg bg-night-950/90 border border-gold-500/30 p-1 flex items-center justify-center text-sm overflow-hidden">🎬</div>
         <div class="min-w-0 flex-1">
           <div id="lastActionText" class="text-xs sm:text-sm font-bold text-gold-200 flex items-center gap-1.5 flex-wrap">
             【直前】ゲーム開始を待っています…
@@ -621,13 +557,9 @@
         </span>
       </div>
 
-      <!-- メイン：立体楕円テーブルステージ -->
       <div id="tableStage" class="panel-glass rounded-3xl p-2 sm:p-4 table-stage overflow-hidden">
-        <div class="table-ellipse-wrap">
-          <div class="table-ellipse"></div>
-        </div>
+        <div class="table-ellipse-wrap"><div class="table-ellipse"></div></div>
 
-        <!-- テーブル中央：捨て札山 -->
         <div class="table-center-hub" id="centerDiscardAnchor">
           <div id="centerDiscardStack" class="discard-stack-zone"></div>
           <span class="mt-2 px-2.5 py-0.5 rounded-full bg-night-950/90 border border-gold-500/40 text-[10px] font-bold text-gold-300">
@@ -635,17 +567,13 @@
           </span>
         </div>
 
-        <!-- 周囲の他プレイヤー席 -->
         <div id="playersBoard" class="absolute inset-0 pointer-events-none"></div>
 
-        <!-- テーブル上エフェクト専用オーバーレイ -->
         <div id="fxOverlay" class="absolute inset-0 pointer-events-none z-30 overflow-hidden">
           <svg id="fxSvgLayer" class="w-full h-full"></svg>
           <div id="fxHtmlLayer" class="absolute inset-0"></div>
         </div>
 
-
-        <!-- テーブル下部：自分の手札エリア -->
         <div id="mySeatAnchor" class="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 w-[98%] max-w-4xl z-20 flex flex-col items-center">
           <div id="mySeatHeaderPill" class="flex flex-wrap items-center justify-center gap-2 mb-0.5 px-3 py-1 rounded-full bg-night-950/90 border-2 border-gold-500/50 shadow-lg">
             <span id="myColorDot" class="w-2.5 h-2.5 rounded-full shrink-0 bg-amber-400"></span>
@@ -654,19 +582,14 @@
             <span id="handInstruction" class="text-[11px] sm:text-xs text-slate-200 font-semibold"></span>
           </div>
 
-          <!-- 選択中カードガイドバー -->
           <div id="selectedCardBar" class="hidden w-full max-w-xl mb-1 px-3 py-2 rounded-2xl bg-night-950/95 border border-gold-400/70 shadow-2xl flex items-center justify-between gap-2.5">
             <div class="min-w-0 flex-1 text-left">
               <p id="selectedCardTitle" class="text-xs sm:text-sm font-black text-gold-300 truncate"></p>
               <p id="selectedCardDesc" class="text-[10px] sm:text-xs text-slate-300 line-clamp-2"></p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button id="cancelSelectCardBtn" class="px-2.5 py-2 rounded-xl bg-night-800 hover:bg-night-700 border border-slate-600 text-[11px] font-bold text-slate-300 transition">
-                解除
-              </button>
-              <button id="confirmPlayCardBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-300 hover:brightness-110 text-night-950 font-black text-xs shadow-lg transition active:scale-95">
-                このカードを出す
-              </button>
+              <button id="cancelSelectCardBtn" class="px-2.5 py-2 rounded-xl bg-night-800 hover:bg-night-700 border border-slate-600 text-[11px] font-bold text-slate-300 transition">解除</button>
+              <button id="confirmPlayCardBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-300 hover:brightness-110 text-night-950 font-black text-xs shadow-lg transition active:scale-95">このカードを出す</button>
             </div>
           </div>
 
@@ -674,7 +597,6 @@
         </div>
       </div>
 
-      <!-- 下部サブパネル：捜査ログ ＆ 捨て札履歴 -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <div class="lg:col-span-2 panel-glass rounded-2xl p-3 sm:p-4 flex flex-col">
           <div class="flex items-center justify-between mb-2">
@@ -696,47 +618,34 @@
           <div id="discardList" class="h-28 sm:h-36 overflow-y-auto flex flex-wrap gap-1.5 content-start pr-1"></div>
         </div>
       </div>
-
     </section>
 
   </main>
 
-  <!-- 汎用アクションモーダル（対象選択 / 裏向きカード選択 / 手札選択 / 秘密確認） -->
+  <!-- 汎用アクションモーダル -->
   <div id="actionModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="panel-glass rounded-3xl w-full max-w-md p-6 border border-gold-400/50 relative">
       <h3 id="actionModalTitle" class="text-lg font-black text-gold-300 mb-2"></h3>
       <p id="actionModalDesc" class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed"></p>
       <div id="actionModalBody" class="space-y-2.5 max-h-[58vh] overflow-y-auto pr-1"></div>
       <div class="flex justify-end gap-2 mt-5 pt-3 border-t border-slate-700/80">
-        <button id="actionModalCancelBtn" class="hidden px-4 py-2 rounded-xl bg-night-800 hover:bg-night-700 border border-slate-600 text-sm font-semibold text-slate-300 transition">
-          キャンセル
-        </button>
-        <button id="actionModalCloseBtn" class="hidden px-5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-night-950 text-sm font-black transition">
-          閉じる
-        </button>
+        <button id="actionModalCancelBtn" class="hidden px-4 py-2 rounded-xl bg-night-800 hover:bg-night-700 border border-slate-600 text-sm font-semibold text-slate-300 transition">キャンセル</button>
+        <button id="actionModalCloseBtn" class="hidden px-5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-night-950 text-sm font-black transition">閉じる</button>
       </div>
     </div>
+  </div>
+
   <!-- ゲーム終了・勝敗結果モーダル（陣営別・勝敗明確化） -->
   <div id="resultModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="panel-glass rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-7 border border-gold-400/60 text-center">
       <p class="text-xs font-serif font-bold tracking-[0.28em] text-crimson-400 mb-2">CASE CLOSED</p>
-
-      <!-- 個人勝敗バナー -->
       <div id="resultPersonalBanner" class="mb-3 py-2.5 px-4 rounded-2xl border-2 font-black text-lg sm:text-xl tracking-wider shadow-lg"></div>
-
       <h2 id="resultTitle" class="text-xl sm:text-2xl font-black text-gold-300 gold-glow-text mb-2"></h2>
       <p id="resultReason" class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-5"></p>
-
-      <!-- 2陣営セパレート表示 -->
       <div id="resultFactionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left mb-6"></div>
-
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <button id="rematchBtn" class="hidden px-6 py-3 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-300 hover:brightness-110 text-night-950 font-black transition active:scale-95">
-          もう一度遊ぶ（リマッチ）
-        </button>
-        <button id="backToLobbyBtn" class="hidden px-6 py-3 rounded-2xl bg-night-800 hover:bg-night-700 border border-slate-500 text-white font-bold transition active:scale-95">
-          ロビーに戻る
-        </button>
+        <button id="rematchBtn" class="hidden px-6 py-3 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-300 hover:brightness-110 text-night-950 font-black transition active:scale-95">もう一度遊ぶ（リマッチ）</button>
+        <button id="backToLobbyBtn" class="hidden px-6 py-3 rounded-2xl bg-night-800 hover:bg-night-700 border border-slate-500 text-white font-bold transition active:scale-95">ロビーに戻る</button>
       </div>
       <p id="resultWaitHostText" class="hidden text-xs text-slate-400 mt-3">ホストの操作を待っています...</p>
     </div>
@@ -746,15 +655,13 @@
   <div id="rulesModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="panel-glass rounded-3xl w-full max-w-2xl max-h-[86vh] flex flex-col border border-gold-400/40 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-700/80 flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-black text-gold-300">『夜の黒幕』ルール ＆ 全12種カード一覧</h3>
+        <h3 class="text-base sm:text-lg font-black text-gold-300">『夜の黒幕 v1.08』ルール ＆ 全12種カード一覧</h3>
         <button id="closeRulesBtn" class="w-8 h-8 rounded-full bg-night-800 hover:bg-night-700 text-slate-300 font-bold transition">✕</button>
       </div>
       <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-200 leading-relaxed">
         <div>
           <h4 class="font-bold text-gold-300 mb-1.5">■ デッキ構成（固定4枚 ＋ ランダム選出）</h4>
-          <p class="text-slate-300">
-            総枚数は<strong>「プレイ人数 × 4枚」</strong>。固定4枚（予告状・黒幕・捜査官・鉄壁の証拠 各1枚）に加え、監視員を含む残りプールからランダム選出されます。
-          </p>
+          <p class="text-slate-300">総枚数は<strong>「プレイ人数 × 4枚」</strong>。固定4枚（予告状・黒幕・捜査官・鉄壁の証拠 各1枚）に加え、監視員を含む残りプールからランダム選出されます。</p>
         </div>
         <div>
           <h4 class="font-bold text-gold-300 mb-1.5">■ 勝敗条件</h4>
@@ -801,258 +708,163 @@
     </div>
   </div>
 
-  <!-- メインスクリプト -->
+  <!-- メインスクリプト（厳密11セクション構成・重複宣言ゼロ） -->
   <script type="module">
     // =========================================================
-    // 3. ガチ推理AIエンジン（バイアス解消・イベント記憶・容疑除外）
+    // 1. カード定義（全12種＋裏面）・画像マッピング・8色パレット
     // =========================================================
-    const botMemories = {};
+    const CARD_IMAGE_PATHS = {
+      yokokujo:   ['images/yokokujo.png'],
+      mastermind: ['images/kuromaku.png'],
+      detective:  ['images/sousakan.png'],
+      alibi:      ['images/teppeki.png'],
+      witness:    ['images/kanshiin.png', 'images/kanshiiin.png'],
+      accomplice: ['images/kyouhansha.png'],
+      hound:      ['images/mittei.png'],
+      informant:  ['images/mikkokusha.png', 'images/missokusha.png'],
+      trade:      ['images/yamitorihiki.png'],
+      rumor:      ['images/uwasabanashi.png'],
+      meeting:    ['images/kaigi.png'],
+      citizen:    ['images/shimin.png']
+    };
+    const CARD_BACK_IMAGE = 'images/back.png';
 
-    function createBotMemory(botId, players) {
-      const others = players.filter(p => p.id !== botId);
-      const initProb = others.length > 0 ? 1 / others.length : 0;
-      const suspicion = {};
-      players.forEach(p => { suspicion[p.id] = p.id === botId ? 0 : initProb; });
-      return {
-        botId,
-        suspicion,
-        clearedPlayers: {},   // 捜査官ハズレ等で「現時点で黒幕でない」とみなされたID
-        knownAlibi: {},       // 監視員・密告者で鉄壁の証拠を確認したID
-        knownMastermindId: null
-      };
+    const PLAYER_COLORS = [
+      { hex: '#f59e0b', text: '#fde68a', glow: 'rgba(245, 158, 11, 0.55)', bg: 'rgba(245, 158, 11, 0.16)' },
+      { hex: '#06b6d4', text: '#a5f3fc', glow: 'rgba(6, 182, 212, 0.55)',  bg: 'rgba(6, 182, 212, 0.16)' },
+      { hex: '#f43f5e', text: '#fecdd3', glow: 'rgba(244, 63, 94, 0.55)',  bg: 'rgba(244, 63, 94, 0.16)' },
+      { hex: '#10b981', text: '#a7f3d0', glow: 'rgba(16, 185, 129, 0.55)', bg: 'rgba(16, 185, 129, 0.16)' },
+      { hex: '#a855f7', text: '#e9d5ff', glow: 'rgba(168, 85, 247, 0.55)', bg: 'rgba(168, 85, 247, 0.16)' },
+      { hex: '#38bdf8', text: '#bae6fd', glow: 'rgba(56, 189, 248, 0.55)', bg: 'rgba(56, 189, 248, 0.16)' },
+      { hex: '#f97316', text: '#fed7aa', glow: 'rgba(249, 115, 22, 0.55)', bg: 'rgba(249, 115, 22, 0.16)' },
+      { hex: '#84cc16', text: '#d9f99d', glow: 'rgba(132, 204, 22, 0.55)', bg: 'rgba(132, 204, 22, 0.16)' }
+    ];
+
+    function getPlayerColorByIndex(idx) {
+      return PLAYER_COLORS[Math.abs(idx) % PLAYER_COLORS.length];
     }
 
-    function getBotMemory(botId, players) {
-      if (!botMemories[botId]) botMemories[botId] = createBotMemory(botId, players);
-      return botMemories[botId];
+    function getPlayerColor(room, playerId) {
+      if (!room || !Array.isArray(room.players)) return PLAYER_COLORS[0];
+      const idx = room.players.findIndex(p => p.id === playerId);
+      return getPlayerColorByIndex(idx >= 0 ? idx : 0);
     }
 
-    // 公開イベントから全ボットの記憶を更新（チートなし・公開情報のみ）
-    function updateAllBotMemoriesFromEvent(room, ev) {
-      if (!room || !Array.isArray(room.players) || !ev) return;
-      const bots = room.players.filter(p => p.isBot);
-      const activeIds = room.players.filter(p => p.hand.length > 0).map(p => p.id);
+    function renderPlayerPillHtml(room, playerId, name, size = 'sm') {
+      const col = getPlayerColor(room, playerId);
+      const pad = size === 'lg' ? 'px-2.5 py-1 text-xs sm:text-sm' : 'px-2 py-0.5 text-[11px] sm:text-xs';
+      const dot = size === 'lg' ? 'w-2.5 h-2.5' : 'w-2 h-2';
+      return `<span class="inline-flex items-center gap-1.5 rounded-full font-black border ${pad}" style="background:${col.bg}; border-color:${col.hex}; color:${col.text};"><span class="rounded-full shrink-0 ${dot}" style="background:${col.hex}; box-shadow:0 0 6px ${col.hex};"></span><span>${name}</span></span>`;
+    }
 
-      bots.forEach(bot => {
-        const mem = getBotMemory(bot.id, room.players);
+    function escapeRegExp(s) {
+      return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
 
-        if (ev.cardId === 'detective' && ev.targetId && !ev.caughtMastermind) {
-          // 捜査官ハズレ：状況が変わるまで再指名を避ける
-          mem.clearedPlayers[ev.targetId] = true;
-          mem.suspicion[ev.targetId] = Math.min(0.05, (mem.suspicion[ev.targetId] || 0.2) * 0.08);
-          if (mem.knownMastermindId === ev.targetId) {
-            mem.knownAlibi[ev.targetId] = true;
-          }
-        } else if (ev.cardId === 'trade' && ev.actorId && ev.targetId) {
-          // 闇取引：2人の手札が変わったのでクリア解除＆疑惑をブレンド
-          delete mem.clearedPlayers[ev.actorId];
-          delete mem.clearedPlayers[ev.targetId];
-          delete mem.knownAlibi[ev.actorId];
-          delete mem.knownAlibi[ev.targetId];
-          if (mem.knownMastermindId === ev.actorId || mem.knownMastermindId === ev.targetId) {
-            mem.knownMastermindId = null;
-          }
-          const avg = ((mem.suspicion[ev.actorId] || 0.25) + (mem.suspicion[ev.targetId] || 0.25)) / 2;
-          if (ev.actorId !== bot.id) mem.suspicion[ev.actorId] = Math.max(0.22, avg);
-          if (ev.targetId !== bot.id) mem.suspicion[ev.targetId] = Math.max(0.22, avg);
-        } else if (ev.cardId === 'rumor' || ev.cardId === 'meeting') {
-          // 噂話・捜査会議：全参加者の手札が動いたのでクリア全リセット＆疑惑を平準化
-          const participants = ev.participants || activeIds;
-          participants.forEach(pid => {
-            delete mem.clearedPlayers[pid];
-            delete mem.knownAlibi[pid];
-            if (pid !== bot.id) {
-              mem.suspicion[pid] = ((mem.suspicion[pid] || 0.25) * 0.35) + (0.25 * 0.65);
-            }
-          });
-          mem.knownMastermindId = null;
-        } else if (ev.cardId === 'informant' && ev.targetId && ev.exposedCardId) {
-          // 密告者の全員公開
-          if (ev.exposedCardId === 'mastermind') {
-            mem.knownMastermindId = ev.targetId;
-            delete mem.clearedPlayers[ev.targetId];
-            room.players.forEach(p => {
-              mem.suspicion[p.id] = (p.id === ev.targetId) ? 1.0 : 0.02;
-            });
-          } else if (ev.exposedCardId === 'alibi') {
-            mem.knownAlibi[ev.targetId] = true;
-            mem.suspicion[ev.targetId] = Math.min(0.85, (mem.suspicion[ev.targetId] || 0.25) + 0.12);
-          } else {
-            const targetPlayer = room.players.find(p => p.id === ev.targetId);
-            if (targetPlayer && targetPlayer.hand.length === 1) {
-              // 残り1枚が非黒幕と確定した
-              mem.clearedPlayers[ev.targetId] = true;
-              mem.suspicion[ev.targetId] = 0.01;
-            }
-          }
-        } else if (ev.cardId === 'accomplice' && ev.actorId) {
-          // 共犯者を出したプレイヤーは黒幕陣営だが、必ずしも黒幕本人ではない
-          if (ev.actorId !== bot.id) {
-            mem.suspicion[ev.actorId] = Math.max(0.15, (mem.suspicion[ev.actorId] || 0.25) * 0.85);
-          }
-        }
+    function renderColoredLogText(room, logEntry) {
+      let text = String(logEntry?.text || '');
+      if (!room || !Array.isArray(room.players)) return text;
+      const sorted = [...room.players].sort((a, b) => (b.name?.length || 0) - (a.name?.length || 0));
+      sorted.forEach(p => {
+        if (!p.name) return;
+        const col = getPlayerColor(room, p.id);
+        const re = new RegExp(escapeRegExp(p.name), 'g');
+        text = text.replace(re, `<strong style="color:${col.text};">${p.name}</strong>`);
       });
+      return text;
     }
 
-   // 監視員（本人のみ）のプライベート記憶更新（他ボットには漏らさない）
-    function updateBotPrivateWitnessMemory(room, actorId, targetPlayer) {
-      if (!room || !targetPlayer) return;
-      const actor = room.players.find(p => p.id === actorId);
-      if (!actor || !actor.isBot) return;
-      const mem = getBotMemory(actorId, room.players);
-      const hasMastermind = targetPlayer.hand.some(c => c.id === 'mastermind');
-      const hasAlibi = targetPlayer.hand.some(c => c.id === 'alibi');
+    const imageStats = { pngLoaded: new Set(), svgFallback: new Set() };
 
-      if (hasMastermind) {
-        mem.knownMastermindId = targetPlayer.id;
-        delete mem.clearedPlayers[targetPlayer.id];
-        mem.suspicion[targetPlayer.id] = 1.0;
-        if (hasAlibi) mem.knownAlibi[targetPlayer.id] = true;
-        else delete mem.knownAlibi[targetPlayer.id];
-      } else {
-        mem.clearedPlayers[targetPlayer.id] = true;
-        mem.suspicion[targetPlayer.id] = 0.02;
-        if (mem.knownMastermindId === targetPlayer.id) mem.knownMastermindId = null;
+    window.__onCardImgLoad = function(imgEl) {
+      const cid = imgEl.dataset.cardId || '';
+      if (cid) {
+        imageStats.pngLoaded.add(cid);
+        imageStats.svgFallback.delete(cid);
       }
-    }
-
-    // 同点・僅差の候補からランダムに1人選ぶ（配列インデックス0＝人間へのバイアス完全排除）
-    function pickFairTarget(candidates, scoreFn, pickHighest = true, epsilon = 0.06) {
-      if (!candidates || candidates.length === 0) return null;
-      const shuffled = shuffleArray(candidates);
-      const scored = shuffled.map(p => ({ p, s: scoreFn(p) }));
-      scored.sort((a, b) => pickHighest ? (b.s - a.s) : (a.s - b.s));
-      const topScore = scored[0].s;
-      const topGroup = scored.filter(x => Math.abs(x.s - topScore) <= epsilon);
-      return topGroup[Math.floor(Math.random() * topGroup.length)].p;
-    }
-
-    // ボットが闇取引や捜査会議で手放すカードを戦略的に選ぶ
-    function botPickCardToGive(botPlayer, excludeIndex = -1) {
-      const candidates = botPlayer.hand
-        .map((c, idx) => ({ card: c, idx }))
-        .filter(x => x.idx !== excludeIndex);
-      if (candidates.length === 0) return null;
-
-      const hasAlibi = candidates.some(x => x.card.id === 'alibi');
-      let best = candidates[0];
-      let bestScore = -999;
-
-      for (const item of shuffleArray(candidates)) {
-        let s = 10 + Math.random() * 5;
-        const cid = item.card.id;
-        if (cid === 'mastermind') {
-          s = hasAlibi ? -30 : 85;
-        } else if (cid === 'citizen') s = 70;
-        else if (cid === 'rumor' || cid === 'meeting') s = 45;
-        else if (cid === 'alibi') s = -20;
-        else if (cid === 'detective' || cid === 'hound') s = 5;
-        if (s > bestScore) { bestScore = s; best = item; }
+      const wrap = imgEl.parentElement;
+      if (wrap) {
+        wrap.classList.add('card-img-mode');
+        const fb = wrap.querySelector('.card-fallback-layer');
+        if (fb) fb.classList.add('hidden');
       }
-      return best.card;
+    };
+
+    window.__onCardImgError = function(imgEl) {
+      const alt = imgEl.dataset.altSrc;
+      if (alt) {
+        imgEl.dataset.altSrc = '';
+        imgEl.src = alt;
+        return;
+      }
+      const cid = imgEl.dataset.cardId || '';
+      if (cid && !imageStats.pngLoaded.has(cid)) {
+        imageStats.svgFallback.add(cid);
+      }
+      imgEl.classList.add('hidden');
+      const wrap = imgEl.parentElement;
+      if (wrap) {
+        wrap.classList.remove('card-img-mode');
+        const fb = wrap.querySelector('.card-fallback-layer');
+        if (fb) fb.classList.remove('hidden');
+      }
+    };
+
+    window.__onBackImgError = function(imgEl) {
+      imgEl.classList.add('hidden');
+      if (imgEl.parentElement) imgEl.parentElement.classList.add('card-back-fallback');
+    };
+
+    const CARD_SVGS = {
+      yokokujo:   `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="8" y="16" width="48" height="34" rx="4" fill="#3b0764" stroke="#e8c468" stroke-width="2.5"/><path d="M8 18l24 18 24-18" fill="#581c87" stroke="#fae39c" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="34" r="7" fill="#be123c" stroke="#fae39c" stroke-width="2"/><path d="M29 34h6M32 31v6" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      witness:    `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M8 32c6-12 15-18 24-18s18 6 24 18c-6 12-15 18-24 18S14 44 8 32z" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/><circle cx="32" cy="32" r="9" fill="#f59e0b"/><circle cx="32" cy="32" r="4" fill="#0f172a"/><circle cx="35" cy="29" r="2" fill="#fff"/></svg>`,
+      mastermind: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M10 38h44M18 38l3-22h22l3 22" fill="#18181b" stroke="#fb7185" stroke-width="2.5" stroke-linejoin="round"/><rect x="19" y="30" width="26" height="5" fill="#e11d48"/><circle cx="25" cy="48" r="2.8" fill="#fb7185"/><circle cx="39" cy="48" r="2.8" fill="#fb7185"/><path d="M22 55c4 3 16 3 20 0" stroke="#fda4af" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      detective:  `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="27" cy="27" r="15" fill="#0c4a6e" stroke="#38bdf8" stroke-width="3"/><line x1="38" y1="38" x2="54" y2="54" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round"/><polygon points="27,17 29.8,23 36.5,23.8 31.5,28.2 32.8,34.8 27,31.5 21.2,34.8 22.5,28.2 17.5,23.8 24.2,23" fill="#fae39c"/></svg>`,
+      alibi:      `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M32 8l20 8v15c0 13-8.5 22-20 26-11.5-4-20-13-20-26V16l20-8z" fill="#422006" stroke="#fbbf24" stroke-width="2.8"/><path d="M22 32l7 7 13-14" fill="none" stroke="#fde68a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      accomplice: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M14 22c0-6 8-10 18-10s18 4 18 10v14c0 11-8 18-18 18s-18-7-18-18V22z" fill="#3b0764" stroke="#f43f5e" stroke-width="2.5"/><path d="M21 29l7 3-7 3zM43 29l-7 3 7 3z" fill="#fda4af"/><path d="M23 44c5-3 13-3 18 0" stroke="#f43f5e" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+      trade:      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="10" y="14" width="22" height="30" rx="4" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/><rect x="32" y="20" width="22" height="30" rx="4" fill="#022c22" stroke="#6ee7b7" stroke-width="2.5"/><path d="M16 52h20m0 0l-5-5m5 5l-5 5M48 12H28m0 0l5-5m-5 5l5 5" stroke="#fae39c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      rumor:      `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M10 18a8 8 0 0 1 8-8h28a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H26l-10 9v-9h-2a4 4 0 0 1-4-4V18z" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/><circle cx="24" cy="27" r="3" fill="#a7f3d0"/><circle cx="32" cy="27" r="3" fill="#a7f3d0"/><circle cx="40" cy="27" r="3" fill="#a7f3d0"/></svg>`,
+      meeting:    `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="18" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="18 8"/><polygon points="50,24 56,34 44,34" fill="#5eead4"/><polygon points="14,40 8,30 20,30" fill="#5eead4"/><circle cx="32" cy="32" r="6" fill="#0f766e" stroke="#99f6e4" stroke-width="2"/></svg>`,
+      informant:  `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="10" y="24" width="20" height="12" rx="4" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5"/><rect x="34" y="24" width="20" height="12" rx="4" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5"/><line x1="30" y1="29" x2="34" y2="29" stroke="#60a5fa" stroke-width="2.5"/><path d="M18 46c6 4 22 4 28 0" stroke="#93c5fd" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+      hound:      `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M16 26l16-14 16 14v8c0 12-7 19-16 22-9-3-16-10-16-22v-8z" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="25" cy="31" r="2.8" fill="#fae39c"/><circle cx="39" cy="31" r="2.8" fill="#fae39c"/><path d="M24 42h16" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      citizen:    `<svg viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="23" r="10" fill="#334155" stroke="#94a3b8" stroke-width="2.5"/><path d="M14 52c2-11 10-16 18-16s16 5 18 16" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/></svg>`
+    };
+
+    const CARD_DEFS = {
+      yokokujo:   { id: 'yokokujo',   name: '予告状',     badge: '開始',     actionLabel: '📩 予告状',     color: 'border-purple-400 text-purple-200',  bgAccent: 'from-purple-950/95 to-night-950',  cutinTheme: 'border-purple-400 bg-gradient-to-b from-purple-950 to-night-950',  desc: '1ターン目に持つ人が必ず出してゲームを開始する。' },
+      mastermind: { id: 'mastermind', name: '黒幕',       badge: '勝利条件', actionLabel: '🎩 黒幕宣言',   color: 'border-crimson-500 text-crimson-300', bgAccent: 'from-crimson-950/95 to-night-950', cutinTheme: 'border-crimson-500 bg-gradient-to-b from-crimson-950 to-night-950', desc: '最後の手札1枚のときだけ出せる。出し切れば黒幕陣営の勝利！' },
+      accomplice: { id: 'accomplice', name: '共犯者',     badge: '特殊勝利', actionLabel: '👥 黒幕に加担', color: 'border-rose-500 text-rose-300',      bgAccent: 'from-rose-950/90 to-night-950',    cutinTheme: 'border-rose-500 bg-gradient-to-b from-rose-950 to-night-950',      desc: '場に出すと黒幕陣営になる。黒幕が勝利した時、一緒に勝利！' },
+      detective:  { id: 'detective',  name: '捜査官',     badge: '捜査',     actionLabel: '🔎 指名捜査',   color: 'border-sky-400 text-sky-300',        bgAccent: 'from-sky-950/90 to-night-950',     cutinTheme: 'border-sky-400 bg-gradient-to-b from-sky-950 to-night-950',        desc: '1人を指名。相手が「黒幕」を持ち「鉄壁の証拠」が無ければ即勝利！' },
+      hound:      { id: 'hound',      name: '密偵',       badge: '追撃',     actionLabel: '🕵️ 追撃',       color: 'border-blue-400 text-blue-300',      bgAccent: 'from-blue-950/90 to-night-950',    cutinTheme: 'border-blue-400 bg-gradient-to-b from-blue-950 to-night-950',      desc: '1人の裏向き手札から1枚選ぶ。黒幕なら鉄壁の証拠を貫通して即勝利！' },
+      informant:  { id: 'informant',  name: '密告者',     badge: '暴露',     actionLabel: '📢 暴露',       color: 'border-indigo-400 text-indigo-300',  bgAccent: 'from-indigo-950/90 to-night-950',  cutinTheme: 'border-indigo-400 bg-gradient-to-b from-indigo-950 to-night-950',  desc: '1人の裏向き手札から1枚選び、全員に公開（暴露）する！' },
+      witness:    { id: 'witness',    name: '監視員',     badge: '監視',     actionLabel: '👁️ 覗き見',     color: 'border-amber-400 text-amber-300',    bgAccent: 'from-amber-950/90 to-night-950',   cutinTheme: 'border-amber-400 bg-gradient-to-b from-amber-950 to-night-950',    desc: '誰か1人を指名し、その手札をすべて自分だけ確認する。' },
+      alibi:      { id: 'alibi',      name: '鉄壁の証拠', badge: '防衛',     actionLabel: '🛡️ 鉄壁の証拠', color: 'border-yellow-400 text-yellow-300',  bgAccent: 'from-yellow-950/90 to-night-950',  cutinTheme: 'border-yellow-400 bg-gradient-to-b from-yellow-950 to-night-950',  desc: '手札にある間、「捜査官」に指名されても「黒幕ではない」と答えられる。' },
+      trade:      { id: 'trade',      name: '闇取引',     badge: '取引',     actionLabel: '⇄ カード交換', color: 'border-emerald-400 text-emerald-300',bgAccent: 'from-emerald-950/90 to-night-950', cutinTheme: 'border-emerald-400 bg-gradient-to-b from-emerald-950 to-night-950',desc: '1人を指名し、お互いに選んだ手札1枚を裏向きで交換する。' },
+      rumor:      { id: 'rumor',      name: '噂話',       badge: '移動',     actionLabel: '💬 左隣へ回す', color: 'border-emerald-500 text-emerald-300',bgAccent: 'from-emerald-950/90 to-night-950', cutinTheme: 'border-emerald-500 bg-gradient-to-b from-emerald-950 to-night-950',desc: '手札がある全員が、ランダムな1枚を左隣のプレイヤーへ同時に渡す。' },
+      meeting:    { id: 'meeting',    name: '捜査会議',   badge: '会議',     actionLabel: '📋 捜査会議',   color: 'border-teal-400 text-teal-300',      bgAccent: 'from-teal-950/90 to-night-950',    cutinTheme: 'border-teal-400 bg-gradient-to-b from-teal-950 to-night-950',      desc: '手札がある全員が1枚選んで出し、混ぜて1枚ずつ引き直す。' },
+      citizen:    { id: 'citizen',    name: '一般市民',   badge: '市民',     actionLabel: '市民',         color: 'border-slate-500 text-slate-300',    bgAccent: 'from-slate-800/90 to-night-950',   cutinTheme: 'border-slate-500 bg-gradient-to-b from-slate-800 to-night-950',    desc: '何の能力も持たない。身を潜めて様子を伺う。' }
+    };
+
+    function renderCardImageOrSvg(cardId, fallbackHtml, imgClass = 'w-full h-full object-contain rounded-xl') {
+      const paths = CARD_IMAGE_PATHS[cardId] || [];
+      const primary = paths[0] || '';
+      const alt = paths[1] || '';
+      if (!primary) return fallbackHtml;
+      return `<img src="${primary}" data-card-id="${cardId}" ${alt ? `data-alt-src="${alt}"` : ''} alt="${CARD_DEFS[cardId]?.name || cardId}" class="${imgClass}" onload="window.__onCardImgLoad(this)" onerror="window.__onCardImgError(this)" /><div class="card-fallback-layer hidden w-full h-full flex flex-col items-center justify-between p-2">${fallbackHtml}</div>`;
     }
 
-    function decideBotMainAction(botPlayer, roomState) {
-      const hand = botPlayer.hand || [];
-      const turn = roomState.turnNumber || 1;
-      const playable = hand.map((c, idx) => ({ card: c, idx })).filter(item => isCardPlayable(item.card, hand, turn));
-      if (playable.length === 0) return null;
-
-      const mem = getBotMemory(botPlayer.id, roomState.players);
-      const allTargets = shuffleArray(roomState.players.filter(p => p.id !== botPlayer.id && p.hand.length > 0));
-      const nonClearedTargets = allTargets.filter(p => !mem.clearedPlayers[p.id]);
-      const detectivePool = nonClearedTargets.length > 0 ? nonClearedTargets : allTargets;
-
-      const suspScore = (p) => (mem.suspicion[p.id] ?? 0.25);
-      const mostSuspDetective = pickFairTarget(detectivePool, suspScore, true);
-      const mostSuspGeneral = pickFairTarget(allTargets, suspScore, true);
-      const randomBluffTarget = (() => {
-        const safe = allTargets.filter(p => p.id !== mem.knownMastermindId);
-        const pool = safe.length > 0 ? safe : allTargets;
-        return pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : null;
-      })();
-
-      const chooseTargetForCard = (cid, isEvilSide) => {
-        if (!['witness', 'detective', 'hound', 'informant', 'trade'].includes(cid)) return null;
-        if (allTargets.length === 0) return null;
-        if (isEvilSide) {
-          if (cid === 'detective' || cid === 'hound') return randomBluffTarget;
-          return allTargets[Math.floor(Math.random() * allTargets.length)];
-        }
-        if (cid === 'detective') {
-          // 鉄壁の証拠持ちと分かっている相手は捜査官で避ける
-          const noAlibiPool = detectivePool.filter(p => !mem.knownAlibi[p.id]);
-          return pickFairTarget(noAlibiPool.length > 0 ? noAlibiPool : detectivePool, suspScore, true);
-        }
-        if (cid === 'hound') {
-          // 密偵は鉄壁の証拠を貫通するので黒幕確定相手を最優先
-          return mostSuspGeneral;
-        }
-        if (cid === 'witness' || cid === 'informant') {
-          return pickFairTarget(nonClearedTargets.length > 0 ? nonClearedTargets : allTargets, suspScore, true);
-        }
-        return allTargets[Math.floor(Math.random() * allTargets.length)];
-      };
-
-      const hasMastermind = hand.some(c => c.id === 'mastermind');
-      const hasAlibi = hand.some(c => c.id === 'alibi');
-      const isEvilSide = Boolean(botPlayer.isMastermindSide || hasMastermind);
-
-      if (playable.length === 1) {
-        const cid = playable[0].card.id;
-        const giveCard = cid === 'trade' ? botPickCardToGive(botPlayer, playable[0].idx) : null;
-        return {
-          cardIndex: playable[0].idx,
-          targetId: chooseTargetForCard(cid, isEvilSide)?.id || null,
-          actorGiveCardUid: giveCard ? giveCard.uid : null
-        };
-      }
-
-      let best = null;
-      let bestScore = -999;
-
-      for (const item of shuffleArray(playable)) {
-        const cid = item.card.id;
-        let score = 20 + Math.random() * 6;
-
-        if (botPlayer.isMastermindSide) {
-          if (cid === 'detective' || cid === 'hound') score = 58;
-          else if (cid === 'witness') score = 68;
-          else if (cid === 'rumor' || cid === 'meeting') score = 55;
-          else if (cid === 'citizen') score = 48;
-        } else if (hasMastermind) {
-          if (cid === 'alibi') score = -40;
-          else if (!hasAlibi && (cid === 'trade' || cid === 'rumor' || cid === 'meeting')) score = 80;
-          else if (cid === 'witness') score = 70;
-          else if (cid === 'citizen') score = 72;
-          else if (cid === 'detective' || cid === 'hound') score = 50;
-        } else {
-          const topSusp = mostSuspGeneral ? suspScore(mostSuspGeneral) : 0.25;
-          const knowsMastermindWithAlibi = mem.knownMastermindId && mem.knownAlibi[mem.knownMastermindId];
-          if (cid === 'hound') {
-            score = (knowsMastermindWithAlibi || topSusp >= 0.85) ? 98 : ((turn >= 4 || allTargets.some(t => t.hand.length <= 2)) ? 82 : 25);
-          } else if (cid === 'detective') {
-            score = (mem.knownMastermindId && !mem.knownAlibi[mem.knownMastermindId]) ? 96 : ((turn >= 4 || allTargets.some(t => t.hand.length <= 2) || topSusp > 0.7) ? 84 : 25);
-          } else if (cid === 'witness') score = 86;
-          else if (cid === 'informant') score = 80;
-          else if (cid === 'citizen') score = 60;
-          else if (cid === 'accomplice') score = turn >= 5 ? 76 : 10;
-          else if (cid === 'trade' || cid === 'rumor' || cid === 'meeting') score = 45;
-        }
-
-        if (score > bestScore) {
-          bestScore = score;
-          const giveCard = cid === 'trade' ? botPickCardToGive(botPlayer, item.idx) : null;
-          best = {
-            cardIndex: item.idx,
-            targetId: chooseTargetForCard(cid, isEvilSide)?.id || null,
-            actorGiveCardUid: giveCard ? giveCard.uid : null
-          };
-        }
-      }
-      return best;
+    function renderCardBackHtml(extraClass = '') {
+      return `<span class="card-back inline-block ${extraClass}"><img src="${CARD_BACK_IMAGE}" alt="card back" class="w-full h-full object-cover rounded-[inherit]" onerror="window.__onBackImgError(this)" /></span>`;
     }
 
+    // =========================================================
+    // 2. 純粋デッキ生成・ルール判定ロジック
+    // =========================================================
+    const FIXED_BASE_CARDS = ['yokokujo', 'mastermind', 'detective', 'alibi'];
+    const RANDOM_POOL_COUNTS = {
+      detective: 3, alibi: 4, accomplice: 2, hound: 1,
+      trade: 5, rumor: 4, informant: 2, meeting: 3, citizen: 4, witness: 2
+    };
 
     function shuffleArray(arr) {
       const a = [...arr];
@@ -1102,11 +914,234 @@
       return hasMastermind && !hasAlibi;
     }
 
+    // =========================================================
+    // 3. ガチ推理AIエンジン（バイアス完全排除・シロ記憶・戦略選択）
+    // =========================================================
+    const botMemories = {};
+
+    function createBotMemory(botId, players) {
+      const others = players.filter(p => p.id !== botId);
+      const initProb = others.length > 0 ? 1 / others.length : 0;
+      const suspicion = {};
+      players.forEach(p => { suspicion[p.id] = p.id === botId ? 0 : initProb; });
+      return {
+        botId,
+        suspicion,
+        clearedPlayers: {},
+        knownAlibi: {},
+        knownMastermindId: null
+      };
+    }
+
+    function getBotMemory(botId, players) {
+      if (!botMemories[botId]) botMemories[botId] = createBotMemory(botId, players);
+      return botMemories[botId];
+    }
+
+    function updateAllBotMemoriesFromEvent(room, ev) {
+      if (!room || !Array.isArray(room.players) || !ev) return;
+      const bots = room.players.filter(p => p.isBot);
+      const activeIds = room.players.filter(p => p.hand && p.hand.length > 0).map(p => p.id);
+
+      bots.forEach(bot => {
+        const mem = getBotMemory(bot.id, room.players);
+        if (ev.cardId === 'detective' && ev.targetId && !ev.caughtMastermind) {
+          mem.clearedPlayers[ev.targetId] = true;
+          mem.suspicion[ev.targetId] = 0.03;
+          if (mem.knownMastermindId === ev.targetId) {
+            mem.knownAlibi[ev.targetId] = true;
+          }
+        } else if (ev.cardId === 'informant' && ev.targetId && ev.revealedCardId) {
+          if (ev.revealedCardId === 'mastermind') {
+            mem.knownMastermindId = ev.targetId;
+            delete mem.clearedPlayers[ev.targetId];
+            room.players.forEach(p => { mem.suspicion[p.id] = p.id === ev.targetId ? 1.0 : 0.02; });
+          } else if (ev.revealedCardId === 'alibi') {
+            mem.knownAlibi[ev.targetId] = true;
+          } else {
+            const targetPlayer = room.players.find(p => p.id === ev.targetId);
+            if (targetPlayer && targetPlayer.hand.length === 1) {
+              mem.clearedPlayers[ev.targetId] = true;
+              mem.suspicion[ev.targetId] = 0.02;
+            }
+          }
+        } else if (ev.cardId === 'trade' && ev.actorId && ev.targetId) {
+          delete mem.clearedPlayers[ev.actorId];
+          delete mem.clearedPlayers[ev.targetId];
+          delete mem.knownAlibi[ev.actorId];
+          delete mem.knownAlibi[ev.targetId];
+          if (mem.knownMastermindId === ev.actorId || mem.knownMastermindId === ev.targetId) {
+            mem.knownMastermindId = null;
+          }
+        } else if (ev.cardId === 'rumor' || ev.cardId === 'meeting') {
+          const participants = ev.participants || activeIds;
+          const base = participants.length > 0 ? 1 / participants.length : 0.25;
+          participants.forEach(pid => {
+            delete mem.clearedPlayers[pid];
+            delete mem.knownAlibi[pid];
+            if (pid !== bot.id) {
+              mem.suspicion[pid] = ((mem.suspicion[pid] || base) * 0.35) + (base * 0.65);
+            }
+          });
+          mem.knownMastermindId = null;
+        } else if (ev.cardId === 'accomplice' && ev.actorId && ev.actorId !== bot.id) {
+          mem.suspicion[ev.actorId] = Math.max(0.15, (mem.suspicion[ev.actorId] || 0.25) * 0.85);
+        }
+      });
+    }
+
+    function updateBotPrivateWitnessMemory(actorId, targetPlayer, room) {
+      if (!room || !targetPlayer) return;
+      const actor = room.players.find(p => p.id === actorId);
+      if (!actor || !actor.isBot) return;
+      const mem = getBotMemory(actorId, room.players);
+      const hasMastermind = targetPlayer.hand.some(c => c.id === 'mastermind');
+      const hasAlibi = targetPlayer.hand.some(c => c.id === 'alibi');
+      if (hasMastermind) {
+        mem.knownMastermindId = targetPlayer.id;
+        delete mem.clearedPlayers[targetPlayer.id];
+        mem.suspicion[targetPlayer.id] = 1.0;
+        if (hasAlibi) mem.knownAlibi[targetPlayer.id] = true;
+        else delete mem.knownAlibi[targetPlayer.id];
+      } else {
+        mem.clearedPlayers[targetPlayer.id] = true;
+        mem.suspicion[targetPlayer.id] = 0.02;
+        if (mem.knownMastermindId === targetPlayer.id) mem.knownMastermindId = null;
+      }
+    }
+
+    function pickFairTarget(candidates, scoreFn, pickHighest = true) {
+      if (!candidates || candidates.length === 0) return null;
+      const shuffled = shuffleArray(candidates);
+      const scored = shuffled.map(p => ({ p, s: scoreFn(p) }));
+      scored.sort((a, b) => pickHighest ? (b.s - a.s) : (a.s - b.s));
+      const topScore = scored[0].s;
+      const topGroup = scored.filter(x => Math.abs(x.s - topScore) <= 0.05);
+      return topGroup[Math.floor(Math.random() * topGroup.length)].p;
+    }
+
+    function chooseBotGiveCard(botPlayer, excludeUid = null) {
+      const candidates = (botPlayer.hand || []).filter(c => c.uid !== excludeUid);
+      if (candidates.length === 0) return null;
+      const hasAlibi = candidates.some(c => c.id === 'alibi');
+      let best = candidates[0];
+      let bestScore = -999;
+      for (const c of shuffleArray(candidates)) {
+        let s = 10 + Math.random() * 6;
+        if (c.id === 'mastermind') s = hasAlibi ? -35 : 85;
+        else if (c.id === 'citizen') s = 72;
+        else if (c.id === 'rumor' || c.id === 'meeting') s = 48;
+        else if (c.id === 'alibi') s = -20;
+        else if (c.id === 'detective' || c.id === 'hound') s = 6;
+        if (s > bestScore) { bestScore = s; best = c; }
+      }
+      return best;
+    }
+
+    function decideBotMainAction(botPlayer, roomState) {
+      const hand = botPlayer.hand || [];
+      const turn = roomState.turnNumber || 1;
+      const playable = hand.map((c, idx) => ({ card: c, idx })).filter(item => isCardPlayable(item.card, hand, turn));
+      if (playable.length === 0) return null;
+
+      const mem = getBotMemory(botPlayer.id, roomState.players);
+      const allTargets = shuffleArray(roomState.players.filter(p => p.id !== botPlayer.id && p.hand.length > 0));
+      const nonClearedTargets = allTargets.filter(p => !mem.clearedPlayers[p.id]);
+      const suspScore = (p) => (mem.suspicion[p.id] ?? 0.25);
+
+      const hasMastermind = hand.some(c => c.id === 'mastermind');
+      const hasAlibi = hand.some(c => c.id === 'alibi');
+      const isEvilSide = Boolean(botPlayer.isMastermindSide || hasMastermind);
+
+      const chooseTarget = (cid) => {
+        if (!['witness', 'detective', 'hound', 'informant', 'trade'].includes(cid)) return null;
+        if (allTargets.length === 0) return null;
+        if (isEvilSide) {
+          if (cid === 'detective' || cid === 'hound') {
+            const safe = allTargets.filter(p => p.id !== mem.knownMastermindId);
+            const pool = safe.length > 0 ? safe : allTargets;
+            return pool[Math.floor(Math.random() * pool.length)];
+          }
+          return allTargets[Math.floor(Math.random() * allTargets.length)];
+        }
+        const preferred = nonClearedTargets.length > 0 ? nonClearedTargets : allTargets;
+        if (cid === 'detective') {
+          const noAlibi = preferred.filter(p => !mem.knownAlibi[p.id]);
+          return pickFairTarget(noAlibi.length > 0 ? noAlibi : preferred, suspScore, true);
+        }
+        if (cid === 'hound') {
+          return pickFairTarget(allTargets, suspScore, true);
+        }
+        if (cid === 'witness' || cid === 'informant') {
+          return pickFairTarget(preferred, suspScore, true);
+        }
+        return allTargets[Math.floor(Math.random() * allTargets.length)];
+      };
+
+      const buildDecision = (item) => {
+        const cid = item.card.id;
+        const target = chooseTarget(cid);
+        const targetCardIndex = (target && (cid === 'informant' || cid === 'hound') && target.hand.length > 0)
+          ? Math.floor(Math.random() * target.hand.length)
+          : null;
+        const giveCard = cid === 'trade' ? chooseBotGiveCard(botPlayer, item.card.uid) : null;
+        return {
+          cardIndex: item.idx,
+          targetId: target ? target.id : null,
+          targetCardIndex,
+          actorGiveCardUid: giveCard ? giveCard.uid : null
+        };
+      };
+
+      if (playable.length === 1) return buildDecision(playable[0]);
+
+      let bestItem = playable[0];
+      let bestScore = -999;
+
+      for (const item of shuffleArray(playable)) {
+        const cid = item.card.id;
+        let score = 20 + Math.random() * 6;
+        if (botPlayer.isMastermindSide) {
+          if (cid === 'detective' || cid === 'hound') score = 58;
+          else if (cid === 'witness') score = 68;
+          else if (cid === 'rumor' || cid === 'meeting') score = 55;
+          else if (cid === 'citizen') score = 48;
+        } else if (hasMastermind) {
+          if (cid === 'alibi') score = -40;
+          else if (!hasAlibi && (cid === 'trade' || cid === 'rumor' || cid === 'meeting')) score = 80;
+          else if (cid === 'citizen') score = 72;
+          else if (cid === 'witness') score = 68;
+          else if (cid === 'detective' || cid === 'hound') score = 48;
+        } else {
+          const knowsMastermindWithAlibi = mem.knownMastermindId && mem.knownAlibi[mem.knownMastermindId];
+          if (cid === 'hound') score = knowsMastermindWithAlibi ? 98 : ((turn >= 4 || allTargets.some(t => t.hand.length <= 2)) ? 82 : 25);
+          else if (cid === 'detective') score = (mem.knownMastermindId && !mem.knownAlibi[mem.knownMastermindId]) ? 96 : ((turn >= 4 || allTargets.some(t => t.hand.length <= 2)) ? 84 : 25);
+          else if (cid === 'witness') score = 86;
+          else if (cid === 'informant') score = 80;
+          else if (cid === 'citizen') score = 60;
+          else if (cid === 'accomplice') score = turn >= 5 ? 76 : 10;
+          else if (cid === 'trade' || cid === 'rumor' || cid === 'meeting') score = 45;
+        }
+        if (score > bestScore) { bestScore = score; bestItem = item; }
+      }
+      return buildDecision(bestItem);
+    }
 
     // =========================================================
-    // 4. 状態管理 ＆ Firebase / ローカル両対応エンジン
+    // 4. 状態管理 ＆ Firebase / ローカル両対応設定
     // =========================================================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'yoru-no-kuromaku-v17';
+    const _fbProj = 'kurobaku-334';
+    const GITHUB_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCVjUZZ238Kr_VQOUDe2-WQ8xrQQ0JZoHI",
+      authDomain: _fbProj + ".firebaseapp" + ".com",
+      projectId: _fbProj,
+      storageBucket: _fbProj + ".firebasestorage" + ".app",
+      messagingSenderId: "5211762091",
+      appId: "1:5211762091:web:6a832479def8e832cdb6ee",
+      measurementId: "G-ZS76GNPZC7"
+    };
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'yoru-no-kuromaku-v108';
     let appMode = 'connecting';
     let firebaseStatus = '未接続';
     let firebaseErrorMsg = '';
@@ -1199,12 +1234,10 @@
         await Promise.race([
           (async () => {
             let firebaseConfig = null;
-            if (GITHUB_FIREBASE_CONFIG && GITHUB_FIREBASE_CONFIG.apiKey && GITHUB_FIREBASE_CONFIG.projectId) {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+              firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+            } else if (GITHUB_FIREBASE_CONFIG && GITHUB_FIREBASE_CONFIG.apiKey && GITHUB_FIREBASE_CONFIG.projectId) {
               firebaseConfig = GITHUB_FIREBASE_CONFIG;
-            } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-              firebaseConfig = typeof __firebase_config === 'string'
-                ? JSON.parse(__firebase_config)
-                : __firebase_config;
             } else {
               throw new Error('Firebase設定が見つかりません（ローカルモード待機）');
             }
@@ -1233,7 +1266,6 @@
           })(),
           timeoutPromise
         ]);
-
         updateModeUI();
         switchView('home');
       } catch (err) {
@@ -1258,7 +1290,7 @@
     }
 
     // =========================================================
-    // 5. ルーム読み書き抽象化
+    // 5. ルーム読み書き抽象化（Online Firestore / Local Memory）
     // =========================================================
     function getRoomRef(code) {
       return fbModules.doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
@@ -1312,7 +1344,7 @@
     }
 
     // =========================================================
-    // 6. 部屋作成・ボット追加・ゲーム開始
+    // 6. 部屋作成・ボット追加・ゲーム開始（予告状スタート）
     // =========================================================
     const BOT_NAMES = ['霧島(AI)', '黒崎(AI)', '冴木(AI)', '玲奈(AI)', '九条(AI)', '神谷(AI)', '蓮見(AI)'];
 
@@ -1336,13 +1368,13 @@
         lastEvent: null,
         pendingInterrupt: null,
         winnerSide: null,
-        winReason: ''
+        winReason: '',
+        mastermindPlayerId: null
       };
     }
 
     function dealGameIntoRoom(room) {
-      const count = room.players.length;
-      const deck = generateDeckForPlayers(count);
+      const deck = generateDeckForPlayers(room.players.length);
       room.players.forEach((p, idx) => {
         p.hand = deck.slice(idx * 4, (idx + 1) * 4);
         p.isMastermindSide = false;
@@ -1379,7 +1411,9 @@
 
     async function startQuickLocalGame() {
       appMode = 'local';
-      if (!currentUser) currentUser = { uid: 'local_player_' + Math.random().toString(36).slice(2, 8) };
+      if (!currentUser) {
+        currentUser = { uid: 'local_player_' + Math.random().toString(36).slice(2, 8) };
+      }
       updateModeUI();
       const nick = ($('nicknameInput').value || '').trim() || 'あなた';
       const room = makeNewRoomObj('LOCL', nick);
@@ -1400,9 +1434,16 @@
       currentRoomCode = 'LOCL';
       await writeRoomState('LOCL', room);
     }
-  // =========================================================
-    // 7. カード実行トランザクション（全12種＋割り込み解決）
+
     // =========================================================
+    // 7. カード実行トランザクション（全12種＋割り込み処理）
+    // =========================================================
+    function recordMastermindIfFinished(room) {
+      if (room.status !== 'finished' || room.mastermindPlayerId) return;
+      const holder = room.players.find(p => p.hand && p.hand.some(c => c.id === 'mastermind'));
+      if (holder) room.mastermindPlayerId = holder.id;
+    }
+
     function advanceTurnAndFinalize(room, actorIdx, eventPayload, logText) {
       if (room.status === 'playing') {
         const nextIdx = getNextActivePlayerIndex(room.players, actorIdx);
@@ -1410,17 +1451,36 @@
           room.status = 'finished';
           room.winnerSide = 'mastermind';
           room.winReason = '全員の手札が尽き、黒幕が最後まで逃げ切った！';
+          recordMastermindIfFinished(room);
           eventPayload.isGameEnd = true;
           eventPayload.winnerSide = 'mastermind';
         } else {
           room.currentTurnIndex = nextIdx;
           room.turnNumber += 1;
         }
+      } else {
+        recordMastermindIfFinished(room);
       }
       room.eventSeq = (room.eventSeq || 0) + 1;
       room.logs.unshift({ seq: room.eventSeq, turn: room.turnNumber, cardId: eventPayload.cardId, text: logText });
       if (room.logs.length > 40) room.logs = room.logs.slice(0, 40);
       room.lastEvent = { seq: room.eventSeq, ...eventPayload, summary: logText };
+    }
+
+    function executeMeetingShuffle(room, participants, submissions) {
+      const pool = [];
+      participants.forEach(pid => {
+        const p = room.players.find(pl => pl.id === pid);
+        if (!p || p.hand.length === 0) return;
+        let idx = p.hand.findIndex(c => c.uid === submissions[pid]);
+        if (idx < 0) idx = 0;
+        pool.push(p.hand.splice(idx, 1)[0]);
+      });
+      const mixed = shuffleArray(pool);
+      participants.forEach((pid, i) => {
+        const p = room.players.find(pl => pl.id === pid);
+        if (p && mixed[i]) p.hand.push(mixed[i]);
+      });
     }
 
     async function playCardTransaction(actorId, cardIndex, targetId = null, targetCardIndex = null, actorGiveCardUid = null) {
@@ -1465,7 +1525,7 @@
         } else if (card.id === 'witness') {
           if (target) {
             summary = `${actor.name} が「監視員」を発動！${target.name} の手札をすべて確認した。`;
-            updateBotPrivateWitnessMemory(room, actor.id, target);
+            updateBotPrivateWitnessMemory(actor.id, target, room);
             if (actor.id === currentUser.uid) {
               privateReveal = {
                 title: `👁️ 監視員：${target.name} の手札`,
@@ -1475,15 +1535,14 @@
             }
           }
         } else if (card.id === 'informant') {
-          // 密告者：選んだ1枚を全員に公開（暴露）！
           if (target && target.hand.length > 0) {
             const pickIdx = (targetCardIndex != null && target.hand[targetCardIndex])
               ? targetCardIndex
               : Math.floor(Math.random() * target.hand.length);
-            const exposedCard = target.hand[pickIdx];
-            const exposedDef = CARD_DEFS[exposedCard.id];
-            evPayload.exposedCardId = exposedCard.id;
-            summary = `📢 ${actor.name} が ${target.name} の手札から「${exposedDef.name}」を全員に暴露した！`;
+            const revealedCard = target.hand[pickIdx];
+            const revealedDef = CARD_DEFS[revealedCard.id];
+            evPayload.revealedCardId = revealedCard.id;
+            summary = `📢 ${actor.name} が ${target.name} の手札から「${revealedDef.name}」を全員に暴露した！`;
           } else {
             summary = `📢 ${actor.name} が「密告者」を出したが、対象の手札がなかった。`;
           }
@@ -1520,16 +1579,14 @@
               evPayload.isGameEnd = true;
               evPayload.winnerSide = 'citizen';
             } else {
-              summary = `🎯 ${actor.name} の「密偵」が ${target.name} を探ったが、黒幕ではなかった。`;
+              summary = `🕵️ ${actor.name} の「密偵」が ${target.name} を探ったが、黒幕ではなかった。`;
             }
           }
         } else if (card.id === 'trade') {
           if (target && actor.hand.length > 0 && target.hand.length > 0) {
             let aIdx = actorGiveCardUid ? actor.hand.findIndex(c => c.uid === actorGiveCardUid) : -1;
             if (aIdx < 0) aIdx = Math.floor(Math.random() * actor.hand.length);
-
             if (!target.isBot) {
-              // オンラインで人間相手の場合：相手の選択待ち割り込み
               room.pendingInterrupt = {
                 id: `trade_${Date.now()}`,
                 type: 'trade',
@@ -1538,53 +1595,45 @@
                 actorIdx,
                 targetId: target.id,
                 targetName: target.name,
-                actorCardUid: actor.hand[aIdx].uid
+                actorGiveCardUid: actor.hand[aIdx].uid
               };
               return room;
-            } else {
-              // ボット相手：ボットが戦略的に1枚選んで即交換
-              const botCard = botPickCardToGive(target);
-              const tIdx = botCard ? target.hand.findIndex(c => c.uid === botCard.uid) : 0;
-              const aCard = actor.hand.splice(aIdx, 1)[0];
-              const tCard = target.hand.splice(tIdx, 1)[0];
-              actor.hand.push(tCard);
-              target.hand.push(aCard);
-              summary = `🤝 ${actor.name} と ${target.name} が「闇取引」で手札を1枚交換した。`;
             }
+            const botCard = chooseBotGiveCard(target);
+            const tIdx = botCard ? target.hand.findIndex(c => c.uid === botCard.uid) : 0;
+            const aCard = actor.hand.splice(aIdx, 1)[0];
+            const tCard = target.hand.splice(tIdx, 1)[0];
+            actor.hand.push(tCard);
+            target.hand.push(aCard);
+            summary = `🤝 ${actor.name} と ${target.name} が「闇取引」で手札を1枚交換した。`;
           } else {
             summary = `🤝 ${actor.name} が「闇取引」を出したが、交換できる手札がなかった。`;
           }
         } else if (card.id === 'rumor') {
-          // 噂話：全員ランダムに1枚を左隣へ
           const active = room.players.filter(p => p.hand.length > 0);
           if (active.length >= 2) {
-            const passed = active.map(p => {
-              const rIdx = Math.floor(Math.random() * p.hand.length);
-              return p.hand.splice(rIdx, 1)[0];
-            });
-            active.forEach((p, i) => {
-              const nextP = active[(i + 1) % active.length];
-              nextP.hand.push(passed[i]);
-            });
+            const passed = active.map(p => p.hand.splice(Math.floor(Math.random() * p.hand.length), 1)[0]);
+            active.forEach((p, i) => active[(i + 1) % active.length].hand.push(passed[i]));
             evPayload.participants = active.map(p => p.id);
-            summary = `🔄 ${actor.name} が「噂話」を発動！全員がランダムに1枚を左隣へ渡した。`;
+            summary = `💬 ${actor.name} が「噂話」を発動！全員がランダムに1枚を左隣へ渡した。`;
           } else {
-            summary = `🔄 ${actor.name} が「噂話」を出したが、手札があるプレイヤーが足りなかった。`;
+            summary = `💬 ${actor.name} が「噂話」を出したが、手札があるプレイヤーが足りなかった。`;
           }
         } else if (card.id === 'meeting') {
-          // 捜査会議：手札がある全員が1枚選んで出し、混ぜて引き直す
           const active = room.players.filter(p => p.hand.length > 0);
           if (active.length >= 2) {
             const submissions = {};
+            const neededIds = [];
             const participants = active.map(p => p.id);
             active.forEach(p => {
               if (p.isBot) {
-                const picked = botPickCardToGive(p);
+                const picked = chooseBotGiveCard(p);
                 if (picked) submissions[p.id] = picked.uid;
+              } else {
+                neededIds.push(p.id);
               }
             });
-            const needsHuman = participants.some(pid => !submissions[pid]);
-            if (needsHuman) {
+            if (neededIds.length > 0) {
               room.pendingInterrupt = {
                 id: `meeting_${Date.now()}`,
                 type: 'meeting',
@@ -1592,19 +1641,19 @@
                 actorName: actor.name,
                 actorIdx,
                 participants,
+                neededIds,
                 submissions
               };
               return room;
-            } else {
-              // 全員ボットなら即時解決
-              executeMeetingShuffle(room, participants, submissions);
-              evPayload.participants = participants;
-              summary = `📋 ${actor.name} が「捜査会議」を発動！全員が1枚選んで混ぜ、引き直した。`;
             }
+            executeMeetingShuffle(room, participants, submissions);
+            evPayload.participants = participants;
+            summary = `📋 ${actor.name} が「捜査会議」を発動！全員が1枚選んで混ぜ、引き直した。`;
           } else {
             summary = `📋 ${actor.name} が「捜査会議」を出したが、参加人数が足りなかった。`;
           }
         }
+
         updateAllBotMemoriesFromEvent(room, evPayload);
         advanceTurnAndFinalize(room, actorIdx, evPayload, summary);
         return room;
@@ -1616,23 +1665,6 @@
       }
     }
 
-    function executeMeetingShuffle(room, participants, submissions) {
-      const pool = [];
-      participants.forEach(pid => {
-        const p = room.players.find(pl => pl.id === pid);
-        if (!p || p.hand.length === 0) return;
-        let idx = p.hand.findIndex(c => c.uid === submissions[pid]);
-        if (idx < 0) idx = 0;
-        pool.push(p.hand.splice(idx, 1)[0]);
-      });
-      const mixed = shuffleArray(pool);
-      participants.forEach((pid, i) => {
-        const p = room.players.find(pl => pl.id === pid);
-        if (p && mixed[i]) p.hand.push(mixed[i]);
-      });
-    }
-
-    // 闇取引（オンライン人間相手）の割り込み解決
     async function submitTradeInterruptCard(targetCardUid) {
       if (!currentRoomCode) return;
       await mutateRoomState(currentRoomCode, (room) => {
@@ -1641,73 +1673,45 @@
         const actor = room.players.find(p => p.id === intr.actorId);
         const target = room.players.find(p => p.id === intr.targetId);
         if (!actor || !target) return null;
-
-        let aIdx = actor.hand.findIndex(c => c.uid === intr.actorCardUid);
+        let aIdx = actor.hand.findIndex(c => c.uid === intr.actorGiveCardUid);
         if (aIdx < 0) aIdx = 0;
         let tIdx = target.hand.findIndex(c => c.uid === targetCardUid);
         if (tIdx < 0) tIdx = 0;
-
         const aCard = actor.hand.splice(aIdx, 1)[0];
         const tCard = target.hand.splice(tIdx, 1)[0];
         if (tCard) actor.hand.push(tCard);
         if (aCard) target.hand.push(aCard);
-
-        const summary = `🤝 ${actor.name} と ${target.name} が「闇取引」で手札を1枚交換した。`;
         room.pendingInterrupt = null;
-        const evPayload = {
-          cardId: 'trade',
-          actorId: actor.id,
-          actorName: actor.name,
-          targetId: target.id,
-          targetName: target.name
-        };
+        const evPayload = { cardId: 'trade', actorId: actor.id, actorName: actor.name, targetId: target.id, targetName: target.name };
         updateAllBotMemoriesFromEvent(room, evPayload);
-        advanceTurnAndFinalize(room, intr.actorIdx, evPayload, summary);
+        advanceTurnAndFinalize(room, intr.actorIdx, evPayload, `🤝 ${actor.name} と ${target.name} が「闇取引」で手札を1枚交換した。`);
         return room;
       });
     }
 
-    // 捜査会議の割り込みカード提出
     async function submitMeetingInterruptCard(cardUid) {
       if (!currentRoomCode) return;
       await mutateRoomState(currentRoomCode, (room) => {
         const intr = room.pendingInterrupt;
-        if (!intr || intr.type !== 'meeting') return null;
-        if (!intr.participants.includes(currentUser.uid)) return null;
-
+        if (!intr || intr.type !== 'meeting' || !intr.participants.includes(currentUser.uid)) return null;
         intr.submissions[currentUser.uid] = cardUid;
-        const allDone = intr.participants.every(pid => Boolean(intr.submissions[pid]));
-        if (allDone) {
+        if (intr.participants.every(pid => Boolean(intr.submissions[pid]))) {
           executeMeetingShuffle(room, intr.participants, intr.submissions);
-          const summary = `📋 ${intr.actorName} が「捜査会議」を発動！全員が1枚選んで混ぜ、引き直した。`;
-          const participants = [...intr.participants];
-          const actorId = intr.actorId;
-          const actorName = intr.actorName;
+          const evPayload = { cardId: 'meeting', actorId: intr.actorId, actorName: intr.actorName, targetId: null, targetName: null, participants: [...intr.participants] };
           const actorIdx = intr.actorIdx;
           room.pendingInterrupt = null;
-          const evPayload = {
-            cardId: 'meeting',
-            actorId,
-            actorName,
-            targetId: null,
-            targetName: null,
-            participants
-          };
           updateAllBotMemoriesFromEvent(room, evPayload);
-          advanceTurnAndFinalize(room, actorIdx, evPayload, summary);
+          advanceTurnAndFinalize(room, actorIdx, evPayload, `📋 ${evPayload.actorName} が「捜査会議」を発動！全員が1枚選んで混ぜ、引き直した。`);
         }
         return room;
       });
     }
 
     // =========================================================
-    // 8. テーブルFX ＆ カットイン・クライマックス演出
+    // 8. テーブルFX・カットイン・クライマックス演出・ボット進行管理
     // =========================================================
     function clearTableFx() {
-      if (activeFxRafId) {
-        cancelAnimationFrame(activeFxRafId);
-        activeFxRafId = null;
-      }
+      if (activeFxRafId) { cancelAnimationFrame(activeFxRafId); activeFxRafId = null; }
       const svg = $('fxSvgLayer');
       const html = $('fxHtmlLayer');
       if (svg) svg.innerHTML = '';
@@ -1717,17 +1721,12 @@
     function getSeatCenterInStage(playerId) {
       const stage = $('tableStage');
       if (!stage) return null;
-      const stageRect = stage.getBoundingClientRect();
-      let el = stage.querySelector(`[data-seat-player-id="${playerId}"]`);
-      if (!el && playerId === currentUser?.uid) {
-        el = $('mySeatHeaderPill') || $('mySeatAnchor');
-      }
+      const sr = stage.getBoundingClientRect();
+      let el = stage.querySelector(`[data-seat-id="${playerId}"]`);
+      if (!el && playerId === currentUser?.uid) el = $('mySeatHeaderPill') || $('mySeatAnchor');
       if (!el) return null;
       const r = el.getBoundingClientRect();
-      return {
-        x: (r.left + r.width / 2) - stageRect.left,
-        y: (r.top + r.height / 2) - stageRect.top
-      };
+      return { x: (r.left + r.width / 2) - sr.left, y: (r.top + r.height / 2) - sr.top };
     }
 
     function getTableCenterInStage() {
@@ -1736,149 +1735,103 @@
       if (!stage || !hub) return { x: 200, y: 200 };
       const sr = stage.getBoundingClientRect();
       const hr = hub.getBoundingClientRect();
-      return {
-        x: (hr.left + hr.width / 2) - sr.left,
-        y: (hr.top + hr.height / 2) - sr.top
-      };
+      return { x: (hr.left + hr.width / 2) - sr.left, y: (hr.top + hr.height / 2) - sr.top };
     }
 
     function quadBezier(a, c, b, t) {
       const inv = 1 - t;
-      return {
-        x: inv * inv * a.x + 2 * inv * t * c.x + t * t * b.x,
-        y: inv * inv * a.y + 2 * inv * t * c.y + t * t * b.y
-      };
+      return { x: inv * inv * a.x + 2 * inv * t * c.x + t * t * b.x, y: inv * inv * a.y + 2 * inv * t * c.y + t * t * b.y };
     }
 
-    // 監視員・密告者（覗き見 / 暴露）ビーム演出
     function playPeekOrExposeTableEffect(room, ev, durationMs, onDone) {
       clearTableFx();
       const from = getSeatCenterInStage(ev.actorId);
       const to = getSeatCenterInStage(ev.targetId);
       if (!from || !to) { onDone(); return; }
-
-      const actorColor = getPlayerColor(room, ev.actorId);
-      const svg = $('fxSvgLayer');
+      const col = getPlayerColor(room, ev.actorId);
+      const isExpose = ev.cardId === 'informant' && ev.revealedCardId;
+      const exposedName = isExpose ? (CARD_DEFS[ev.revealedCardId]?.name || '') : '';
+      $('fxSvgLayer').innerHTML = `<line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="${col.hex}" stroke-width="5" stroke-opacity="0.35" stroke-linecap="round"/><line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="${col.hex}" stroke-width="2.5" stroke-linecap="round" class="fx-sight-beam"/>`;
       const html = $('fxHtmlLayer');
-      const isExpose = ev.cardId === 'informant' && ev.exposedCardId;
-      const exposedName = isExpose ? (CARD_DEFS[ev.exposedCardId]?.name || '') : '';
-
-      svg.innerHTML = `
-        <line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}"
-              stroke="${actorColor.hex}" stroke-width="5" stroke-opacity="0.35" stroke-linecap="round" />
-        <line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}"
-              stroke="${actorColor.hex}" stroke-width="2.5" stroke-linecap="round" class="fx-sight-beam" />
-      `;
-
       const iconEl = document.createElement('div');
-      iconEl.className = 'absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl shadow-2xl border-2';
-      iconEl.style.cssText = `left:${from.x}px; top:${from.y}px; background:#081210; border-color:${actorColor.hex}; box-shadow:0 0 20px ${actorColor.glow};`;
+      iconEl.className = 'absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl shadow-2xl border-2 bg-night-950';
+      iconEl.style.cssText = `left:${from.x}px; top:${from.y}px; border-color:${col.hex}; box-shadow:0 0 20px ${col.glow};`;
       iconEl.textContent = isExpose ? '📢' : '👁️';
       html.appendChild(iconEl);
-
-      const targetBadge = document.createElement('div');
-      targetBadge.className = 'absolute fx-pop-badge flex flex-col items-center gap-1';
-      targetBadge.style.cssText = `left:${to.x}px; top:${Math.max(38, to.y - 46)}px; --fx-duration:${durationMs}ms;`;
-      targetBadge.innerHTML = `
-        <span class="px-3 py-1 rounded-full text-xs font-black text-white border-2 shadow-xl whitespace-nowrap"
-              style="background:#081210; border-color:${isExpose ? '#818cf8' : actorColor.hex}; box-shadow:0 0 20px ${actorColor.glow};">
-          ${isExpose ? `📢 「${exposedName}」を公開！` : '👁️ 全て覗き見！'}
-        </span>
-      `;
-      html.appendChild(targetBadge);
-
-      const startTime = performance.now();
-      const travelMs = Math.max(420, durationMs * 0.65);
+      const badge = document.createElement('div');
+      badge.className = 'absolute fx-pop-badge px-3 py-1 rounded-full text-xs font-black text-white border-2 shadow-xl whitespace-nowrap bg-night-950';
+      badge.style.cssText = `left:${to.x}px; top:${Math.max(38, to.y - 46)}px; --fx-duration:${durationMs}ms; border-color:${isExpose ? '#818cf8' : col.hex};`;
+      badge.textContent = isExpose ? `📢 暴露！「${exposedName}」` : '👁️ 覗き見！';
+      html.appendChild(badge);
+      const t0 = performance.now();
+      const travel = Math.max(420, durationMs * 0.65);
       let arrived = false;
-
-      function step(now) {
-        const t = Math.min(1, (now - startTime) / travelMs);
-        const ease = 1 - Math.pow(1 - t, 3);
-        iconEl.style.left = `${from.x + (to.x - from.x) * ease}px`;
-        iconEl.style.top = `${from.y + (to.y - from.y) * ease}px`;
-
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / travel);
+        const e = 1 - Math.pow(1 - t, 3);
+        iconEl.style.left = `${from.x + (to.x - from.x) * e}px`;
+        iconEl.style.top = `${from.y + (to.y - from.y) * e}px`;
         if (t >= 1 && !arrived) {
           arrived = true;
           const ring = document.createElement('div');
           ring.className = 'absolute rounded-full border-2 fx-arrival-ring';
-          ring.style.cssText = `left:${to.x}px; top:${to.y}px; width:58px; height:58px; border-color:${actorColor.hex}; box-shadow:0 0 20px ${actorColor.glow};`;
+          ring.style.cssText = `left:${to.x}px; top:${to.y}px; width:58px; height:58px; border-color:${col.hex};`;
           html.appendChild(ring);
         }
-        if (now - startTime < durationMs) activeFxRafId = requestAnimationFrame(step);
+        if (now - t0 < durationMs) activeFxRafId = requestAnimationFrame(step);
         else { clearTableFx(); onDone(); }
-      }
+      };
       activeFxRafId = requestAnimationFrame(step);
     }
 
-    // 捜査官・密偵の指名ビーム＆スポットライト演出
     function playAccusationTableEffect(room, ev, durationMs, onDone) {
       clearTableFx();
       const from = getSeatCenterInStage(ev.actorId);
       const to = getSeatCenterInStage(ev.targetId);
       if (!from || !to) { onDone(); return; }
-
-      const svg = $('fxSvgLayer');
+      const beam = ev.caughtMastermind ? '#e11d48' : '#38bdf8';
+      $('fxSvgLayer').innerHTML = `<line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="${beam}" stroke-width="7" stroke-opacity="0.35" stroke-linecap="round"/><line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="#fae39c" stroke-width="3" stroke-linecap="round" class="fx-sight-beam"/>`;
       const html = $('fxHtmlLayer');
-      const beamColor = ev.caughtMastermind ? '#e11d48' : '#38bdf8';
-
-      svg.innerHTML = `
-        <line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}"
-              stroke="${beamColor}" stroke-width="7" stroke-opacity="0.35" stroke-linecap="round" />
-        <line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}"
-              stroke="#fae39c" stroke-width="3" stroke-linecap="round" class="fx-sight-beam" />
-      `;
-
       const iconEl = document.createElement('div');
       iconEl.className = 'absolute -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center text-xl shadow-2xl border-2 border-gold-300 bg-night-950';
-      iconEl.style.cssText = `left:${from.x}px; top:${from.y}px; box-shadow:0 0 24px ${beamColor};`;
-      iconEl.textContent = ev.cardId === 'hound' ? '🎯' : '🔎';
+      iconEl.style.cssText = `left:${from.x}px; top:${from.y}px; box-shadow:0 0 24px ${beam};`;
+      iconEl.textContent = ev.cardId === 'hound' ? '🕵️' : '🔎';
       html.appendChild(iconEl);
-
       const badge = document.createElement('div');
-      badge.className = 'absolute fx-pop-badge flex flex-col items-center gap-1';
-      badge.style.cssText = `left:${to.x}px; top:${Math.max(40, to.y - 48)}px; --fx-duration:${durationMs}ms;`;
-      const resultTag = ev.caughtMastermind
-        ? `<span class="px-3 py-1 rounded-full bg-crimson-600 border-2 border-gold-300 text-xs font-black text-white shadow-2xl whitespace-nowrap">🚨 黒幕確保！逮捕!!</span>`
-        : `<span class="px-3 py-1 rounded-full bg-night-950/95 border-2 border-sky-400 text-xs font-black text-sky-200 shadow-2xl whitespace-nowrap">🔎 容疑者指名！ → 🛡️ 黒幕ではない</span>`;
-      badge.innerHTML = resultTag;
+      badge.className = 'absolute fx-pop-badge px-3 py-1 rounded-full text-xs font-black text-white border-2 shadow-2xl whitespace-nowrap';
+      badge.style.cssText = `left:${to.x}px; top:${Math.max(40, to.y - 48)}px; --fx-duration:${durationMs}ms; background:${ev.caughtMastermind ? '#be123c' : '#081210'}; border-color:${ev.caughtMastermind ? '#fae39c' : '#38bdf8'};`;
+      badge.textContent = ev.caughtMastermind ? '🚨 黒幕確保！逮捕!!' : (ev.cardId === 'hound' ? '🕵️ 追撃ハズレ！' : '❌ 黒幕ではない');
       html.appendChild(badge);
-
-      const startTime = performance.now();
-      const travelMs = Math.max(400, durationMs * 0.55);
+      const t0 = performance.now();
+      const travel = Math.max(400, durationMs * 0.55);
       let arrived = false;
-
-      function step(now) {
-        const t = Math.min(1, (now - startTime) / travelMs);
-        const ease = 1 - Math.pow(1 - t, 3);
-        iconEl.style.left = `${from.x + (to.x - from.x) * ease}px`;
-        iconEl.style.top = `${from.y + (to.y - from.y) * ease}px`;
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / travel);
+        const e = 1 - Math.pow(1 - t, 3);
+        iconEl.style.left = `${from.x + (to.x - from.x) * e}px`;
+        iconEl.style.top = `${from.y + (to.y - from.y) * e}px`;
         if (t >= 1 && !arrived) {
           arrived = true;
           $('tableStage').classList.add('shake-impact');
           setTimeout(() => $('tableStage').classList.remove('shake-impact'), 350);
           const ring = document.createElement('div');
           ring.className = 'absolute rounded-full border-4 fx-arrival-ring';
-          ring.style.cssText = `left:${to.x}px; top:${to.y}px; width:68px; height:68px; border-color:${beamColor}; box-shadow:0 0 28px ${beamColor};`;
+          ring.style.cssText = `left:${to.x}px; top:${to.y}px; width:68px; height:68px; border-color:${beam};`;
           html.appendChild(ring);
         }
-        if (now - startTime < durationMs) activeFxRafId = requestAnimationFrame(step);
+        if (now - t0 < durationMs) activeFxRafId = requestAnimationFrame(step);
         else { clearTableFx(); onDone(); }
-      }
+      };
       activeFxRafId = requestAnimationFrame(step);
     }
 
-    // 闇取引の双方向カード交換エフェクト
     function playTradeTableEffect(room, ev, durationMs, onDone) {
       clearTableFx();
       const p1 = getSeatCenterInStage(ev.actorId);
       const p2 = getSeatCenterInStage(ev.targetId);
       if (!p1 || !p2) { onDone(); return; }
-
       const c1 = getPlayerColor(room, ev.actorId);
       const c2 = getPlayerColor(room, ev.targetId);
-      const svg = $('fxSvgLayer');
-      const html = $('fxHtmlLayer');
-
       const mx = (p1.x + p2.x) / 2;
       const my = (p1.y + p2.y) / 2;
       const dx = p2.x - p1.x;
@@ -1886,227 +1839,254 @@
       const len = Math.hypot(dx, dy) || 1;
       const nx = -dy / len;
       const ny = dx / len;
-      const curveOffset = Math.min(64, Math.max(32, len * 0.22));
-      const ctrl1 = { x: mx + nx * curveOffset, y: my + ny * curveOffset };
-      const ctrl2 = { x: mx - nx * curveOffset, y: my - ny * curveOffset };
-
-      svg.innerHTML = `
-        <path d="M ${p1.x} ${p1.y} Q ${ctrl1.x} ${ctrl1.y} ${p2.x} ${p2.y}" fill="none" stroke="${c1.hex}" stroke-width="2.5" stroke-opacity="0.65" stroke-dasharray="6 5" />
-        <path d="M ${p2.x} ${p2.y} Q ${ctrl2.x} ${ctrl2.y} ${p1.x} ${p1.y}" fill="none" stroke="${c2.hex}" stroke-width="2.5" stroke-opacity="0.65" stroke-dasharray="6 5" />
-      `;
-
+      const off = Math.min(64, Math.max(32, len * 0.22));
+      const ctrl1 = { x: mx + nx * off, y: my + ny * off };
+      const ctrl2 = { x: mx - nx * off, y: my - ny * off };
+      $('fxSvgLayer').innerHTML = `<path d="M ${p1.x} ${p1.y} Q ${ctrl1.x} ${ctrl1.y} ${p2.x} ${p2.y}" fill="none" stroke="${c1.hex}" stroke-width="2.5" stroke-opacity="0.65" stroke-dasharray="6 5"/><path d="M ${p2.x} ${p2.y} Q ${ctrl2.x} ${ctrl2.y} ${p1.x} ${p1.y}" fill="none" stroke="${c2.hex}" stroke-width="2.5" stroke-opacity="0.65" stroke-dasharray="6 5"/>`;
+      const html = $('fxHtmlLayer');
       const midBadge = document.createElement('div');
       midBadge.className = 'absolute fx-pop-badge px-3 py-1 rounded-full bg-night-950/95 border-2 border-emerald-400 text-emerald-200 text-xs font-black shadow-2xl whitespace-nowrap';
-      midBadge.style.cssText = `left:${mx}px; top:${my}px; --fx-duration:${durationMs}ms; box-shadow:0 0 22px rgba(16,185,129,0.65);`;
+      midBadge.style.cssText = `left:${mx}px; top:${my}px; --fx-duration:${durationMs}ms;`;
       midBadge.textContent = '⇄ カード交換！';
       html.appendChild(midBadge);
-
-      const makeFlyingCard = (color) => {
+      const makeCard = (col) => {
         const el = document.createElement('div');
-        el.className = 'absolute -translate-x-1/2 -translate-y-1/2 w-8 h-11 rounded-md border-2 overflow-hidden shadow-2xl';
-        el.style.cssText = `border-color:${color.hex}; box-shadow:0 0 16px ${color.glow}; background:#0d1b18;`;
+        el.className = 'absolute -translate-x-1/2 -translate-y-1/2 w-8 h-11 rounded-md border-2 overflow-hidden shadow-2xl bg-night-900';
+        el.style.cssText = `border-color:${col.hex}; box-shadow:0 0 16px ${col.glow};`;
         el.innerHTML = renderCardBackHtml('w-full h-full block');
         html.appendChild(el);
         return el;
       };
-      const card1 = makeFlyingCard(c1);
-      const card2 = makeFlyingCard(c2);
-
-      const startTime = performance.now();
+      const card1 = makeCard(c1);
+      const card2 = makeCard(c2);
+      const t0 = performance.now();
       const flyMs = Math.max(500, durationMs * 0.78);
-      let arrived = false;
-
-      function step(now) {
-        const t = Math.min(1, (now - startTime) / flyMs);
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / flyMs);
         const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         const pos1 = quadBezier(p1, ctrl1, p2, ease);
         const pos2 = quadBezier(p2, ctrl2, p1, ease);
-
-        card1.style.left = `${pos1.x}px`; card1.style.top = `${pos1.y}px`;
-        card1.style.transform = `translate(-50%, -50%) rotate(${ease * 360}deg)`;
-        card2.style.left = `${pos2.x}px`; card2.style.top = `${pos2.y}px`;
-        card2.style.transform = `translate(-50%, -50%) rotate(${-ease * 360}deg)`;
-
-        if (t >= 1 && !arrived) {
-          arrived = true;
-          [[p2, c1], [p1, c2]].forEach(([pos, col]) => {
-            const ring = document.createElement('div');
-            ring.className = 'absolute rounded-full border-2 fx-arrival-ring';
-            ring.style.cssText = `left:${pos.x}px; top:${pos.y}px; width:54px; height:54px; border-color:${col.hex};`;
-            html.appendChild(ring);
-          });
-        }
-        if (now - startTime < durationMs) activeFxRafId = requestAnimationFrame(step);
+        card1.style.left = `${pos1.x}px`; card1.style.top = `${pos1.y}px`; card1.style.transform = `translate(-50%, -50%) rotate(${ease * 360}deg)`;
+        card2.style.left = `${pos2.x}px`; card2.style.top = `${pos2.y}px`; card2.style.transform = `translate(-50%, -50%) rotate(${-ease * 360}deg)`;
+        if (now - t0 < durationMs) activeFxRafId = requestAnimationFrame(step);
         else { clearTableFx(); onDone(); }
-      }
+      };
       activeFxRafId = requestAnimationFrame(step);
     }
 
-    // 噂話：全員ぐるっと左隣へカード回し演出
     function playRumorCircularEffect(room, ev, durationMs, onDone) {
       clearTableFx();
       const pids = ev.participants || [];
       const points = pids.map(pid => ({ pid, pos: getSeatCenterInStage(pid), col: getPlayerColor(room, pid) })).filter(x => x.pos);
       if (points.length < 2) { onDone(); return; }
-
       const center = getTableCenterInStage();
-      const svg = $('fxSvgLayer');
       const html = $('fxHtmlLayer');
-
-      const pathsHtml = [];
+      const paths = [];
       const flyers = [];
-
       for (let i = 0; i < points.length; i++) {
-        const from = points[i];
+        const f = points[i];
         const to = points[(i + 1) % points.length];
-        const mx = (from.pos.x + to.pos.x) / 2;
-        const my = (from.pos.y + to.pos.y) / 2;
-        // テーブル外側寄りに膨らむカーブ
-        const ctrl = {
-          x: mx + (mx - center.x) * 0.25,
-          y: my + (my - center.y) * 0.25
-        };
-        pathsHtml.push(`<path d="M ${from.pos.x} ${from.pos.y} Q ${ctrl.x} ${ctrl.y} ${to.pos.x} ${to.pos.y}" fill="none" stroke="${from.col.hex}" stroke-width="2.5" stroke-opacity="0.7" class="fx-sight-beam" />`);
-
-        const cardEl = document.createElement('div');
-        cardEl.className = 'absolute -translate-x-1/2 -translate-y-1/2 w-7 h-10 rounded-md border-2 overflow-hidden shadow-xl';
-        cardEl.style.cssText = `border-color:${from.col.hex}; box-shadow:0 0 14px ${from.col.glow}; background:#0d1b18;`;
-        cardEl.innerHTML = renderCardBackHtml('w-full h-full block');
-        html.appendChild(cardEl);
-        flyers.push({ el: cardEl, from: from.pos, ctrl, to: to.pos });
+        const mx = (f.pos.x + to.pos.x) / 2;
+        const my = (f.pos.y + to.pos.y) / 2;
+        const ctrl = { x: mx + (mx - center.x) * 0.25, y: my + (my - center.y) * 0.25 };
+        paths.push(`<path d="M ${f.pos.x} ${f.pos.y} Q ${ctrl.x} ${ctrl.y} ${to.pos.x} ${to.pos.y}" fill="none" stroke="${f.col.hex}" stroke-width="2.5" stroke-opacity="0.7" class="fx-sight-beam"/>`);
+        const el = document.createElement('div');
+        el.className = 'absolute -translate-x-1/2 -translate-y-1/2 w-7 h-10 rounded-md border-2 overflow-hidden shadow-xl bg-night-900';
+        el.style.cssText = `border-color:${f.col.hex}; box-shadow:0 0 14px ${f.col.glow};`;
+        el.innerHTML = renderCardBackHtml('w-full h-full block');
+        html.appendChild(el);
+        flyers.push({ el, from: f.pos, ctrl, to: to.pos });
       }
-
-      svg.innerHTML = pathsHtml.join('');
-
-      const centerBadge = document.createElement('div');
-      centerBadge.className = 'absolute fx-pop-badge px-3.5 py-1.5 rounded-full bg-night-950/95 border-2 border-emerald-400 text-emerald-200 text-xs font-black shadow-2xl whitespace-nowrap';
-      centerBadge.style.cssText = `left:${center.x}px; top:${center.y}px; --fx-duration:${durationMs}ms; box-shadow:0 0 24px rgba(16,185,129,0.65);`;
-      centerBadge.textContent = '🔄 噂話：全員左隣へカード回し！';
-      html.appendChild(centerBadge);
-
-      const startTime = performance.now();
+      $('fxSvgLayer').innerHTML = paths.join('');
+      const badge = document.createElement('div');
+      badge.className = 'absolute fx-pop-badge px-3.5 py-1.5 rounded-full bg-night-950/95 border-2 border-emerald-400 text-emerald-200 text-xs font-black shadow-2xl whitespace-nowrap';
+      badge.style.cssText = `left:${center.x}px; top:${center.y}px; --fx-duration:${durationMs}ms;`;
+      badge.textContent = '💬 全員左隣へ！';
+      html.appendChild(badge);
+      const t0 = performance.now();
       const flyMs = Math.max(550, durationMs * 0.8);
-
-      function step(now) {
-        const t = Math.min(1, (now - startTime) / flyMs);
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / flyMs);
         const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         flyers.forEach(f => {
           const pos = quadBezier(f.from, f.ctrl, f.to, ease);
-          f.el.style.left = `${pos.x}px`;
-          f.el.style.top = `${pos.y}px`;
+          f.el.style.left = `${pos.x}px`; f.el.style.top = `${pos.y}px`;
           f.el.style.transform = `translate(-50%, -50%) rotate(${ease * 360}deg)`;
         });
-        if (now - startTime < durationMs) activeFxRafId = requestAnimationFrame(step);
+        if (now - t0 < durationMs) activeFxRafId = requestAnimationFrame(step);
         else { clearTableFx(); onDone(); }
-      }
+      };
       activeFxRafId = requestAnimationFrame(step);
     }
 
-    // 捜査会議：中央に集めてシャッフル → 全員へ再配布する2段階演出
     function playMeetingShuffleEffect(room, ev, durationMs, onDone) {
       clearTableFx();
       const pids = ev.participants || [];
       const points = pids.map(pid => ({ pid, pos: getSeatCenterInStage(pid), col: getPlayerColor(room, pid) })).filter(x => x.pos);
       if (points.length < 2) { onDone(); return; }
-
       const center = getTableCenterInStage();
       const html = $('fxHtmlLayer');
-
       const flyers = points.map(pt => {
         const el = document.createElement('div');
-        el.className = 'absolute -translate-x-1/2 -translate-y-1/2 w-7 h-10 rounded-md border-2 overflow-hidden shadow-xl';
-        el.style.cssText = `border-color:${pt.col.hex}; box-shadow:0 0 14px ${pt.col.glow}; background:#0d1b18;`;
+        el.className = 'absolute -translate-x-1/2 -translate-y-1/2 w-7 h-10 rounded-md border-2 overflow-hidden shadow-xl bg-night-900';
+        el.style.cssText = `border-color:${pt.col.hex}; box-shadow:0 0 14px ${pt.col.glow};`;
         el.innerHTML = renderCardBackHtml('w-full h-full block');
         html.appendChild(el);
         return { el, pos: pt.pos };
       });
-
-      const centerBadge = document.createElement('div');
-      centerBadge.className = 'absolute fx-pop-badge px-3.5 py-1.5 rounded-full bg-night-950/95 border-2 border-teal-400 text-teal-200 text-xs font-black shadow-2xl whitespace-nowrap';
-      centerBadge.style.cssText = `left:${center.x}px; top:${center.y - 34}px; --fx-duration:${durationMs}ms; box-shadow:0 0 24px rgba(45,212,191,0.65);`;
-      centerBadge.textContent = '📋 捜査会議：シャッフル中…';
-      html.appendChild(centerBadge);
-
-      const startTime = performance.now();
+      const badge = document.createElement('div');
+      badge.className = 'absolute fx-pop-badge px-3.5 py-1.5 rounded-full bg-night-950/95 border-2 border-teal-400 text-teal-200 text-xs font-black shadow-2xl whitespace-nowrap';
+      badge.style.cssText = `left:${center.x}px; top:${center.y - 34}px; --fx-duration:${durationMs}ms;`;
+      badge.textContent = '📋 捜査会議シャッフル！';
+      html.appendChild(badge);
+      const t0 = performance.now();
       const p1End = durationMs * 0.38;
       const p2End = durationMs * 0.62;
-
-      function step(now) {
-        const elapsed = now - startTime;
+      const step = (now) => {
+        const elapsed = now - t0;
         if (elapsed < p1End) {
-          // Phase 1: 中央へ集合
-          const t = elapsed / p1End;
-          const ease = 1 - Math.pow(1 - t, 3);
+          const ease = 1 - Math.pow(1 - (elapsed / p1End), 3);
           flyers.forEach(f => {
             f.el.style.left = `${f.pos.x + (center.x - f.pos.x) * ease}px`;
             f.el.style.top = `${f.pos.y + (center.y - f.pos.y) * ease}px`;
             f.el.style.transform = `translate(-50%, -50%) rotate(${ease * 180}deg)`;
           });
         } else if (elapsed < p2End) {
-          // 中央で回転シャッフル
           const t = (elapsed - p1End) / (p2End - p1End);
-          flyers.forEach((f, idx) => {
-            const ang = (idx / flyers.length) * Math.PI * 2 + t * Math.PI * 4;
+          flyers.forEach((f, i) => {
+            const ang = (i / flyers.length) * Math.PI * 2 + t * Math.PI * 4;
             f.el.style.left = `${center.x + Math.cos(ang) * 24}px`;
             f.el.style.top = `${center.y + Math.sin(ang) * 16}px`;
             f.el.style.transform = `translate(-50%, -50%) rotate(${t * 720}deg)`;
           });
         } else {
-          // Phase 2: 各席へ再配布
-          centerBadge.textContent = '📋 捜査会議：全員へ再配布！';
-          const t = Math.min(1, (elapsed - p2End) / (durationMs - p2End));
-          const ease = 1 - Math.pow(1 - t, 3);
+          const ease = 1 - Math.pow(1 - Math.min(1, (elapsed - p2End) / (durationMs - p2End)), 3);
           flyers.forEach(f => {
             f.el.style.left = `${center.x + (f.pos.x - center.x) * ease}px`;
             f.el.style.top = `${center.y + (f.pos.y - center.y) * ease}px`;
             f.el.style.transform = `translate(-50%, -50%) rotate(${(1 - ease) * 360}deg)`;
           });
         }
-
         if (elapsed < durationMs) activeFxRafId = requestAnimationFrame(step);
         else { clearTableFx(); onDone(); }
-      }
+      };
       activeFxRafId = requestAnimationFrame(step);
+    }
+
+    function playCutinSequence(room, ev, onComplete) {
+      const def = CARD_DEFS[ev.cardId];
+      if (!def) { onComplete(); return; }
+      isAnimatingTurn = true;
+      const preset = SPEED_PRESETS[currentSpeed] || SPEED_PRESETS.slow;
+      const isClimax = Boolean(ev.isGameEnd || ev.caughtMastermind || ev.cardId === 'mastermind');
+      const cutinDuration = isClimax ? Math.round(preset.cutinMs * 1.35) : preset.cutinMs;
+
+      const overlay = $('cutinOverlay');
+      const box = $('cutinCardBox');
+      box.className = `relative z-10 w-full max-w-md rounded-3xl p-5 sm:p-6 border-2 text-center shadow-2xl overflow-hidden cutin-animate ${def.cutinTheme} ${isClimax ? 'climax-glow' : ''}`;
+      box.style.setProperty('--cutin-duration', `${cutinDuration}ms`);
+
+      $('cutinSubText').textContent = isClimax ? '★ CLIMAX ★' : `${def.badge} CARD`;
+      $('cutinCardName').textContent = def.name;
+
+      const climaxTag = $('cutinClimaxTag');
+      if (ev.caughtMastermind) {
+        climaxTag.textContent = '🚨 黒幕確保！逮捕!!';
+        climaxTag.classList.remove('hidden');
+      } else if (ev.cardId === 'mastermind' && ev.isGameEnd) {
+        climaxTag.textContent = '🎩 完全犯罪、成立…';
+        climaxTag.classList.remove('hidden');
+      } else {
+        climaxTag.classList.add('hidden');
+      }
+
+      const actorPill = renderPlayerPillHtml(room, ev.actorId, ev.actorName, 'lg');
+      if (ev.targetId && ev.targetName) {
+        const targetPill = renderPlayerPillHtml(room, ev.targetId, ev.targetName, 'lg');
+        $('cutinFlowBar').innerHTML = `${actorPill}<span class="px-2.5 py-0.5 rounded-full bg-black/60 border border-gold-400/50 text-[11px] font-black text-gold-300">${def.actionLabel} ➔</span>${targetPill}`;
+      } else {
+        $('cutinFlowBar').innerHTML = `${actorPill}<span class="px-2.5 py-0.5 rounded-full bg-black/60 border border-gold-400/50 text-[11px] font-black text-gold-300">${def.actionLabel}</span>`;
+      }
+
+      const fb = `<div class="w-full h-full rounded-2xl bg-gradient-to-b ${def.bgAccent} border-2 ${def.color} p-3 flex flex-col items-center justify-center"><div class="w-16 h-16">${CARD_SVGS[def.id] || ''}</div><span class="mt-2 font-black text-base text-white">${def.name}</span></div>`;
+      $('cutinArtWrap').innerHTML = renderCardImageOrSvg(def.id, fb, 'w-full h-full object-contain');
+
+      const extraWrap = $('cutinExtraArtWrap');
+      if (ev.cardId === 'informant' && ev.revealedCardId) {
+        const exDef = CARD_DEFS[ev.revealedCardId];
+        const exFb = `<div class="w-full h-full rounded-2xl bg-gradient-to-b ${exDef.bgAccent} border-2 ${exDef.color} p-2 flex flex-col items-center justify-center"><div class="w-14 h-14">${CARD_SVGS[exDef.id] || ''}</div><span class="mt-1 font-black text-sm text-white">${exDef.name}</span></div>`;
+        extraWrap.innerHTML = `<span class="px-2 py-0.5 mb-1 rounded-full bg-indigo-600 border border-gold-300 text-[10px] font-black text-white">📢 全員公開！</span><div class="w-28 h-40 sm:w-32 sm:h-44 rounded-2xl">${renderCardImageOrSvg(exDef.id, exFb, 'w-full h-full object-contain')}</div><span class="mt-1 text-xs font-black text-gold-300">${exDef.name}</span>`;
+        extraWrap.classList.remove('hidden');
+        extraWrap.classList.add('flex');
+      } else if (ev.caughtMastermind) {
+        const mDef = CARD_DEFS.mastermind;
+        const mFb = `<div class="w-full h-full rounded-2xl bg-gradient-to-b ${mDef.bgAccent} border-2 ${mDef.color} p-2 flex flex-col items-center justify-center"><div class="w-14 h-14">${CARD_SVGS.mastermind}</div><span class="mt-1 font-black text-sm text-white">黒幕</span></div>`;
+        extraWrap.innerHTML = `<span class="px-2 py-0.5 mb-1 rounded-full bg-crimson-600 border border-gold-300 text-[10px] font-black text-white">🚨 正体発覚！</span><div class="w-28 h-40 sm:w-32 sm:h-44 rounded-2xl">${renderCardImageOrSvg('mastermind', mFb, 'w-full h-full object-contain')}</div>`;
+        extraWrap.classList.remove('hidden');
+        extraWrap.classList.add('flex');
+      } else {
+        extraWrap.innerHTML = '';
+        extraWrap.classList.add('hidden');
+        extraWrap.classList.remove('flex');
+      }
+
+      const statusPill = $('cutinStatusPill');
+      if (ev.cardId === 'detective' && ev.targetId && !ev.caughtMastermind) {
+        statusPill.textContent = '🛡️ 「黒幕ではない！」';
+        statusPill.className = 'mt-2 inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow-lg bg-amber-950/90 border border-amber-400 text-amber-200';
+      } else {
+        statusPill.className = 'hidden';
+      }
+
+      $('cutinBanner').textContent = ev.summary;
+      overlay.classList.remove('hidden');
+      $('tableStage').classList.add('shake-impact');
+      setTimeout(() => $('tableStage').classList.remove('shake-impact'), 350);
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        const finish = () => setTimeout(() => { isAnimatingTurn = false; onComplete(); }, preset.lingerMs);
+        if ((ev.cardId === 'witness' || ev.cardId === 'informant') && ev.targetId) playPeekOrExposeTableEffect(room, ev, preset.fxMs, finish);
+        else if ((ev.cardId === 'detective' || ev.cardId === 'hound') && ev.targetId) playAccusationTableEffect(room, ev, preset.fxMs, finish);
+        else if (ev.cardId === 'trade' && ev.targetId) playTradeTableEffect(room, ev, preset.fxMs, finish);
+        else if (ev.cardId === 'rumor' && ev.participants?.length >= 2) playRumorCircularEffect(room, ev, preset.fxMs, finish);
+        else if (ev.cardId === 'meeting' && ev.participants?.length >= 2) playMeetingShuffleEffect(room, ev, Math.round(preset.fxMs * 1.15), finish);
+        else finish();
+      }, cutinDuration);
+    }
+
+    function clearBotTimers() {
+      if (botTimerId) { clearTimeout(botTimerId); botTimerId = null; }
+      if (watchdogTimerId) { clearTimeout(watchdogTimerId); watchdogTimerId = null; }
+      scheduledTurnKey = null;
     }
 
     function handleRoomSnapshot(room) {
       currentRoom = room;
-      if (room.status === 'lobby') {
-        switchView('lobby');
-        renderLobby(room);
-        return;
-      }
-
+      if (room.status === 'lobby') { switchView('lobby'); renderLobby(room); return; }
       switchView('game');
       renderGame(room);
 
-      // 割り込み（闇取引・捜査会議の選択待ち）チェック
       if (room.status === 'playing' && room.pendingInterrupt) {
         clearBotTimers();
         handlePendingInterruptUI(room);
         return;
-      } else {
-        activeInterruptKey = null;
-        $('phaseBadge').classList.add('hidden');
       }
+      activeInterruptKey = null;
+      $('phaseBadge').classList.add('hidden');
 
       const ev = room.lastEvent;
-
-      // ゲーム終了時：必ずクライマックス演出を再生してからリザルトを表示！
       if (room.status === 'finished') {
         clearBotTimers();
         if (ev && ev.seq > lastAnimatedSeq && !ev.isGameStart) {
           lastAnimatedSeq = ev.seq;
-          playCutinSequence(room, ev, () => {
-            renderResultModal(room);
-          });
+          playCutinSequence(room, ev, () => renderResultModal(room));
         } else if (!isAnimatingTurn) {
           renderResultModal(room);
         }
         return;
-      } else {
-        $('resultModal').classList.add('hidden');
       }
+      $('resultModal').classList.add('hidden');
 
       if (ev && ev.seq > lastAnimatedSeq && !ev.isGameStart) {
         lastAnimatedSeq = ev.seq;
@@ -2122,187 +2102,40 @@
       if (!intr) return;
       const badge = $('phaseBadge');
       badge.classList.remove('hidden');
-
       if (intr.type === 'trade') {
-        badge.textContent = `🤝 闇取引：${intr.targetName} のカード選択待ち…`;
+        badge.textContent = `🤝 闇取引：${intr.targetName} の選択待ち…`;
         if (intr.targetId === currentUser?.uid && activeInterruptKey !== intr.id) {
           activeInterruptKey = intr.id;
           const me = room.players.find(p => p.id === currentUser.uid);
           if (me && me.hand.length > 0) {
-            openHandCardPickerModal(
-              `🤝 闇取引：${intr.actorName} に渡すカードを選択`,
-              '相手と裏向きで交換するカードを1枚選んでください。',
-              me.hand,
-              async (chosenCard) => { await submitTradeInterruptCard(chosenCard.uid); },
-              false
-            );
+            openHandCardPickerModal(`🤝 闇取引：${intr.actorName} に渡すカードを選択`, '裏向きで交換するカードを1枚選んでください。', me.hand, async (c) => submitTradeInterruptCard(c.uid), false);
           }
         }
       } else if (intr.type === 'meeting') {
-        const doneCount = Object.keys(intr.submissions || {}).length;
-        const total = (intr.participants || []).length;
-        badge.textContent = `📋 捜査会議：選択中 (${doneCount}/${total})`;
+        const done = Object.keys(intr.submissions || {}).length;
+        badge.textContent = `📋 捜査会議：選択中 (${done}/${(intr.participants || []).length})`;
         if (intr.participants.includes(currentUser?.uid) && !intr.submissions[currentUser.uid] && activeInterruptKey !== intr.id) {
           activeInterruptKey = intr.id;
           const me = room.players.find(p => p.id === currentUser.uid);
           if (me && me.hand.length > 0) {
-            openHandCardPickerModal(
-              '📋 捜査会議：場に出すカードを1枚選択',
-              '全員が1枚ずつ場に出し、シャッフルして引き直します。',
-              me.hand,
-              async (chosenCard) => { await submitMeetingInterruptCard(chosenCard.uid); },
-              false
-            );
+            openHandCardPickerModal('📋 捜査会議：場に出すカードを1枚選択', '全員が1枚出してシャッフルし、引き直します。', me.hand, async (c) => submitMeetingInterruptCard(c.uid), false);
           }
         }
       }
-    }
-
-    function playCutinSequence(room, ev, onComplete) {
-      const def = CARD_DEFS[ev.cardId];
-      if (!def) { onComplete(); return; }
-
-      isAnimatingTurn = true;
-      const preset = SPEED_PRESETS[currentSpeed] || SPEED_PRESETS.slow;
-      const isClimax = Boolean(ev.isGameEnd || ev.caughtMastermind || ev.cardId === 'mastermind');
-      const cutinDuration = isClimax ? Math.round(preset.cutinMs * 1.35) : preset.cutinMs;
-
-      const overlay = $('cutinOverlay');
-      const box = $('cutinCardBox');
-      box.className = `relative z-10 w-full max-w-md rounded-3xl p-5 sm:p-6 border-2 text-center shadow-2xl overflow-hidden cutin-animate ${def.cutinTheme} ${isClimax ? 'climax-glow' : ''}`;
-      box.style.setProperty('--cutin-duration', `${cutinDuration}ms`);
-
-      $('cutinSubText').textContent = isClimax ? '★ CLIMAX ★' : `${def.badge} CARD`;
-      $('cutinCardName').textContent = def.name;
-
-      // クライマックスタグ
-      const climaxTag = $('cutinClimaxTag');
-      if (ev.caughtMastermind) {
-        climaxTag.textContent = '🚨 黒幕確保！逮捕!!';
-        climaxTag.classList.remove('hidden');
-      } else if (ev.cardId === 'mastermind' && ev.isGameEnd) {
-        climaxTag.textContent = '🎩 完全犯罪、成立…';
-        climaxTag.classList.remove('hidden');
-      } else {
-        climaxTag.classList.add('hidden');
-      }
-
-      // フローバー
-      const actorPill = renderPlayerPillHtml(room, ev.actorId, ev.actorName, 'lg');
-      if (ev.targetId && ev.targetName) {
-        const targetPill = renderPlayerPillHtml(room, ev.targetId, ev.targetName, 'lg');
-        $('cutinFlowBar').innerHTML = `
-          ${actorPill}
-          <span class="px-2.5 py-0.5 rounded-full bg-black/60 border border-gold-400/50 text-[11px] font-black text-gold-300">
-            ${def.actionLabel} ➔
-          </span>
-          ${targetPill}
-        `;
-      } else {
-        $('cutinFlowBar').innerHTML = `
-          ${actorPill}
-          <span class="px-2.5 py-0.5 rounded-full bg-black/60 border border-gold-400/50 text-[11px] font-black text-gold-300">
-            ${def.actionLabel}
-          </span>
-        `;
-      }
-
-      // メインカード画像
-      const fallbackSvg = `<div class="w-full h-full rounded-2xl bg-gradient-to-b ${def.bgAccent} border-2 ${def.color} p-3 flex flex-col items-center justify-center"><div class="w-16 h-16">${CARD_SVGS[def.id] || ''}</div><span class="mt-2 font-black text-base text-white">${def.name}</span></div>`;
-      $('cutinArtWrap').innerHTML = renderCardImageOrSvg(def.id, fallbackSvg, 'w-full h-full object-contain');
-
-      // 追加スロット（密告者の公開カード / 逮捕された黒幕カード）
-      const extraWrap = $('cutinExtraArtWrap');
-      if (ev.cardId === 'informant' && ev.exposedCardId) {
-        const exDef = CARD_DEFS[ev.exposedCardId];
-        const exFb = `<div class="w-full h-full rounded-2xl bg-gradient-to-b ${exDef.bgAccent} border-2 ${exDef.color} p-2 flex flex-col items-center justify-center"><div class="w-14 h-14">${CARD_SVGS[exDef.id] || ''}</div><span class="mt-1 font-black text-sm text-white">${exDef.name}</span></div>`;
-        extraWrap.innerHTML = `
-          <span class="px-2 py-0.5 mb-1 rounded-full bg-indigo-600 border border-gold-300 text-[10px] font-black text-white">📢 全員に公開！</span>
-          <div class="w-28 h-40 sm:w-32 sm:h-44 rounded-2xl">${renderCardImageOrSvg(exDef.id, exFb, 'w-full h-full object-contain')}</div>
-          <span class="mt-1 text-xs font-black text-gold-300">${exDef.name}</span>
-        `;
-        extraWrap.classList.remove('hidden');
-        extraWrap.classList.add('flex');
-      } else if (ev.caughtMastermind) {
-        const mDef = CARD_DEFS.mastermind;
-        const mFb = `<div class="w-full h-full rounded-2xl bg-gradient-to-b ${mDef.bgAccent} border-2 ${mDef.color} p-2 flex flex-col items-center justify-center"><div class="w-14 h-14">${CARD_SVGS.mastermind}</div><span class="mt-1 font-black text-sm text-white">黒幕</span></div>`;
-        extraWrap.innerHTML = `
-          <span class="px-2 py-0.5 mb-1 rounded-full bg-crimson-600 border border-gold-300 text-[10px] font-black text-white">🚨 正体発覚！</span>
-          <div class="w-28 h-40 sm:w-32 sm:h-44 rounded-2xl">${renderCardImageOrSvg('mastermind', mFb, 'w-full h-full object-contain')}</div>
-        `;
-        extraWrap.classList.remove('hidden');
-        extraWrap.classList.add('flex');
-      } else {
-        extraWrap.innerHTML = '';
-        extraWrap.classList.add('hidden');
-        extraWrap.classList.remove('flex');
-      }
-
-      // ステータスピル（捜査官ハズレ時の否定バッジなど）
-      const statusPill = $('cutinStatusPill');
-      if (ev.cardId === 'detective' && ev.targetId && !ev.caughtMastermind) {
-        statusPill.textContent = '🛡️ 「黒幕ではない！」';
-        statusPill.className = 'mt-2 inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow-lg bg-amber-950/90 border border-amber-400 text-amber-200';
-      } else {
-        statusPill.className = 'hidden';
-      }
-
-      $('cutinBanner').textContent = ev.summary;
-
-      overlay.classList.remove('hidden');
-      $('tableStage').classList.add('shake-impact');
-      setTimeout(() => $('tableStage').classList.remove('shake-impact'), 350);
-
-      setTimeout(() => {
-        overlay.classList.add('hidden');
-
-        const finishTurnAnim = () => {
-          setTimeout(() => {
-            isAnimatingTurn = false;
-            onComplete();
-          }, isClimax ? Math.max(600, preset.lingerMs) : preset.lingerMs);
-        };
-
-        if ((ev.cardId === 'witness' || ev.cardId === 'informant') && ev.targetId) {
-          playPeekOrExposeTableEffect(room, ev, preset.fxMs, finishTurnAnim);
-        } else if ((ev.cardId === 'detective' || ev.cardId === 'hound') && ev.targetId) {
-          playAccusationTableEffect(room, ev, preset.fxMs, finishTurnAnim);
-        } else if (ev.cardId === 'trade' && ev.targetId) {
-          playTradeTableEffect(room, ev, preset.fxMs, finishTurnAnim);
-        } else if (ev.cardId === 'rumor' && ev.participants?.length >= 2) {
-          playRumorCircularEffect(room, ev, preset.fxMs, finishTurnAnim);
-        } else if (ev.cardId === 'meeting' && ev.participants?.length >= 2) {
-          playMeetingShuffleEffect(room, ev, Math.round(preset.fxMs * 1.15), finishTurnAnim);
-        } else {
-          finishTurnAnim();
-        }
-      }, cutinDuration);
-    }
-
-    function clearBotTimers() {
-      if (botTimerId) { clearTimeout(botTimerId); botTimerId = null; }
-      if (watchdogTimerId) { clearTimeout(watchdogTimerId); watchdogTimerId = null; }
-      scheduledTurnKey = null;
     }
 
     function maybeScheduleBotTurn() {
       if (!currentRoom || currentRoom.status !== 'playing' || currentRoom.pendingInterrupt) return;
       if (isPaused || isAnimatingTurn) return;
-
       const isHost = currentRoom.hostId === currentUser?.uid || appMode === 'local';
       if (!isHost) return;
-
       const activePlayer = currentRoom.players[currentRoom.currentTurnIndex];
-      if (!activePlayer || !activePlayer.isBot) {
-        clearBotTimers();
-        return;
-      }
+      if (!activePlayer || !activePlayer.isBot) { clearBotTimers(); return; }
 
       const turnKey = `${currentRoom.turnNumber}_${activePlayer.id}_${currentRoom.eventSeq}`;
       if (scheduledTurnKey === turnKey) return;
       clearBotTimers();
       scheduledTurnKey = turnKey;
-
       const preset = SPEED_PRESETS[currentSpeed] || SPEED_PRESETS.slow;
 
       watchdogTimerId = setTimeout(() => {
@@ -2322,7 +2155,7 @@
         try {
           const decision = decideBotMainAction(activePlayer, currentRoom);
           if (decision) {
-            await playCardTransaction(activePlayer.id, decision.cardIndex, decision.targetId, null, decision.actorGiveCardUid);
+            await playCardTransaction(activePlayer.id, decision.cardIndex, decision.targetId, decision.targetCardIndex, decision.actorGiveCardUid);
           }
         } catch (err) {
           console.error('Bot turn error:', err);
@@ -2335,7 +2168,7 @@
     }
 
     // =========================================================
-    // 9. UIレンダリング ＆ 手動選択モーダル群
+    // 9. UIレンダリング・手動選択モーダル・陣営別リザルト
     // =========================================================
     function renderLobby(room) {
       $('lobbyRoomCode').textContent = room.code;
@@ -2373,20 +2206,18 @@
       const isMyTurn = activePlayer && activePlayer.id === currentUser?.uid && !room.pendingInterrupt;
 
       if (activePlayer) {
-        const activePill = renderPlayerPillHtml(room, activePlayer.id, activePlayer.name, 'sm');
+        const pill = renderPlayerPillHtml(room, activePlayer.id, activePlayer.name, 'sm');
         $('turnIndicator').innerHTML = isMyTurn
-          ? `${activePill} <span class="text-gold-300 gold-glow-text">★ あなたのターン！</span>`
-          : `${activePill} <span>のターン</span>${activePlayer.isBot && !room.pendingInterrupt ? ' <span class="inline-block px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/50 text-[11px] text-indigo-200 thinking-badge">思考中…</span>' : ''}`;
+          ? `${pill} <span class="text-gold-300 gold-glow-text">★ あなたのターン！</span>`
+          : `${pill} <span>のターン</span>${activePlayer.isBot && !room.pendingInterrupt ? ' <span class="inline-block px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/50 text-[11px] text-indigo-200 thinking-badge">思考中…</span>' : ''}`;
       }
 
       const me = room.players.find(p => p.id === currentUser?.uid);
       const myColor = getPlayerColor(room, currentUser?.uid);
       $('mySideBadge').classList.toggle('hidden', !me?.isMastermindSide);
-
       $('mySeatHeaderPill').style.borderColor = myColor.hex;
       $('mySeatHeaderPill').style.boxShadow = isMyTurn ? `0 0 18px ${myColor.glow}` : '';
       $('myColorDot').style.background = myColor.hex;
-      $('myColorDot').style.boxShadow = `0 0 8px ${myColor.hex}`;
       $('myNameLabel').textContent = me?.name || 'あなた';
       $('myNameLabel').style.color = myColor.text;
 
@@ -2394,9 +2225,7 @@
       if (ev) {
         $('lastActionText').innerHTML = `<span class="text-slate-400">【直前】</span> ${renderColoredLogText(room, { text: ev.summary })}`;
         const def = CARD_DEFS[ev.cardId];
-        if (def) {
-          $('lastActionIcon').innerHTML = renderCardImageOrSvg(def.id, `<div class="w-6 h-6">${CARD_SVGS[def.id]}</div>`, 'w-full h-full object-contain');
-        }
+        if (def) $('lastActionIcon').innerHTML = renderCardImageOrSvg(def.id, `<div class="w-6 h-6">${CARD_SVGS[def.id]}</div>`, 'w-full h-full object-contain');
       }
 
       $('discardCount').textContent = room.discardPile.length;
@@ -2410,9 +2239,7 @@
 
       const myIdx = room.players.findIndex(p => p.id === currentUser?.uid);
       const others = [];
-      for (let i = 1; i < room.players.length; i++) {
-        others.push(room.players[(myIdx + i) % room.players.length]);
-      }
+      for (let i = 1; i < room.players.length; i++) others.push(room.players[(myIdx + i) % room.players.length]);
 
       $('playersBoard').innerHTML = others.map((p, i) => {
         const ratio = others.length === 1 ? 0.5 : i / (others.length - 1);
@@ -2423,10 +2250,9 @@
         const isTarget = ev && ev.targetId === p.id && !ev.isGameStart;
         const isActor = ev && ev.actorId === p.id && !ev.isGameStart;
         const col = getPlayerColor(room, p.id);
-
         const fanCards = Array.from({ length: p.hand.length }).map(() => renderCardBackHtml('seat-fan-card')).join('');
         return `
-          <div class="seat-node ${isTurn ? 'seat-active' : ''}" data-seat-player-id="${p.id}" style="left:${left}%; top:${top}%; --player-color:${col.hex}; --player-glow:${col.glow};">
+          <div class="seat-node ${isTurn ? 'seat-active' : ''}" data-seat-id="${p.id}" style="left:${left}%; top:${top}%; --player-color:${col.hex}; --player-glow:${col.glow};">
             <div class="seat-badge rounded-2xl px-3 py-1.5 text-center min-w-[100px] ${isTarget ? 'target-highlight' : ''}">
               <div class="flex items-center justify-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${col.hex}; box-shadow:0 0 8px ${col.hex};"></span>
@@ -2481,26 +2307,11 @@
         const playable = isMyTurn && !isAnimatingTurn && isCardPlayable(card, me.hand, room.turnNumber);
         const isSelected = selectedHandIndex === idx;
         const rot = total > 1 ? ((idx - (total - 1) / 2) * 4.5) : 0;
-        const fallbackHtml = `
-          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-black/40 border ${def.color}">${def.badge}</span>
-          <div class="w-12 h-12 my-1">${CARD_SVGS[def.id]}</div>
-          <div class="text-center">
-            <div class="text-xs font-black text-white leading-tight">${def.name}</div>
-            <div class="text-[9px] text-slate-300 line-clamp-2 mt-0.5 leading-tight">${def.desc}</div>
-          </div>
-        `;
+        const fb = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-black/40 border ${def.color}">${def.badge}</span><div class="w-12 h-12 my-1">${CARD_SVGS[def.id]}</div><div class="text-center"><div class="text-xs font-black text-white leading-tight">${def.name}</div><div class="text-[9px] text-slate-300 line-clamp-2 mt-0.5 leading-tight">${def.desc}</div></div>`;
         return `
-          <button
-            type="button"
-            data-hand-idx="${idx}"
-            ${playable ? '' : 'disabled'}
-            style="transform: rotate(${rot}deg);"
-            class="card-ui shrink-0 w-24 h-36 sm:w-28 sm:h-40 rounded-2xl border-2 ${def.color} bg-gradient-to-b ${def.bgAccent} flex flex-col items-center justify-between p-1.5 ${isSelected ? 'card-selected' : ''}"
-          >
-            ${renderCardImageOrSvg(card.id, fallbackHtml, 'w-full h-full object-contain rounded-xl')}
-            <span class="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 max-w-[92%] truncate px-2 py-0.5 rounded-full bg-night-950/85 border border-gold-400/50 text-[10px] font-black text-white shadow-md tracking-tight">
-              ${def.name}
-            </span>
+          <button type="button" data-hand-idx="${idx}" ${playable ? '' : 'disabled'} style="transform: rotate(${rot}deg);" class="card-ui shrink-0 w-24 h-36 sm:w-28 sm:h-40 rounded-2xl border-2 ${def.color} bg-gradient-to-b ${def.bgAccent} flex flex-col items-center justify-between p-1.5 ${isSelected ? 'card-selected' : ''}">
+            ${renderCardImageOrSvg(card.id, fb, 'w-full h-full object-contain rounded-xl')}
+            <span class="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 max-w-[92%] truncate px-2 py-0.5 rounded-full bg-night-950/85 border border-gold-400/50 text-[10px] font-black text-white shadow-md tracking-tight">${def.name}</span>
           </button>
         `;
       }).join('');
@@ -2509,10 +2320,7 @@
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.handIdx);
           if (selectedHandIndex === idx) triggerPlaySelectedCard();
-          else {
-            selectedHandIndex = idx;
-            renderMyHand(currentRoom, me, isMyTurn);
-          }
+          else { selectedHandIndex = idx; renderMyHand(currentRoom, me, isMyTurn); }
         });
       });
     }
@@ -2523,10 +2331,8 @@
       if (!me) return;
       const card = me.hand[selectedHandIndex];
       if (!card) return;
-
       const needsTarget = ['witness', 'detective', 'hound', 'informant', 'trade'].includes(card.id);
       const targets = currentRoom.players.filter(p => p.id !== me.id && p.hand.length > 0);
-
       if (needsTarget && targets.length > 0) {
         openTargetSelectModal(card, selectedHandIndex, targets);
       } else {
@@ -2534,11 +2340,8 @@
         selectedHandIndex = null;
         $('selectedCardBar').classList.add('hidden');
         pendingActionLock = true;
-        try {
-          await playCardTransaction(me.id, idxToPlay, null);
-        } finally {
-          pendingActionLock = false;
-        }
+        try { await playCardTransaction(me.id, idxToPlay, null); }
+        finally { pendingActionLock = false; }
       }
     }
 
@@ -2548,17 +2351,10 @@
       $('actionModalDesc').textContent = def.desc;
       $('actionModalCancelBtn').classList.remove('hidden');
       $('actionModalCloseBtn').classList.add('hidden');
-
       $('actionModalBody').innerHTML = targets.map(t => {
         const col = getPlayerColor(currentRoom, t.id);
-        return `
-          <button data-target-id="${t.id}" class="w-full px-4 py-3 rounded-2xl bg-night-900 hover:bg-night-800 border-2 flex items-center justify-between text-left transition active:scale-95" style="border-color:${col.hex};">
-            ${renderPlayerPillHtml(currentRoom, t.id, t.name, 'sm')}
-            <span class="text-xs text-gold-300 font-bold">手札 ${t.hand.length}枚</span>
-          </button>
-        `;
+        return `<button data-target-id="${t.id}" class="w-full px-4 py-3 rounded-2xl bg-night-900 hover:bg-night-800 border-2 flex items-center justify-between text-left transition active:scale-95" style="border-color:${col.hex};">${renderPlayerPillHtml(currentRoom, t.id, t.name, 'sm')}<span class="text-xs text-gold-300 font-bold">手札 ${t.hand.length}枚</span></button>`;
       }).join('');
-
       $('actionModal').classList.remove('hidden');
 
       $('actionModalBody').querySelectorAll('button[data-target-id]').forEach(btn => {
@@ -2566,72 +2362,41 @@
           const tId = btn.dataset.targetId;
           const target = currentRoom.players.find(p => p.id === tId);
           const me = currentRoom.players.find(p => p.id === currentUser.uid);
-
-          // Step 2: 密告者・密偵は対象の裏向き手札から1枚手動選択
           if ((card.id === 'informant' || card.id === 'hound') && target && target.hand.length > 0) {
             openFaceDownCardPickerModal(card, handIndex, target);
             return;
           }
-
-          // Step 2: 闇取引は自分の残り手札から渡す1枚を手動選択
           if (card.id === 'trade' && me) {
             const remaining = me.hand.filter((_, i) => i !== handIndex);
             if (remaining.length > 0) {
-              openHandCardPickerModal(
-                `🤝 闇取引：${target.name} に渡すカードを選択`,
-                '相手に裏向きで渡す手札を1枚選んでください。',
-                remaining,
-                async (chosenCard) => {
-                  selectedHandIndex = null;
-                  $('selectedCardBar').classList.add('hidden');
-                  pendingActionLock = true;
-                  try {
-                    await playCardTransaction(currentUser.uid, handIndex, tId, null, chosenCard.uid);
-                  } finally {
-                    pendingActionLock = false;
-                  }
-                },
-                true
-              );
+              openHandCardPickerModal(`🤝 闇取引：${target.name} に渡すカードを選択`, '相手に裏向きで渡す手札を1枚選んでください。', remaining, async (chosen) => {
+                selectedHandIndex = null;
+                $('selectedCardBar').classList.add('hidden');
+                pendingActionLock = true;
+                try { await playCardTransaction(currentUser.uid, handIndex, tId, null, chosen.uid); }
+                finally { pendingActionLock = false; }
+              }, true);
               return;
             }
           }
-
           $('actionModal').classList.add('hidden');
           selectedHandIndex = null;
           $('selectedCardBar').classList.add('hidden');
           pendingActionLock = true;
-          try {
-            await playCardTransaction(currentUser.uid, handIndex, tId);
-          } finally {
-            pendingActionLock = false;
-          }
+          try { await playCardTransaction(currentUser.uid, handIndex, tId); }
+          finally { pendingActionLock = false; }
         });
       });
     }
 
-    // 対象の裏向き手札から1枚選ぶモーダル（密告者・密偵用）
     function openFaceDownCardPickerModal(card, handIndex, target) {
       const def = CARD_DEFS[card.id];
       $('actionModalTitle').textContent = `${def.name}：${target.name} の手札から1枚選択`;
-      $('actionModalDesc').textContent = card.id === 'informant'
-        ? '選んだ1枚は全員に公開（暴露）されます！'
-        : '選んだ1枚が「黒幕」なら即勝利！';
+      $('actionModalDesc').textContent = card.id === 'informant' ? '選んだ1枚は全員に公開（暴露）されます！' : '選んだ1枚が「黒幕」なら即勝利！';
       $('actionModalCancelBtn').classList.remove('hidden');
       $('actionModalCloseBtn').classList.add('hidden');
-
-      $('actionModalBody').innerHTML = `
-        <div class="flex flex-wrap justify-center gap-3 py-2">
-          ${target.hand.map((_, idx) => `
-            <button data-pick-idx="${idx}" class="group flex flex-col items-center gap-1.5 transition hover:-translate-y-1.5 active:scale-95">
-              ${renderCardBackHtml('w-20 h-28 rounded-xl border-2 border-gold-400/70 group-hover:border-gold-300 shadow-lg')}
-              <span class="px-2 py-0.5 rounded-full bg-night-900 border border-gold-500/40 text-[11px] font-black text-gold-300">${idx + 1}枚目</span>
-            </button>
-          `).join('')}
-        </div>
-      `;
+      $('actionModalBody').innerHTML = `<div class="flex flex-wrap justify-center gap-3 py-2">${target.hand.map((_, idx) => `<button data-pick-idx="${idx}" class="group flex flex-col items-center gap-1.5 transition hover:-translate-y-1.5 active:scale-95">${renderCardBackHtml('w-20 h-28 rounded-xl border-2 border-gold-400/70 shadow-lg')}<span class="px-2 py-0.5 rounded-full bg-night-900 border border-gold-500/40 text-[11px] font-black text-gold-300">${idx + 1}枚目</span></button>`).join('')}</div>`;
       $('actionModal').classList.remove('hidden');
-
       $('actionModalBody').querySelectorAll('button[data-pick-idx]').forEach(btn => {
         btn.addEventListener('click', async () => {
           const pickIdx = Number(btn.dataset.pickIdx);
@@ -2639,41 +2404,26 @@
           selectedHandIndex = null;
           $('selectedCardBar').classList.add('hidden');
           pendingActionLock = true;
-          try {
-            await playCardTransaction(currentUser.uid, handIndex, target.id, pickIdx);
-          } finally {
-            pendingActionLock = false;
-          }
+          try { await playCardTransaction(currentUser.uid, handIndex, target.id, pickIdx); }
+          finally { pendingActionLock = false; }
         });
       });
     }
-    // 自分の手札から1枚選ぶモーダル（闇取引・捜査会議用）
+
     function openHandCardPickerModal(title, desc, cards, onSelect, allowCancel = true) {
       $('actionModalTitle').textContent = title;
       $('actionModalDesc').textContent = desc;
       $('actionModalCancelBtn').classList.toggle('hidden', !allowCancel);
       $('actionModalCloseBtn').classList.add('hidden');
-
-      $('actionModalBody').innerHTML = `
-        <div class="flex flex-wrap justify-center gap-3 py-2">
-          ${cards.map(c => {
-            const def = CARD_DEFS[c.id];
-            const fb = `<div class="w-full h-full rounded-xl bg-gradient-to-b ${def.bgAccent} border-2 ${def.color} p-2 flex flex-col items-center justify-center"><div class="w-10 h-10">${CARD_SVGS[c.id]}</div><span class="text-xs font-black text-white mt-1">${def.name}</span></div>`;
-            return `
-              <button data-card-uid="${c.uid}" class="relative w-24 h-36 rounded-2xl transition hover:-translate-y-1.5 hover:ring-2 hover:ring-gold-300 active:scale-95">
-                ${renderCardImageOrSvg(c.id, fb, 'w-full h-full object-contain rounded-xl')}
-                <span class="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-night-950/90 border border-gold-400/50 text-[10px] font-black text-white whitespace-nowrap">${def.name}</span>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      `;
+      $('actionModalBody').innerHTML = `<div class="flex flex-wrap justify-center gap-3 py-2">${cards.map(c => {
+        const def = CARD_DEFS[c.id];
+        const fb = `<div class="w-full h-full rounded-xl bg-gradient-to-b ${def.bgAccent} border-2 ${def.color} p-2 flex flex-col items-center justify-center"><div class="w-10 h-10">${CARD_SVGS[c.id]}</div><span class="text-xs font-black text-white mt-1">${def.name}</span></div>`;
+        return `<button data-card-uid="${c.uid}" class="relative w-24 h-36 rounded-2xl transition hover:-translate-y-1.5 hover:ring-2 hover:ring-gold-300 active:scale-95">${renderCardImageOrSvg(c.id, fb, 'w-full h-full object-contain rounded-xl')}<span class="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-night-950/90 border border-gold-400/50 text-[10px] font-black text-white whitespace-nowrap">${def.name}</span></button>`;
+      }).join('')}</div>`;
       $('actionModal').classList.remove('hidden');
-
       $('actionModalBody').querySelectorAll('button[data-card-uid]').forEach(btn => {
         btn.addEventListener('click', async () => {
-          const uid = btn.dataset.cardUid;
-          const chosen = cards.find(c => c.uid === uid);
+          const chosen = cards.find(c => c.uid === btn.dataset.cardUid);
           if (!chosen) return;
           $('actionModal').classList.add('hidden');
           await onSelect(chosen);
@@ -2686,15 +2436,11 @@
       $('actionModalDesc').textContent = desc;
       $('actionModalCancelBtn').classList.add('hidden');
       $('actionModalCloseBtn').classList.remove('hidden');
-      $('actionModalBody').innerHTML = `
-        <div class="flex flex-wrap justify-center gap-3 py-2">
-          ${cardIds.map(cid => {
-            const def = CARD_DEFS[cid];
-            const fb = `<div class="w-full h-full rounded-xl bg-gradient-to-b ${def.bgAccent} border-2 ${def.color} p-2 flex flex-col items-center justify-center"><div class="w-12 h-12">${CARD_SVGS[cid]}</div><span class="text-xs font-black text-white mt-1">${def.name}</span></div>`;
-            return `<div class="relative w-24 h-36">${renderCardImageOrSvg(cid, fb, 'w-full h-full object-contain')}<span class="absolute bottom-1 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-night-950/90 border border-gold-400/50 text-[10px] font-black text-white whitespace-nowrap">${def.name}</span></div>`;
-          }).join('')}
-        </div>
-      `;
+      $('actionModalBody').innerHTML = `<div class="flex flex-wrap justify-center gap-3 py-2">${cardIds.map(cid => {
+        const def = CARD_DEFS[cid];
+        const fb = `<div class="w-full h-full rounded-xl bg-gradient-to-b ${def.bgAccent} border-2 ${def.color} p-2 flex flex-col items-center justify-center"><div class="w-12 h-12">${CARD_SVGS[cid]}</div><span class="text-xs font-black text-white mt-1">${def.name}</span></div>`;
+        return `<div class="relative w-24 h-36">${renderCardImageOrSvg(cid, fb, 'w-full h-full object-contain')}<span class="absolute bottom-1 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-night-950/90 border border-gold-400/50 text-[10px] font-black text-white whitespace-nowrap">${def.name}</span></div>`;
+      }).join('')}</div>`;
       $('actionModal').classList.remove('hidden');
     }
 
@@ -2703,22 +2449,17 @@
       $('resultTitle').textContent = isMastermindWin ? '🎩 黒幕陣営の勝利！' : '🔎 市民陣営の勝利！';
       $('resultReason').textContent = room.winReason;
 
-      // 最終的な黒幕プレイヤーを特定（場に出した人 or 手札に残っている人）
       const mastermindHolder = room.players.find(p => p.id === room.mastermindPlayerId)
-        || room.players.find(p => p.hand.some(c => c.id === 'mastermind'));
+        || room.players.find(p => p.hand && p.hand.some(c => c.id === 'mastermind'));
       const mastermindId = mastermindHolder ? mastermindHolder.id : null;
 
       const mastermindTeam = [];
       const citizenTeam = [];
       room.players.forEach(p => {
-        if (p.id === mastermindId || p.isMastermindSide) {
-          mastermindTeam.push(p);
-        } else {
-          citizenTeam.push(p);
-        }
+        if (p.id === mastermindId || p.isMastermindSide) mastermindTeam.push(p);
+        else citizenTeam.push(p);
       });
 
-      // 自分の勝敗バナー
       const amIMastermindSide = mastermindTeam.some(p => p.id === currentUser?.uid);
       const didIWin = (isMastermindWin && amIMastermindSide) || (!isMastermindWin && !amIMastermindSide);
       const banner = $('resultPersonalBanner');
@@ -2730,54 +2471,26 @@
         banner.className = 'mb-3 py-2.5 px-4 rounded-2xl border-2 border-crimson-500/70 bg-gradient-to-r from-crimson-950/90 via-night-900 to-crimson-950/90 text-crimson-300 font-black text-lg sm:text-xl tracking-wider shadow-lg';
       }
 
-      const buildTeamCard = (title, members, isWin, isEvilTeam) => {
-        const borderCls = isWin
-          ? 'border-2 border-gold-400 shadow-[0_0_24px_rgba(232,196,104,0.28)]'
-          : 'border border-slate-700/80 opacity-85';
-        const bgCls = isEvilTeam
-          ? 'bg-gradient-to-b from-crimson-950/80 to-night-950/95'
-          : 'bg-gradient-to-b from-sky-950/75 to-night-950/95';
+      const buildTeamCard = (title, members, isWin, isEvil) => {
+        const borderCls = isWin ? 'border-2 border-gold-400 shadow-[0_0_24px_rgba(232,196,104,0.28)]' : 'border border-slate-700/80 opacity-85';
+        const bgCls = isEvil ? 'bg-gradient-to-b from-crimson-950/80 to-night-950/95' : 'bg-gradient-to-b from-sky-950/75 to-night-950/95';
         const statusBadge = isWin
           ? '<span class="px-2.5 py-0.5 rounded-full bg-gold-400 text-night-950 text-xs font-black tracking-wider">🏆 WIN</span>'
           : '<span class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-400 text-xs font-black tracking-wider">💀 LOSE</span>';
-
-        const memberRows = members.map(p => {
+        const rows = members.map(p => {
           const isMe = p.id === currentUser?.uid;
           const isMaster = p.id === mastermindId;
           const roleBadge = isMaster
             ? '<span class="px-2 py-0.5 rounded-md bg-crimson-600/90 text-white text-[10px] font-black">🎩 黒幕</span>'
-            : (p.isMastermindSide
-              ? '<span class="px-2 py-0.5 rounded-md bg-rose-700/80 text-rose-100 text-[10px] font-black">👥 共犯者</span>'
-              : '<span class="px-2 py-0.5 rounded-md bg-sky-700/70 text-sky-100 text-[10px] font-black">🔎 市民</span>');
+            : (p.isMastermindSide ? '<span class="px-2 py-0.5 rounded-md bg-rose-700/80 text-rose-100 text-[10px] font-black">👥 共犯者</span>' : '<span class="px-2 py-0.5 rounded-md bg-sky-700/70 text-sky-100 text-[10px] font-black">🔎 市民</span>');
           const cardsText = p.hand.length > 0 ? p.hand.map(c => CARD_DEFS[c.id].name).join(' / ') : '（手札なし）';
-          return `
-            <div class="p-2.5 rounded-xl bg-black/40 border ${isMe ? 'border-gold-400/70' : 'border-white/10'}">
-              <div class="flex items-center justify-between gap-1.5 flex-wrap">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  ${renderPlayerPillHtml(room, p.id, p.name, 'sm')}
-                  ${isMe ? '<span class="px-1.5 py-0.5 rounded bg-gold-500/25 border border-gold-400/60 text-[10px] font-black text-gold-300">あなた</span>' : ''}
-                </div>
-                ${roleBadge}
-              </div>
-              <div class="text-[11px] text-slate-300 mt-1.5 pl-1">残り手札: <span class="text-gold-200 font-semibold">${cardsText}</span></div>
-            </div>
-          `;
+          return `<div class="p-2.5 rounded-xl bg-black/40 border ${isMe ? 'border-gold-400/70' : 'border-white/10'}"><div class="flex items-center justify-between gap-1.5 flex-wrap"><div class="flex items-center gap-1.5 flex-wrap">${renderPlayerPillHtml(room, p.id, p.name, 'sm')}${isMe ? '<span class="px-1.5 py-0.5 rounded bg-gold-500/25 border border-gold-400/60 text-[10px] font-black text-gold-300">あなた</span>' : ''}</div>${roleBadge}</div><div class="text-[11px] text-slate-300 mt-1.5 pl-1">残り手札: <span class="text-gold-200 font-semibold">${cardsText}</span></div></div>`;
         }).join('') || '<p class="text-xs text-slate-400 text-center py-2">該当なし</p>';
-
-        return `
-          <div class="rounded-2xl p-4 ${bgCls} ${borderCls}">
-            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/15">
-              <h3 class="text-sm sm:text-base font-black text-white">${title}</h3>
-              ${statusBadge}
-            </div>
-            <div class="space-y-2">${memberRows}</div>
-          </div>
-        `;
+        return `<div class="rounded-2xl p-4 ${bgCls} ${borderCls}"><div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/15"><h3 class="text-sm sm:text-base font-black text-white">${title}</h3>${statusBadge}</div><div class="space-y-2">${rows}</div></div>`;
       };
 
       const evilCard = buildTeamCard('🎩 黒幕陣営', mastermindTeam, isMastermindWin, true);
       const citizenCard = buildTeamCard('🔎 市民陣営', citizenTeam, !isMastermindWin, false);
-      // 勝利陣営を必ず先頭（左側／上側）に配置
       $('resultFactionsGrid').innerHTML = isMastermindWin ? (evilCard + citizenCard) : (citizenCard + evilCard);
 
       const isHost = room.hostId === currentUser?.uid || appMode === 'local';
@@ -2787,107 +2500,6 @@
       $('resultModal').classList.remove('hidden');
     }
 
-    // =========================================================
-    // 10. 接続・動作診断モーダル ＆ 6項目自動検証テスト
-    // =========================================================
-    function openDiagnosticsModal() {
-      const grid = $('diagStatusGrid');
-      const extra = $('diagExtraInfo');
-      const pngCount = imageStats.pngLoaded.size;
-      const fbCount = imageStats.svgFallback.size;
-      grid.innerHTML = `
-        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">動作モード</span><strong class="text-gold-300">${appMode.toUpperCase()}</strong></div>
-        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">Firebase状態</span><strong class="${appMode === 'online' ? 'text-emerald-300' : 'text-amber-300'}">${firebaseStatus}</strong></div>
-        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">認証UID</span><strong class="text-slate-200 font-mono text-[11px] break-all">${currentUser?.uid || '未発行'}</strong></div>
-        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">画像読込 (PNG / SVG)</span><strong class="text-sky-300">${pngCount}種 / ${fbCount}種</strong></div>
-      `;
-
-      const fbNames = Array.from(imageStats.svgFallback).map(id => CARD_DEFS[id]?.name || id);
-      const imgSummaryHtml = (pngCount === Object.keys(CARD_DEFS).length && fbNames.length === 0)
-        ? `<strong class="text-emerald-300">すべてPNG読込成功（全12種）</strong>`
-        : (fbNames.length > 0 ? `<strong class="text-amber-300">${fbNames.join('、')}</strong>` : `<span class="text-slate-400">確認中</span>`);
-
-      const fbDetailText = appMode === 'online'
-        ? `<strong class="text-emerald-300 font-mono">projectId: ${firebaseProjectId}</strong>`
-        : `<span class="text-amber-200 font-mono break-all">${firebaseErrorMsg || '未接続'}</span>`;
-
-      extra.innerHTML = `
-        <div class="p-3 rounded-2xl bg-night-950/80 border border-slate-700/70">
-          <span class="text-slate-400 block text-[10px] mb-1">Firebase詳細</span>
-          <div class="text-xs">${fbDetailText}</div>
-        </div>
-        <div class="p-3 rounded-2xl bg-night-950/80 border border-slate-700/70">
-          <span class="text-slate-400 block text-[10px] mb-1">SVGフォールバック中のカード</span>
-          <div class="text-xs">${imgSummaryHtml}</div>
-        </div>
-      `;
-      $('diagModal').classList.remove('hidden');
-    }
-
-    function runSelfTests() {
-      const results = [];
-      const add = (name, ok, detail) => results.push({ name, ok, detail });
-
-      try {
-        let allOk = true;
-        for (let n = 3; n <= 8; n++) {
-          const deck = generateDeckForPlayers(n);
-          const ids = deck.map(c => c.id);
-          if (deck.length !== n * 4 || !FIXED_BASE_CARDS.every(b => ids.includes(b))) allOk = false;
-        }
-        add('1. デッキ生成（3〜8人・固定4枚に予告状含む）', allOk, '全人数パターンで総枚数と必須4枚を確認');
-      } catch (e) { add('1. デッキ生成', false, e.message); }
-
-      const defKeys = Object.keys(CARD_DEFS);
-      const imgKeys = Object.keys(CARD_IMAGE_PATHS);
-      const svgKeys = Object.keys(CARD_SVGS);
-      const matchOk = defKeys.length === 12 && defKeys.every(k => imgKeys.includes(k) && svgKeys.includes(k));
-      add('2. カード定義・画像パス・SVG整合性（全12種）', matchOk, `全${defKeys.length}種の定義・画像・フォールバックSVGが一致`);
-
-      const r1 = isCardPlayable({ id: 'yokokujo' }, [{ id: 'yokokujo' }, { id: 'witness' }], 1);
-      const r2 = !isCardPlayable({ id: 'witness' }, [{ id: 'yokokujo' }, { id: 'witness' }], 1);
-      const r3 = !isCardPlayable({ id: 'mastermind' }, [{ id: 'mastermind' }, { id: 'alibi' }], 2);
-      const r4 = isCardPlayable({ id: 'mastermind' }, [{ id: 'mastermind' }], 5);
-      const r5 = !evaluateDetectiveAccusation([{ id: 'mastermind' }, { id: 'alibi' }]);
-      const r6 = evaluateDetectiveAccusation([{ id: 'mastermind' }, { id: 'citizen' }]);
-      add('3. コアルール判定（予告状・黒幕・鉄壁の証拠）', r1 && r2 && r3 && r4 && r5 && r6, '全6パターンの判定が正常');
-
-      const mockPlayers = [{ hand: [] }, { hand: [{ id: 'citizen' }] }, { hand: [] }];
-      const nextIdx = getNextActivePlayerIndex(mockPlayers, 1);
-      add('4. ターン進行＆手札0スキップ', nextIdx === 1, '手札があるプレイヤーへ正しく遷移');
-
-      const aiRoom = makeNewRoomObj('TEST', 'P1');
-      aiRoom.players.push({ id: 'b1', name: 'B1', isBot: true, hand: [], isMastermindSide: false });
-      aiRoom.players.push({ id: 'b2', name: 'B2', isBot: true, hand: [], isMastermindSide: false });
-      dealGameIntoRoom(aiRoom);
-      const starter = aiRoom.players[aiRoom.currentTurnIndex];
-      const act = decideBotMainAction(starter, aiRoom);
-      add('5. 推理AI初手決定（予告状強制）', Boolean(act && starter.hand[act.cardIndex]?.id === 'yokokujo'), '初ターンに予告状を正しく選択');
-
-      let simOk = true;
-      for (let step = 0; step < 6; step++) {
-        const p = aiRoom.players[aiRoom.currentTurnIndex];
-        const a = decideBotMainAction(p, aiRoom);
-        if (!a) { simOk = false; break; }
-        p.hand.splice(a.cardIndex, 1);
-        const nxt = getNextActivePlayerIndex(aiRoom.players, aiRoom.currentTurnIndex);
-        if (nxt === -1) break;
-        aiRoom.currentTurnIndex = nxt;
-        aiRoom.turnNumber++;
-      }
-
-      // クリア済み対象への再指名回避テスト
-      const clearTestRoom = makeNewRoomObj('CLR', 'P1');
-      clearTestRoom.players.push({ id: 'b1', name: 'B1', isBot: true, hand: [{ uid: 'd1', id: 'detective' }], isMastermindSide: false });
-      clearTestRoom.players.push({ id: 'b2', name: 'B2', isBot: true, hand: [{ uid: 'c1', id: 'citizen' }], isMastermindSide: false });
-      clearTestRoom.players[0].hand = [{ uid: 'c0', id: 'citizen' }];
-      clearTestRoom.turnNumber = 4;
-      delete botMemories['b1'];
-      updateAllBotMemoriesFromEvent(clearTestRoom, { cardId: 'detective', actorId: 'b2', targetId: clearTestRoom.players[0].id, caughtMastermind: false });
-      const b1Act = decideBotMainAction(clearTestRoom.players[1], clearTestRoom);
-      const avoidedCleared = Boolean(b1Act && b1Act.targetId === 'b2');
-
-      add('6. AI連続進行＆容疑除外（再指名防止）', simOk && avoidedCleared, avoidedCleared ? '6ターン連続進行＋容疑が晴れた相手の再指名回避を確認' : '容疑除外ロジックに不備あり');
     function populateRulesCards() {
       $('rulesCardsGrid').innerHTML = Object.values(CARD_DEFS).map(def => `
         <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-night-950/80 border border-slate-700/70">
@@ -2901,7 +2513,100 @@
     }
 
     // =========================================================
-    // 11. イベントリスナー登録
+    // 10. 接続・動作診断モーダル ＆ 6項目自動検証テスト
+    // =========================================================
+    function openDiagnosticsModal() {
+      const pngCount = imageStats.pngLoaded.size;
+      const fbCount = imageStats.svgFallback.size;
+      $('diagStatusGrid').innerHTML = `
+        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">動作モード</span><strong class="text-gold-300">${appMode.toUpperCase()}</strong></div>
+        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">Firebase状態</span><strong class="${appMode === 'online' ? 'text-emerald-300' : 'text-amber-300'}">${firebaseStatus}</strong></div>
+        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">認証UID</span><strong class="text-slate-200 font-mono text-[11px] break-all">${currentUser?.uid || '未発行'}</strong></div>
+        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">画像読込 (PNG / SVG)</span><strong class="text-sky-300">${pngCount}種 / ${fbCount}種</strong></div>
+      `;
+      const fbNames = Array.from(imageStats.svgFallback).map(id => CARD_DEFS[id]?.name || id);
+      const imgSummary = (pngCount === Object.keys(CARD_DEFS).length && fbNames.length === 0)
+        ? '<strong class="text-emerald-300">すべてPNG読込成功（全12種）</strong>'
+        : (fbNames.length > 0 ? `<strong class="text-amber-300">${fbNames.join('、')}</strong>` : '<span class="text-slate-400">確認中</span>');
+      const fbDetail = appMode === 'online'
+        ? `<strong class="text-emerald-300 font-mono">projectId: ${firebaseProjectId}</strong>`
+        : `<span class="text-amber-200 font-mono break-all">${firebaseErrorMsg || '未接続'}</span>`;
+      $('diagExtraInfo').innerHTML = `
+        <div class="p-3 rounded-2xl bg-night-950/80 border border-slate-700/70"><span class="text-slate-400 block text-[10px] mb-1">Firebase詳細</span><div class="text-xs">${fbDetail}</div></div>
+        <div class="p-3 rounded-2xl bg-night-950/80 border border-slate-700/70"><span class="text-slate-400 block text-[10px] mb-1">SVGフォールバック中のカード</span><div class="text-xs">${imgSummary}</div></div>
+      `;
+      $('diagModal').classList.remove('hidden');
+    }
+
+    function runSelfTests() {
+      const results = [];
+      const add = (name, ok, detail) => results.push({ name, ok, detail });
+
+      try {
+        let ok = true;
+        for (let n = 3; n <= 8; n++) {
+          const deck = generateDeckForPlayers(n);
+          const ids = deck.map(c => c.id);
+          if (deck.length !== n * 4 || !FIXED_BASE_CARDS.every(b => ids.includes(b))) ok = false;
+        }
+        add('1. デッキ生成（3〜8人・固定4枚に予告状含む）', ok && RANDOM_POOL_COUNTS.witness === 2, '全人数パターンで総枚数・必須4枚・監視員ランダム枠を確認');
+      } catch (e) { add('1. デッキ生成', false, e.message); }
+
+      const defKeys = Object.keys(CARD_DEFS);
+      const matchOk = defKeys.length === 12 && defKeys.every(k => CARD_IMAGE_PATHS[k] && CARD_SVGS[k]);
+      add('2. カード定義・画像パス・SVG整合性（全12種）', matchOk, `全${defKeys.length}種の定義・画像・SVGが一致`);
+
+      const r1 = isCardPlayable({ id: 'yokokujo' }, [{ id: 'yokokujo' }, { id: 'witness' }], 1);
+      const r2 = !isCardPlayable({ id: 'witness' }, [{ id: 'yokokujo' }, { id: 'witness' }], 1);
+      const r3 = !isCardPlayable({ id: 'mastermind' }, [{ id: 'mastermind' }, { id: 'alibi' }], 2);
+      const r4 = isCardPlayable({ id: 'mastermind' }, [{ id: 'mastermind' }], 5);
+      const r5 = !evaluateDetectiveAccusation([{ id: 'mastermind' }, { id: 'alibi' }]);
+      const r6 = evaluateDetectiveAccusation([{ id: 'mastermind' }, { id: 'citizen' }]);
+      add('3. コアルール判定（予告状・黒幕・鉄壁の証拠）', r1 && r2 && r3 && r4 && r5 && r6, '全6パターンの判定が正常');
+
+      const nextIdx = getNextActivePlayerIndex([{ hand: [] }, { hand: [{ id: 'citizen' }] }, { hand: [] }], 1);
+      add('4. ターン進行＆手札0スキップ', nextIdx === 1, '手札があるプレイヤーへ正しく遷移');
+
+      const aiRoom = makeNewRoomObj('TEST', 'P1');
+      aiRoom.players.push({ id: 'b1', name: 'B1', isBot: true, hand: [], isMastermindSide: false });
+      aiRoom.players.push({ id: 'b2', name: 'B2', isBot: true, hand: [], isMastermindSide: false });
+      dealGameIntoRoom(aiRoom);
+      const starter = aiRoom.players[aiRoom.currentTurnIndex];
+      const act = decideBotMainAction(starter, aiRoom);
+
+      const clearRoom = makeNewRoomObj('CLR', 'P1');
+      clearRoom.players[0].hand = [{ uid: 'c0', id: 'citizen' }];
+      clearRoom.players.push({ id: 'b1', name: 'B1', isBot: true, hand: [{ uid: 'd1', id: 'detective' }], isMastermindSide: false });
+      clearRoom.players.push({ id: 'b2', name: 'B2', isBot: true, hand: [{ uid: 'c1', id: 'citizen' }], isMastermindSide: false });
+      clearRoom.turnNumber = 4;
+      delete botMemories['b1'];
+      updateAllBotMemoriesFromEvent(clearRoom, { cardId: 'detective', actorId: 'b2', targetId: clearRoom.players[0].id, caughtMastermind: false });
+      const b1Act = decideBotMainAction(clearRoom.players[1], clearRoom);
+      add('5. AI初手＆容疑除外（再指名防止）', Boolean(act && starter.hand[act.cardIndex]?.id === 'yokokujo' && b1Act?.targetId === 'b2'), '予告状強制＆シロ判定済みの再指名回避を確認');
+
+      let simOk = true;
+      for (let step = 0; step < 6; step++) {
+        const p = aiRoom.players[aiRoom.currentTurnIndex];
+        const a = decideBotMainAction(p, aiRoom);
+        if (!a) { simOk = false; break; }
+        p.hand.splice(a.cardIndex, 1);
+        const nxt = getNextActivePlayerIndex(aiRoom.players, aiRoom.currentTurnIndex);
+        if (nxt === -1) break;
+        aiRoom.currentTurnIndex = nxt;
+        aiRoom.turnNumber++;
+      }
+      add('6. ボット連続進行シミュレーション（6ターン）', simOk, 'フリーズ・エラーなしで連続進行');
+
+      $('selfTestResults').innerHTML = results.map(r => `
+        <div class="p-3 rounded-xl border ${r.ok ? 'bg-emerald-950/50 border-emerald-500/40' : 'bg-crimson-950/60 border-crimson-500/60'} flex items-start gap-2.5">
+          <span class="text-base">${r.ok ? '✅' : '❌'}</span>
+          <div><p class="font-bold text-white">${r.name}</p><p class="text-xs text-slate-300 mt-0.5">${r.detail}</p></div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 11. イベントリスナー登録 ＆ 起動処理
     // =========================================================
     $('startOfflineModeBtn').addEventListener('click', enterOfflineMode);
     $('retryAuthBtn').addEventListener('click', initFirebaseWithTimeout);
@@ -2910,8 +2615,7 @@
     $('createRoomBtn').addEventListener('click', async () => {
       const code = Math.random().toString(36).substring(2, 6).toUpperCase();
       const nick = ($('nicknameInput').value || '').trim() || '捜査官';
-      const room = makeNewRoomObj(code, nick);
-      await writeRoomState(code, room);
+      await writeRoomState(code, makeNewRoomObj(code, nick));
       subscribeToRoom(code);
     });
 
@@ -2945,11 +2649,7 @@
       await mutateRoomState(currentRoomCode, (room) => {
         if (room.players.length >= 8) return null;
         const botNum = room.players.filter(p => p.isBot).length + 1;
-        room.players.push({
-          id: `bot_${botNum}_${Date.now()}`,
-          name: BOT_NAMES[(botNum - 1) % BOT_NAMES.length],
-          isBot: true, hand: [], isMastermindSide: false
-        });
+        room.players.push({ id: `bot_${botNum}_${Date.now()}`, name: BOT_NAMES[(botNum - 1) % BOT_NAMES.length], isBot: true, hand: [], isMastermindSide: false });
         return room;
       });
     });
@@ -2958,10 +2658,8 @@
       if (!currentRoomCode) return;
       lastAnimatedSeq = 0;
       activeInterruptKey = null;
-      await mutateRoomState(currentRoomCode, (room) => {
-        if (room.players.length < 3) return null;
-        return dealGameIntoRoom(room);
-      });
+      Object.keys(botMemories).forEach(k => delete botMemories[k]);
+      await mutateRoomState(currentRoomCode, (room) => room.players.length >= 3 ? dealGameIntoRoom(room) : null);
     });
 
     $('leaveRoomBtn').addEventListener('click', () => {
@@ -2981,6 +2679,7 @@
       lastAnimatedSeq = 0;
       activeInterruptKey = null;
       clearTableFx();
+      Object.keys(botMemories).forEach(k => delete botMemories[k]);
       $('resultModal').classList.add('hidden');
       await mutateRoomState(currentRoomCode, (room) => dealGameIntoRoom(room));
     });
@@ -2999,7 +2698,6 @@
       if (currentRoom) renderGame(currentRoom);
     });
     $('confirmPlayCardBtn').addEventListener('click', triggerPlaySelectedCard);
-
     $('actionModalCancelBtn').addEventListener('click', () => $('actionModal').classList.add('hidden'));
     $('actionModalCloseBtn').addEventListener('click', () => $('actionModal').classList.add('hidden'));
 
