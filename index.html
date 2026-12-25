@@ -1617,12 +1617,23 @@
           else if (cid === 'witness') score = 68;
           else if (cid === 'detective' || cid === 'hound') score = 48;
         } else {
-          // （hound / detective / witness / informant / citizen / accomplice はそのまま）
+          if (cid === 'hound') {
+            score = knowsMastermindWithAlibi ? 98 : (mem.knownMastermindId ? 92 : (isEarlyNoClue ? 18 : 76));
+          } else if (cid === 'detective') {
+            // 確定黒幕が鉄壁の証拠持ちなら待機（優先度大幅ダウン）、序盤の根拠なしも温存
+            if (hasClearTarget) score = 98;
+            else if (knowsMastermindWithAlibi) score = 5;
+            else if (isEarlyNoClue) score = 8;
+            else score = (turn >= 4 || allTargets.some(t => t.hand.length <= 2)) ? 82 : 25;
+          } else if (cid === 'witness') score = 86;
+          else if (cid === 'informant') score = 80;
+          else if (cid === 'citizen') score = 62;
+          else if (cid === 'accomplice') score = turn >= 5 ? 76 : 10;
           else if (cid === 'trade' || cid === 'meeting' || cid === 'rumor') score = canSwapCard ? 45 : 15;
         }
         if (score > bestScore) { bestScore = score; bestItem = item; }
-      return buildDecision(bestItem);
       }
+      return buildDecision(bestItem);
     }
     
     function decideBotMainAction(botPlayer, roomState) {
