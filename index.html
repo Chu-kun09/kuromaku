@@ -2252,7 +2252,7 @@
         if (intr.participants.every(pid => Boolean(intr.submissions[pid]))) {
           const isRumor = intr.type === 'rumor';
           const rumorTransfers = isRumor ? executeRumorPass(room, intr.participants, intr.submissions) : null;
-          else executeMeetingShuffle(room, intr.participants, intr.submissions);
+          if (!isRumor) executeMeetingShuffle(room, intr.participants, intr.submissions);
 
           const evPayload = {
             cardId: isRumor ? 'rumor' : 'meeting',
@@ -2260,7 +2260,8 @@
             actorName: intr.actorName,
             targetId: null,
             targetName: null,
-            participants: [...intr.participants]
+            participants: [...intr.participants],
+            rumorTransfers
           };
           const actorIdx = intr.actorIdx;
           room.pendingInterrupt = null;
