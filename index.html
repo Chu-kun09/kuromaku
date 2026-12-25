@@ -2374,11 +2374,11 @@
             html.appendChild(ring);
 
             const badge = document.createElement('div');
-            badge.className = `absolute fx-pop-badge px-3.5 py-1 rounded-full text-xs sm:text-sm font-black text-white border-2 shadow-2xl whitespace-nowrap ${ev.caughtMastermind ? 'bg-crimson-700 border-gold-300' : 'bg-slate-800 border-slate-400'}`;
+           badge.className = `absolute fx-pop-badge px-3.5 py-1 rounded-full text-xs sm:text-sm font-black text-white border-2 shadow-2xl whitespace-nowrap ${ev.cardId === 'hound' ? 'bg-blue-900 border-sky-300' : (ev.caughtMastermind ? 'bg-crimson-700 border-gold-300' : 'bg-slate-800 border-slate-400')}`;
             badge.style.cssText = `left:${to.x}px; top:${Math.max(38, to.y - 52)}px; --fx-duration:${Math.max(850, totalMs - travelMs)}ms;`;
-            badge.textContent = ev.caughtMastermind
-              ? (ev.cardId === 'hound' ? '🎯 密偵ロックオン！' : '🎯 指名！')
-              : '💨 ハズレ…（シロまたは鉄壁の証拠）';
+            badge.textContent = ev.cardId === 'hound'
+              ? '🎲 ランダム1枚を抽出中…'
+              : (ev.caughtMastermind ? '🎯 指名！' : '💨 ハズレ…（シロまたは鉄壁の証拠）');
             html.appendChild(badge);
           }
 
@@ -2644,8 +2644,6 @@
         $('cutinFlowBar').innerHTML = `${actorPill}<span class="px-2.5 py-0.5 rounded-full bg-black/60 border border-gold-400/50 text-[11px] font-black text-gold-300">${def.actionLabel}</span>`;
       }
 
-      $('cutinArtWrap').innerHTML = renderCardFaceInnerHtml(def.id, 'cutin');
-
       const extraWrap = $('cutinExtraArtWrap');
       extraWrap.innerHTML = '';
       extraWrap.classList.add('hidden');
@@ -2685,12 +2683,143 @@
       await sleep(durationMs);
       overlay.classList.add('hidden');
     }
+async function playRandomPickRevealAsync(room, ev, durationMs) {
+      const def = CARD_DEFS[ev.cardId];
+      const revDef = CARD_DEFS[ev.revealedCardId];
+      if (!def || !revDef) return;
 
-    async function runEventPresentationSequence(room, ev, onComplete) {
+      const overlay = $('cutinOverlay');
+      const box = $('cutinCardBox');
+      const artWrap = $('cutinArtWrap');
+      const extraWrap = $('cutinExtraArtWrap');
+      const statusPill = $('cutinStatusPill');
+      const target = room.players.find(p => p.id === ev.targetId);
+      const cardCount = Math.max(1, target?.hand?.length || 1);
+      const isHound = ev.cardId === 'hound';
+      const chosenIdx = (typeof ev.pickedIndex === 'number' && ev.pickedIndex >= 0 && ev.pickedIndex < cardCount)
+        ? ev.pickedIndex
+        : Math.floor(Math.random() * cardCount);
+
+      // 抽選中にフェードアウトしないよう cutin-animate を外して表示
+      box.className = `relative z-10 w-full max-w-md rounded-3xl p-5 sm:p-6 border-2 text-center shadow-2xl overflow-hidden ${def.cutinTheme}`;
+      box.style.opacity = '1';
+      box.style.transform = 'scale(1)';
+
+      const actorPill = renderPlayerPillHtml(room, ev.actorId, ev.actorName, 'lg');
+      const targetPill = ev.targetId && ev.targetName
+        ? renderPlayerPillHtml(room, ev.targetId, ev.targetName, 'lg')
+        : '';
+      $('cutinFlowBar').innerHTML = targetPill
+        ? `${actorPill}<span class="px-2.5 py-0.5 rounded-full bg-black/60 border border-gold-400/50 text-[11px] font-black text-gold-300">${def.actionLabel} ➔</span>${targetPill}`
+        : `${actorPill}<span class="px-2.5 py-0.5 rounded-full bg-black/60 border border-gold-400/50 text-[11px] font-black text-gold-300">${def.actionLabel}</span>`;
+
+      extraWrap.innerHTML = '';
+      extraWrap.classList.add('hidden');
+      extraWrap.classList.remove('flex');
+      statusPill.className = 'hidden';
+
+      $('cutinSubText').textContent = isHound ? '🎲 密偵：ランダムで1枚を調査中…' : '🎲 密告者：ランダムで1枚を暴露中…';
+      $('cutinCardName').textContent = cardCount === 1 ? '残り1枚をめくります…' : `手札 ${cardCount}枚 から1枚を抽選中…`;
+      $('cutinBanner').textContent = 'どのカードがめくられるか…';
+
+      // 相手の手札枚数ぶん裏向きカードを並べる
+      artWrap.className = 'w-full min-h-[176px] sm:min-h-[208px] flex items-center justify-center gap-2 flex-wrap';
+      artWrap.style.transition = '';
+      artWrap.style.transform = '';
+      artWrap.innerHTML = Array.from({ length: cardCount }).map((_, i) => `
+        <div data-pick-idx="${i}" class="w-14 h-20 sm:w-20 sm:h-28 rounded-xl transition-all duration-150 overflow-hidden shadow-lg border-2 border-gold-500/40" style="opacity:0.7;">
+          ${renderCardBackHtml('w-full h-full block')}
+        </div>
+      `).join('');
+
+      overlay.classList.remove('hidden');
+
+      // 抽選ルーレット（だんだんゆっくり止まる）
+      const cardEls = Array.from(artWrap.querySelectorAll('[data-pick-idx]'));
+      const totalSteps = cardCount === 1 ? 1 : Math.min(10, Math.max(6, cardCount * 2 + 2));
+      let prevIdx = -1;
+
+      for (let step = 0; step < totalSteps; step++) {
+        let activeIdx;
+        if (step === totalSteps - 1) {
+          activeIdx = chosenIdx;
+        } else {
+          do {
+            activeIdx = Math.floor(Math.random() * cardCount);
+          } while (cardCount >= 2 && activeIdx === prevIdx);
+        }
+        prevIdx = activeIdx;
+
+        cardEls.forEach((el, i) => {
+          if (i === activeIdx) {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(-10px) scale(1.12)';
+            el.style.borderColor = '#fae39c';
+            el.style.boxShadow = '0 0 22px rgba(250, 227, 156, 0.9)';
+          } else {
+            el.style.opacity = step === totalSteps - 1 ? '0.28' : '0.6';
+            el.style.transform = step === totalSteps - 1 ? 'scale(0.88)' : 'scale(0.96)';
+            el.style.borderColor = 'rgba(201, 158, 50, 0.35)';
+            el.style.boxShadow = '';
+          }
+        });
+
+        await sleep(step === totalSteps - 1 ? 480 : (85 + step * 18));
+      }
+
+      // 選ばれた1枚を大きく裏向き表示 → フリップして公開
+      artWrap.className = 'w-32 h-44 sm:w-36 sm:h-52 rounded-2xl flex items-center justify-center mx-auto overflow-hidden border-2 border-gold-300 shadow-2xl';
+      artWrap.style.transition = 'transform 0.18s ease-in';
+      artWrap.style.transform = 'scaleX(1)';
+      artWrap.innerHTML = renderCardBackHtml('w-full h-full block');
+      await sleep(80);
+
+      artWrap.style.transform = 'scaleX(0)';
+      await sleep(180);
+
+      artWrap.className = 'w-32 h-44 sm:w-36 sm:h-52 rounded-2xl flex items-center justify-center mx-auto';
+      artWrap.innerHTML = renderCardFaceInnerHtml(ev.revealedCardId, 'cutin');
+      $('cutinSubText').textContent = isHound ? '🐕 密偵の調査結果（全員に公開）' : '📢 密告者による暴露（全員に公開）';
+      $('cutinCardName').textContent = revDef.name;
+      $('cutinBanner').textContent = ev.summary;
+
+      if (isHound) {
+        if (ev.caughtMastermind) {
+          statusPill.textContent = '🎯 当たり！黒幕を引き当てた！';
+          statusPill.className = 'mt-2 inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow-lg bg-crimson-700 border border-gold-300 text-white';
+        } else {
+          statusPill.textContent = '💨 ハズレ…（めくれた1枚を全員に公開）';
+          statusPill.className = 'mt-2 inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow-lg bg-slate-900/90 border border-sky-400 text-sky-200';
+        }
+      }
+
+      artWrap.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)';
+      artWrap.style.transform = 'scaleX(1)';
+      $('tableStage').classList.add('shake-impact');
+      setTimeout(() => $('tableStage').classList.remove('shake-impact'), 350);
+
+      const revealHoldMs = (isHound && ev.caughtMastermind) ? Math.min(1200, Math.max(850, durationMs * 0.65)) : durationMs;
+      await sleep(revealHoldMs);
+
+      overlay.classList.add('hidden');
+      box.style.opacity = '';
+      box.style.transform = '';
+      artWrap.style.transition = '';
+      artWrap.style.transform = '';
+      artWrap.className = 'w-32 h-44 sm:w-36 sm:h-52 rounded-2xl flex items-center justify-center';
+    }
+    
+ async function runEventPresentationSequence(room, ev, onComplete) {
       isAnimatingTurn = true;
       const preset = SPEED_PRESETS[currentSpeed] || SPEED_PRESETS.slow;
       try {
-        if ((ev.cardId === 'detective' || ev.cardId === 'hound') && ev.targetId) {
+        if (ev.cardId === 'hound' && ev.targetId && ev.revealedCardId) {
+          await playAccusationBeamAsync(room, ev, preset.beamMs, 0);
+          await playRandomPickRevealAsync(room, ev, preset.cutinMs);
+          if (ev.caughtMastermind) {
+            await playClimaxOverlayAsync(room, ev, preset.climaxMs);
+          }
+        } else if (ev.cardId === 'detective' && ev.targetId) {
           const holdMs = ev.caughtMastermind ? preset.pauseAfterBeamMs : 0;
           await playAccusationBeamAsync(room, ev, preset.beamMs, holdMs);
           if (ev.caughtMastermind) {
@@ -2698,13 +2827,16 @@
           } else {
             await playStandardCutinAsync(room, ev, preset.cutinMs);
           }
+        } else if (ev.cardId === 'informant' && ev.targetId && ev.revealedCardId) {
+          await playRandomPickRevealAsync(room, ev, preset.cutinMs);
+          await playPeekOrExposeTableEffectAsync(room, ev, preset.fxMs);
         } else if (ev.cardId === 'mastermind' && ev.isGameEnd) {
           await playClimaxOverlayAsync(room, ev, preset.climaxMs);
         } else {
           await playStandardCutinAsync(room, ev, preset.cutinMs);
-          if ((ev.cardId === 'witness' || ev.cardId === 'informant') && ev.targetId) {
+          if (ev.cardId === 'witness' && ev.targetId) {
             await playPeekOrExposeTableEffectAsync(room, ev, preset.fxMs);
-         } else if (ev.cardId === 'trade' && ev.targetId && ev.tradeExecuted) {
+          } else if (ev.cardId === 'trade' && ev.targetId && ev.tradeExecuted) {
             await playTradeTableEffectAsync(room, ev, preset.fxMs);
           } else if (ev.cardId === 'rumor' && ev.participants?.length >= 2) {
             await playRumorCircularEffectAsync(room, ev, preset.fxMs);
