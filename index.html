@@ -1604,22 +1604,21 @@
         let score = 20 + Math.random() * 6;
         const canSwapCard = hand.length >= 2; // ラスト1枚だと闇取引・捜査会議は不発
 
-        if (botPlayer.isMastermindSide && !hasMastermind) {
+       if (botPlayer.isMastermindSide && !hasMastermind) {
           if (cid === 'detective' || cid === 'hound') score = 58;
           else if (cid === 'witness') score = 68;
-          else if (cid === 'rumor' || (cid === 'meeting' && canSwapCard)) score = 55;
+          else if ((cid === 'rumor' || cid === 'meeting') && canSwapCard) score = 55;
           else if (cid === 'citizen') score = 48;
         } else if (hasMastermind) {
           if (cid === 'alibi') score = -40;
-          // 自分が黒幕バレしている場合は、手放し系カードを最優先
-          else if (mem.isExposed && ((cid === 'trade' && canSwapCard) || cid === 'rumor' || (cid === 'meeting' && canSwapCard))) score = 96;
-          else if (!hasAlibi && ((cid === 'trade' && canSwapCard) || cid === 'rumor' || (cid === 'meeting' && canSwapCard))) score = 80;
+          else if (mem.isExposed && canSwapCard && (cid === 'trade' || cid === 'rumor' || cid === 'meeting')) score = 96;
+          else if (!hasAlibi && canSwapCard && (cid === 'trade' || cid === 'rumor' || cid === 'meeting')) score = 80;
           else if (cid === 'citizen') score = 72;
           else if (cid === 'witness') score = 68;
           else if (cid === 'detective' || cid === 'hound') score = 48;
         } else {
-          if (cid === 'hound') {
-            score = knowsMastermindWithAlibi ? 98 : (mem.knownMastermindId ? 92 : (isEarlyNoClue ? 18 : 76));
+          // （hound / detective / witness / informant / citizen / accomplice はそのまま）
+          if (cid === 'trade' || cid === 'meeting' || cid === 'rumor') score = canSwapCard ? 45 : 15;
           } else if (cid === 'detective') {
             // 確定黒幕が鉄壁の証拠持ちなら待機（優先度大幅ダウン）、序盤の根拠なしも温存
             if (hasClearTarget) score = 98;
@@ -2266,7 +2265,7 @@
           }
         } else if (card.id === 'rumor') {
           const active = room.players.filter(p => p.hand.length > 0);
-          if (active.length >= 2) {
+          if (actor.hand.length > 0 && active.length >= 2) {
             const submissions = {};
             const neededIds = [];
             const participants = active.map(p => p.id);
@@ -2295,9 +2294,9 @@
             evPayload.participants = participants;
             summary = `💬 ${actor.name} が「噂話」を発動！全員が選んだ1枚を左隣へ渡した。`;
           } else {
-            summary = `💬 ${actor.name} が「噂話」を出したが、手札があるプレイヤーが足りなかった。`;
-          }
-       } else if (card.id === 'meeting') {
+           summary = `💬 ${actor.name} が「噂話」を出したが、自分の残り手札がない（または参加人数不足）ため不発になった。`;
+          } 
+    } else if (card.id === 'meeting') {
           const active = room.players.filter(p => p.hand.length > 0);
           if (actor.hand.length > 0 && active.length >= 2) {
             const submissions = {};
