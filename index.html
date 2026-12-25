@@ -2019,23 +2019,29 @@
               summary = `🔎 ${actor.name} が ${target.name} を捜査したが、ハズレ…（シロまたは鉄壁の証拠）`;
             }
           }
-        } else if (card.id === 'hound') {
+       } else if (card.id === 'hound') {
           if (target && target.hand.length > 0) {
-            const caught = evaluateHoundAccusation(target.hand);
+            const pickIdx = Math.floor(Math.random() * target.hand.length);
+            const pickedCard = target.hand[pickIdx];
+            const caught = pickedCard.id === 'mastermind';
             evPayload.caughtMastermind = caught;
+            evPayload.revealedCardId = pickedCard.id;
             if (caught) {
               room.status = 'finished';
               room.winnerSide = 'hound_solo';
               room.winnerActorId = actor.id;
               room.mastermindPlayerId = target.id;
               room.finalAiReasoning = aiReasoning || null;
-              room.winReason = `${actor.name} の「密偵」が ${target.name} の「黒幕」を発見！（鉄壁の証拠を貫通・単独勝利）`;
+              room.winReason = `${actor.name} の「密偵」が ${target.name} の手札から「黒幕」を引き当てた！（単独勝利）`;
               summary = `🐕 ${actor.name} の「密偵」が ${target.name} の「黒幕」を発見！${actor.name} の単独勝利！`;
               evPayload.isGameEnd = true;
               evPayload.winnerSide = 'hound_solo';
             } else {
-              summary = `🐕 ${actor.name} が ${target.name} に「密偵」を放ったが、ハズレ…（黒幕ではなかった）`;
+              const pickedDef = CARD_DEFS[pickedCard.id];
+              summary = `🐕 ${actor.name} が ${target.name} に「密偵」を放ったが、めくれたのは「${pickedDef.name}」だった！（全員に公開）`;
             }
+          } else {
+            summary = `🐕 ${actor.name} が「密偵」を出したが、対象の手札がなかった。`;
           }
         } else if (card.id === 'trade') {
           if (target && actor.hand.length > 0 && target.hand.length > 0) {
@@ -2046,6 +2052,7 @@
             const tCard = target.hand.splice(tIdx, 1)[0];
             actor.hand.push(tCard);
             target.hand.push(aCard);
+            evPayload.tradeExecuted = true;
             evPayload.tradeDetails = { actorCardId: aCard.id, targetCardId: tCard.id };
             summary = `🤝 ${actor.name} と ${target.name} が「闇取引」で手札を1枚交換した。`;
           } else {
@@ -2084,15 +2091,15 @@
           } else {
             summary = `💬 ${actor.name} が「噂話」を出したが、手札があるプレイヤーが足りなかった。`;
           }
-        } else if (card.id === 'meeting') {
+       } else if (card.id === 'meeting') {
           const active = room.players.filter(p => p.hand.length > 0);
-          if (active.length >= 2) {
+          if (actor.hand.length > 0 && active.length >= 2) {
             const submissions = {};
             const neededIds = [];
             const participants = active.map(p => p.id);
             active.forEach(p => {
               if (p.isBot) {
-                const picked = chooseBotGiveCard(p);
+                const picked = chooseBotGiveCard(p, null, getBotMemory(p.id, room.players));
                 if (picked) submissions[p.id] = picked.uid;
               } else {
                 neededIds.push(p.id);
@@ -2115,10 +2122,10 @@
             evPayload.participants = participants;
             summary = `📋 ${actor.name} が「捜査会議」を発動！全員が1枚選んで混ぜ、引き直した。`;
           } else {
-            summary = `📋 ${actor.name} が「捜査会議」を出したが、参加人数が足りなかった。`;
+            summary = `📋 ${actor.name} が「捜査会議」を出したが、自分の残り手札がない（または参加人数不足）ため不発になった。`;
           }
         }
-
+        
         updateAllBotMemoriesFromEvent(room, evPayload);
         delete evPayload.tradeDetails;
         advanceTurnAndFinalize(room, actorIdx, evPayload, summary);
@@ -2534,14 +2541,24 @@
       $('cutinArtWrap').innerHTML = renderCardFaceInnerHtml(def.id, 'cutin');
 
       const extraWrap = $('cutinExtraArtWrap');
-      if (ev.cardId === 'informant' && ev.revealedCardId) {
-        extraWrap.innerHTML = `<span class="px-2 py-0.5 mb-1 rounded-full bg-indigo-600 border border-gold-300 text-[10px] font-black text-white">📢 公開！</span><div class="w-28 h-40 sm:w-32 sm:h-44">${renderCardFaceInnerHtml(ev.revealedCardId, 'cutin')}</div>`;
-        extraWrap.classList.remove('hidden');
-        extraWrap.classList.add('flex');
+      extraWrap.innerHTML = '';
+      extraWrap.classList.add('hidden');
+      extraWrap.classList.remove('flex');
+
+      if (ev.cardId === 'hound' && ev.revealedCardId && !ev.caughtMastermind) {
+        // 密偵ハズレ時は密偵カードを出さず、調査した1枚だけを大きく表示
+        const revDef = CARD_DEFS[ev.revealedCardId];
+        $('cutinSubText').textContent = '🐕 密偵の調査結果（全員に公開）';
+        $('cutinCardName').textContent = revDef ? revDef.name : def.name;
+        $('cutinArtWrap').innerHTML = renderCardFaceInnerHtml(ev.revealedCardId, 'cutin');
+      } else if (ev.cardId === 'informant' && ev.revealedCardId) {
+        // 密告者も同様に暴露された1枚だけ大きく表示したい場合はここも単体表示に
+        const revDef = CARD_DEFS[ev.revealedCardId];
+        $('cutinSubText').textContent = '📢 密告者による暴露（全員に公開）';
+        $('cutinCardName').textContent = revDef ? revDef.name : def.name;
+        $('cutinArtWrap').innerHTML = renderCardFaceInnerHtml(ev.revealedCardId, 'cutin');
       } else {
-        extraWrap.innerHTML = '';
-        extraWrap.classList.add('hidden');
-        extraWrap.classList.remove('flex');
+        $('cutinArtWrap').innerHTML = renderCardFaceInnerHtml(def.id, 'cutin');
       }
 
       const statusPill = $('cutinStatusPill');
@@ -2549,7 +2566,7 @@
         statusPill.textContent = '💨 ハズレ…（シロまたは鉄壁の証拠）';
         statusPill.className = 'mt-2 inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow-lg bg-amber-950/90 border border-amber-400 text-amber-200';
       } else if (ev.cardId === 'hound' && ev.targetId && !ev.caughtMastermind) {
-        statusPill.textContent = '💨 ハズレ…（黒幕ではなかった）';
+        statusPill.textContent = '💨 ハズレ…（めくれた1枚を全員に公開）';
         statusPill.className = 'mt-2 inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow-lg bg-slate-900/90 border border-sky-400 text-sky-200';
       } else {
         statusPill.className = 'hidden';
@@ -2581,7 +2598,7 @@
           await playStandardCutinAsync(room, ev, preset.cutinMs);
           if ((ev.cardId === 'witness' || ev.cardId === 'informant') && ev.targetId) {
             await playPeekOrExposeTableEffectAsync(room, ev, preset.fxMs);
-          } else if (ev.cardId === 'trade' && ev.targetId) {
+         } else if (ev.cardId === 'trade' && ev.targetId && ev.tradeExecuted) {
             await playTradeTableEffectAsync(room, ev, preset.fxMs);
           } else if (ev.cardId === 'rumor' && ev.participants?.length >= 2) {
             await playRumorCircularEffectAsync(room, ev, preset.fxMs);
