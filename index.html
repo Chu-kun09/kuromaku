@@ -1543,10 +1543,6 @@
       const houndHitScore = (p) => suspScore(p) / Math.max(1, p.hand.length);
       const maxHoundHit = preferred.reduce((m, p) => Math.max(m, houndHitScore(p)), 0);
       const knownTarget = mem.knownMastermindId ? allTargets.find(p => p.id === mem.knownMastermindId) : null;
-      const preferred = nonClearedTargets.length > 0 ? nonClearedTargets : allTargets;
-      const houndHitScore = (p) => suspScore(p) / Math.max(1, p.hand.length);
-      const maxHoundHit = preferred.reduce((m, p) => Math.max(m, houndHitScore(p)), 0);
-      const knownTarget = mem.knownMastermindId ? allTargets.find(p => p.id === mem.knownMastermindId) : null;
 
       const chooseTargetWithMeta = (cid) => {
         if (!['witness', 'detective', 'hound', 'informant', 'trade'].includes(cid)) {
