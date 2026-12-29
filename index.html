@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>夜の黒幕 v1.11 － 正体隠匿・推理カードゲーム</title>
+  <title>夜の黒幕 v1.12 － 正体隠匿・推理カードゲーム</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -363,7 +363,7 @@
         <div>
           <div class="flex items-center gap-1.5">
             <h1 class="text-base sm:text-xl font-black tracking-wider text-gold-300 gold-glow-text leading-none">夜の黒幕</h1>
-            <span class="px-1.5 py-0.5 rounded-md bg-gold-500/20 border border-gold-400/50 text-[10px] font-mono font-bold text-gold-300 leading-none">v1.11</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-gold-500/20 border border-gold-400/50 text-[10px] font-mono font-bold text-gold-300 leading-none">v1.12</span>
             <span id="headerModeBadge" class="hidden px-1.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-bold text-emerald-300 leading-none">ONLINE</span>
           </div>
           <p class="text-[10px] text-slate-400 tracking-wide mt-0.5">正体隠匿・推理カードゲーム</p>
@@ -468,7 +468,7 @@
             3〜8人用 正体隠匿・推理カードゲーム
           </span>
           <span class="inline-block px-2.5 py-1 rounded-full bg-gold-500/20 border border-gold-400/60 text-gold-300 text-xs font-mono font-black tracking-wider">
-            v1.11
+            v1.12
           </span>
         </div>
 
@@ -777,7 +777,7 @@
   <div id="rulesModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="panel-glass rounded-3xl w-full max-w-2xl max-h-[86vh] flex flex-col border border-gold-400/40 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-700/80 flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-black text-gold-300">『夜の黒幕 v1.11』ルール ＆ 全12種カード図鑑</h3>
+        <h3 class="text-base sm:text-lg font-black text-gold-300">『夜の黒幕 v1.12』ルール ＆ 全12種カード図鑑</h3>
         <button id="closeRulesBtn" class="w-8 h-8 rounded-full bg-night-800 hover:bg-night-700 text-slate-300 font-bold transition">✕</button>
       </div>
       <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-200 leading-relaxed">
@@ -814,7 +814,7 @@
   <div id="diagModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="panel-glass rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col border border-emerald-500/40 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-700/80 flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-black text-emerald-400">🔧 接続・動作診断 (v1.11)</h3>
+        <h3 class="text-base sm:text-lg font-black text-emerald-400">🔧 接続・動作診断 (v1.12)</h3>
         <button id="closeDiagBtn" class="w-8 h-8 rounded-full bg-night-800 hover:bg-night-700 text-slate-300 font-bold transition">✕</button>
       </div>
       <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
@@ -1064,7 +1064,7 @@
     }
 
     // =========================================================
-    // 2. 純粋デッキ生成・ルール判定・v1.11厳密ポイント計算
+    // 2. 純粋デッキ生成・ルール判定・v1.12厳密ポイント計算
     // =========================================================
     const FIXED_BASE_CARDS = ['yokokujo', 'mastermind', 'detective', 'alibi'];
     const RANDOM_POOL_COUNTS = {
@@ -1125,7 +1125,7 @@
     }
 
     /**
-     * v1.11 厳密ポイント計算
+     * v1.12 厳密ポイント計算
      * - citizen (捜査官確保): 市民全員 +2pt、当てた捜査官本人 +3pt、黒幕・共犯者 0pt
      * - hound_solo (密偵発見): 密偵本人「のみ」+3pt、他全員 0pt
      * - mastermind (黒幕勝利): 黒幕 +3pt、共犯者 +3pt（兼任も重複加算せず +3pt）、市民 0pt
@@ -1237,7 +1237,7 @@
             mem.suspicion[ev.targetId] = 0.03;
           }
         } else if (ev.cardId === 'hound' && ev.targetId && !ev.caughtMastermind) {
-          // v1.11: 密偵はランダム1枚判定なので、公開カードに応じて記録
+          // v1.12: 密偵はランダム1枚判定なので、公開カードに応じて記録
           if (ev.revealedCardId === 'alibi') {
             mem.knownAlibi[ev.targetId] = true;
             addBotReason(mem, ev.targetId, '密偵の公開で「鉄壁の証拠」を確認');
@@ -1543,6 +1543,10 @@
       const houndHitScore = (p) => suspScore(p) / Math.max(1, p.hand.length);
       const maxHoundHit = preferred.reduce((m, p) => Math.max(m, houndHitScore(p)), 0);
       const knownTarget = mem.knownMastermindId ? allTargets.find(p => p.id === mem.knownMastermindId) : null;
+      const preferred = nonClearedTargets.length > 0 ? nonClearedTargets : allTargets;
+      const houndHitScore = (p) => suspScore(p) / Math.max(1, p.hand.length);
+      const maxHoundHit = preferred.reduce((m, p) => Math.max(m, houndHitScore(p)), 0);
+      const knownTarget = mem.knownMastermindId ? allTargets.find(p => p.id === mem.knownMastermindId) : null;
 
       const chooseTargetWithMeta = (cid) => {
         if (!['witness', 'detective', 'hound', 'informant', 'trade'].includes(cid)) {
@@ -1577,9 +1581,17 @@
         if (cid === 'witness' || cid === 'informant') {
           return pickFairTarget(preferred, suspScore, true);
         }
-        const picked = allTargets[Math.floor(Math.random() * allTargets.length)];
-        return { target: picked, topGroup: allTargets, candidateCount: allTargets.length };
+        if (cid === 'witness' || cid === 'informant') {
+          return pickFairTarget(preferred, suspScore, true);
+        }
+        const safeTargets = knownTarget
+          ? allTargets.filter(p => p.id !== knownTarget.id)
+          : allTargets;
+        const pool = safeTargets.length > 0 ? safeTargets : allTargets;
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        return { target: picked, topGroup: pool, candidateCount: pool.length };
       };
+       
 
       const buildDecision = (item) => {
         const cid = item.card.id;
@@ -1641,8 +1653,13 @@
           } else if (cid === 'witness') score = 86;
           else if (cid === 'informant') score = 80;
           else if (cid === 'citizen') score = 62;
+          else if (cid === 'alibi') score = 64;
           else if (cid === 'accomplice') score = turn >= 5 ? 76 : 10;
-          else if (cid === 'trade' || cid === 'meeting' || cid === 'rumor') score = canSwapCard ? 45 : 15;
+          else if (cid === 'meeting' || cid === 'rumor') {
+            score = knownTarget ? -10 : (canSwapCard ? 45 : 15);
+          } else if (cid === 'trade') {
+            score = knownTarget ? -5 : (canSwapCard ? 45 : 15);
+          }
         }
         if (score > bestScore) { bestScore = score; bestItem = item; }
       }
@@ -3470,7 +3487,7 @@ async function playRandomPickRevealAsync(room, ev, durationMs) {
         <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">Firebase状態</span><strong class="${appMode === 'online' ? 'text-emerald-300' : 'text-amber-300'}">${firebaseStatus}</strong></div>
         <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">プロジェクトID</span><strong class="text-sky-300 font-mono text-[11px]">${firebaseProjectId}</strong></div>
         <div class="p-2 rounded-xl bg-night-900 border border-slate-800 col-span-2 sm:col-span-2"><span class="text-slate-400 block text-[10px]">認証UID</span><strong class="text-slate-200 font-mono text-[11px] break-all">${currentUser?.uid || '未発行'}</strong></div>
-        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">バージョン</span><strong class="text-gold-300 font-mono">v1.11</strong></div>
+        <div class="p-2 rounded-xl bg-night-900 border border-slate-800"><span class="text-slate-400 block text-[10px]">バージョン</span><strong class="text-gold-300 font-mono">v1.12</strong></div>
       `;
       const fbDetail = appMode === 'online'
         ? `<strong class="text-emerald-300 font-mono">接続先: artifacts/${FIRESTORE_APP_PATH}/public/data/rooms</strong>`
